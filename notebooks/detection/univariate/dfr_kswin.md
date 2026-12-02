@@ -8,7 +8,7 @@ KSWIN (Kolmogorov-Smirnov Windowing) compares the most recent `stat_size` points
 
 1. Prepare a stream with a known drift point.
 2. Instantiate `DfrKswin`.
-3. Run sequential monitoring (`update_state()` / `fit()`).
+3. Replay the stream with `StreamDetection` and collect the alarms.
 4. Inspect the detected drift points and diagnostic plot.
 
 ```python
@@ -19,11 +19,8 @@ data = ph.datasets.st_drift_examples(seed=1)["uv_virtual_drift"]
 serie = data["serie"].to_numpy()
 
 detector = ph.DfrKswin(target_feat="serie", window_size=100, stat_size=30, alpha=0.005)
-drifts = []
-for i, val in enumerate(serie):
-    if detector.update_state(float(val)):
-        drifts.append(i)
-        detector.reset_state()
+sim = ph.StreamDetection(detector).fit(serie)
+drifts = sim.drifts
 
 print("Detected drift indices:", drifts)
 

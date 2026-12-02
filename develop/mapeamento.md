@@ -16,6 +16,8 @@ genéricos S3 (`fit`/`update_state`/`reset_state`/`evaluate`/`transform`/`predic
 | `ac_drifter.R` | `error_based`, `dist_based`, `mv_dist_based` | `ErrorBased`, `DistBased`, `MvDistBased` | ✅ |
 | `ac_drifter.R` | `dfr_multi_criteria` | `DfrMultiCriteria` | ✅ |
 | `ac_drift_workflow.R` | `drift_workflow`, `drift_step` | `DriftWorkflow`, `drift_step` | ✅ |
+| `stream_detection.R` | `stream_detection`, `fit.stream_detection` | `StreamDetection`, `.fit()` | ✅ |
+| `stream_prediction.R` | `stream_prediction`, `fit.stream_prediction` | `StreamPrediction`, `.fit()` | ✅ |
 | `data.R` | `st_drift_examples` | `datasets.st_drift_examples()` | ✅ |
 
 ## Métricas, Normalização, Pré-processamento e Memória

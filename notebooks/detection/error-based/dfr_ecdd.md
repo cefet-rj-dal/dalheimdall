@@ -8,7 +8,7 @@ ECDD (EWMA for Concept Drift Detection) monitors an exponentially weighted movin
 
 1. Prepare a stream with a known drift point.
 2. Instantiate `DfrEcdd`.
-3. Run sequential monitoring (`update_state()` / `fit()`).
+3. Replay the stream with `StreamDetection` and collect the alarms.
 4. Inspect the detected drift points and diagnostic plot.
 
 ```python
@@ -20,11 +20,8 @@ rng = np.random.default_rng(2)
 errors = np.concatenate([(rng.random(150) < 0.05).astype(int), (rng.random(150) < 0.40).astype(int)])
 
 detector = ph.DfrEcdd(min_run_instances=30, lambda_=0.2)
-drifts = []
-for i, err in enumerate(errors):
-    if detector.update_state(int(err)):
-        drifts.append(i)
-        detector.reset_state()
+sim = ph.StreamDetection(detector).fit(errors)
+drifts = sim.drifts
 
 print("Detected drift indices:", drifts)
 

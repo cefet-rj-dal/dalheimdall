@@ -8,7 +8,7 @@ LBDD (Levene-Based Drift Detector) compares the dispersion (variance/spread) of 
 
 1. Prepare a stream with a known drift point.
 2. Instantiate `DfrLbdd`.
-3. Run sequential monitoring (`update_state()` / `fit()`).
+3. Replay the stream with `StreamDetection` and collect the alarms.
 4. Inspect the detected drift points and diagnostic plot.
 
 ```python
@@ -20,11 +20,8 @@ rng = np.random.default_rng(9)
 serie = np.concatenate([rng.normal(0.0, 0.5, 150), rng.normal(0.0, 3.0, 150)])
 
 detector = ph.DfrLbdd(target_feat="x", window_size=40, alpha=0.01)
-drifts = []
-for i, val in enumerate(serie):
-    if detector.update_state(float(val)):
-        drifts.append(i)
-        detector.reset_state()
+sim = ph.StreamDetection(detector).fit(serie)
+drifts = sim.drifts
 
 print("Detected drift indices:", drifts)
 

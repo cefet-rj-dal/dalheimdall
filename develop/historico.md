@@ -132,3 +132,26 @@ construído sobre **pydaltoolbox** e preservando a **Experiment Line** (`fit`/`u
   - Adicionados 16 `README.md` de navegação (raiz, áreas e subfamílias) com explicação didática
     e trilha de leitura; todos os **78 arquivos Markdown** regenerados e validados com 0 links
     quebrados (`python notebooks/conversor.py` no Python e `Rscript notebooks/conversor.R` no R).
+
+## Simuladores de Stream + bump v1.0.727 (2026-12-02)
+- **Duas classes de simulador** criadas no núcleo das duas bibliotecas (paridade R↔Python), para
+  encapsular os `for` repetitivos dos exemplos e deixá-los focados no uso da ferramenta:
+  - `StreamDetection` (`StreamDetection`/`stream_detection()`): loop sequencial com reset-on-drift;
+    `fit()` popula `drifts` e `events` (idx/event/type).
+  - `StreamPrediction` (`StreamPrediction`/`stream_prediction()`): avaliação **prequential** por batch
+    (prediz o batch atual com o modelo treinado nos anteriores, depois faz `fit`), para `AdpRetrain`
+    e `AdpRecurrent`; `fit()` popula `results` (tp/fp/tn/fn + accuracy/precision/recall/f1 por batch,
+    e `concept` quando disponível), `summary` (métricas agregadas via `cm_metrics`) e `drifts`.
+    `metrics=False` só dirige o `fit` (drift/pool).
+- Arquivos: `src/dalheimdall/simulation.py` (export em `__init__.py`), `tests/test_simulation.py`
+  (13 testes, incl. equivalência vs. loop manual e pool recorrente). No R: `R/stream_detection.R`,
+  `R/stream_prediction.R` (S3 `fit`), `NAMESPACE`/`man` via roxygen, `tests/testthat/
+  test-stream_detection.R` (9) + `test-stream_prediction.R` (12).
+- **Exemplos refatorados e regenerados** nos dois pacotes: detection (índices de drift preservados),
+  online-prediction (elevados à paridade de conteúdo com o R — tabela por batch + métricas agregadas
+  + plot de acurácia prequential) e concept-management (reutilização de conceito A→B→A: REMIND-I
+  `1 2 2 2 1 1` vs baseline `1 1 1 1 1 1`).
+- Correção do mapeamento (`mapeamento.md`) e bump **v1.0.717 → v1.0.727** (sequência Boeing;
+  `pyproject.toml`, `__init__.py`, teste de versão); R `1.5.707 → 1.5.717` (`DESCRIPTION`, `NEWS.md`).
+- **Nota de ambiente:** `Rscript` via Git Bash dá segfault (reticulate sob MSYS2); rodar R via
+  PowerShell. Render de exemplos R em processos separados por arquivo (robusto).

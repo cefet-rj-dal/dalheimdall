@@ -8,7 +8,7 @@ ADWIN (Adaptive Windowing) maintains a compressed exponential-histogram window o
 
 1. Prepare a stream with a known drift point.
 2. Instantiate `DfrAdwin`.
-3. Run sequential monitoring (`update_state()` / `fit()`).
+3. Replay the stream with `StreamDetection` and collect the alarms.
 4. Inspect the detected drift points and diagnostic plot.
 
 ```python
@@ -19,11 +19,8 @@ data = ph.datasets.st_drift_examples(seed=1)["uv_virtual_drift"]
 serie = data["serie"].to_numpy()
 
 detector = ph.DfrAdwin(target_feat="serie", delta=0.002)
-drifts = []
-for i, val in enumerate(serie):
-    if detector.update_state(float(val)):
-        drifts.append(i)
-        detector.reset_state()
+sim = ph.StreamDetection(detector).fit(serie)
+drifts = sim.drifts
 
 print("Detected drift indices:", drifts)
 

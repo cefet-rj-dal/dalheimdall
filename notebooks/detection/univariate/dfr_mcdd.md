@@ -8,7 +8,7 @@ MCDD (Mann-Whitney / Mean-Change Drift Detector) tests for shifts in location be
 
 1. Prepare a stream with a known drift point.
 2. Instantiate `DfrMcdd`.
-3. Run sequential monitoring (`update_state()` / `fit()`).
+3. Replay the stream with `StreamDetection` and collect the alarms.
 4. Inspect the detected drift points and diagnostic plot.
 
 ```python
@@ -20,11 +20,8 @@ rng = np.random.default_rng(10)
 serie = np.concatenate([rng.normal(0.0, 1.0, 150), rng.normal(3.0, 1.0, 150)])
 
 detector = ph.DfrMcdd(target_feat="x", window_size=40, alpha=0.01)
-drifts = []
-for i, val in enumerate(serie):
-    if detector.update_state(float(val)):
-        drifts.append(i)
-        detector.reset_state()
+sim = ph.StreamDetection(detector).fit(serie)
+drifts = sim.drifts
 
 print("Detected drift indices:", drifts)
 

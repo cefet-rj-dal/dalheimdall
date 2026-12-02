@@ -8,7 +8,7 @@ OnlineBCP implements Bayesian Online Changepoint Detection (BOCPD) in log-space 
 
 1. Prepare a stream with a known drift point.
 2. Instantiate `DfrOnlinebcp`.
-3. Run sequential monitoring (`update_state()` / `fit()`).
+3. Replay the stream with `StreamDetection` and collect the alarms.
 4. Inspect the detected drift points and diagnostic plot.
 
 
@@ -21,11 +21,8 @@ rng = np.random.default_rng(11)
 serie = np.concatenate([rng.normal(0.0, 0.5, 100), rng.normal(4.0, 0.5, 100)])
 
 detector = ph.DfrOnlinebcp(target_feat="x", theta=0.95, threshold=0.5)
-drifts = []
-for i, val in enumerate(serie):
-    if detector.update_state(float(val)):
-        drifts.append(i)
-        detector.reset_state()
+sim = ph.StreamDetection(detector).fit(serie)
+drifts = sim.drifts
 
 print("Detected drift indices:", drifts)
 

@@ -8,7 +8,7 @@ CUSUM (Cumulative Sum) is a sequential change-point detector that accumulates de
 
 1. Prepare a stream with a known drift point.
 2. Instantiate `DfrCusum`.
-3. Run sequential monitoring (`update_state()` / `fit()`).
+3. Replay the stream with `StreamDetection` and collect the alarms.
 4. Inspect the detected drift points and diagnostic plot.
 
 
@@ -21,11 +21,8 @@ rng = np.random.default_rng(1)
 errors = np.concatenate([(rng.random(150) < 0.05).astype(int), (rng.random(150) < 0.45).astype(int)])
 
 detector = ph.DfrCusum(lambda_=8.0, delta=0.05)
-drifts = []
-for i, err in enumerate(errors):
-    if detector.update_state(int(err)):
-        drifts.append(i)
-        detector.reset_state()
+sim = ph.StreamDetection(detector).fit(errors)
+drifts = sim.drifts
 
 print("Detected drift indices:", drifts)
 

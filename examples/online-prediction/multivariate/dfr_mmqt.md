@@ -27,25 +27,35 @@ wf = ph.AdpRetrain(
     warmup_size=40,
 )
 
-batch_drifts = []
-for b_idx, start in enumerate(range(0, len(df), 40)):
-    batch = df.iloc[start : start + 40]
-    wf.fit(batch[["x1", "x2"]], batch[["y"]])
-    batch_drifts.append(int(wf.drifted))
+sim = ph.StreamPrediction(wf, features=["x1", "x2"], target="y", batch_size=40).fit(df)
+print(sim.results.drop(columns=["elapsed"]).round(3).to_string(index=False))
+s = sim.summary
+print()
+print(
+    f"Accuracy {s['accuracy']:.3f} | Precision {s['precision']:.3f} | "
+    f"Recall {s['recall']:.3f} | F1 {s['f1']:.3f} | Drifts {s['drifts']}"
+)
 
-print("Batches processed:", len(batch_drifts))
-print("Drifts triggered :", sum(batch_drifts))
-
-fig, ax = plt.subplots(figsize=(7, 2.6))
-ax.bar(range(1, len(batch_drifts) + 1), batch_drifts, color='steelblue')
-ax.set_title("AdpRetrain + DfrMmqt — Drift Alarms per Batch")
+fig, ax = plt.subplots(figsize=(7, 2.8))
+ax.plot(sim.results["batch"], sim.results["accuracy"], marker="o", color="steelblue", label="Accuracy")
+for b in sim.drifts:
+    ax.axvline(b, color="crimson", linestyle="--", label="Drift" if b == sim.drifts[0] else None)
+ax.set_title("AdpRetrain + DfrMmqt — Prequential Accuracy per Batch")
 ax.set_xlabel("Batch")
-ax.set_ylabel("Drift (0/1)")
-ax.set_ylim(-0.05, 1.2)
+ax.set_ylabel("Accuracy")
+ax.set_ylim(-0.05, 1.05)
+ax.legend()
 ```
 
-    Batches processed: 6
-    Drifts triggered : 0
+     batch  tp  fp  tn  fn  drifted  accuracy  precision  recall    f1
+         1   0   0   0   0    False       NaN        NaN     NaN   NaN
+         2  18   0  22   0    False     1.000      1.000     1.0 1.000
+         3  18   0  22   0    False     1.000      1.000     1.0 1.000
+         4  17  23   0   0    False     0.425      0.425     1.0 0.596
+         5  17  23   0   0    False     0.425      0.425     1.0 0.596
+         6  21  19   0   0    False     0.525      0.525     1.0 0.689
+    
+    Accuracy 0.675 | Precision 0.583 | Recall 1.000 | F1 0.737 | Drifts 0
     
 
 

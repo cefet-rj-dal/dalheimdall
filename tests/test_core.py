@@ -12,7 +12,7 @@ import dalheimdall as hd
 
 
 def test_version_and_datasets():
-    assert hd.__version__ == "1.0.707"
+    assert hd.__version__ == "1.0.727"
     ex = hd.datasets.st_drift_examples(seed=1)
     expected_keys = {
         "uv_virtual_drift",

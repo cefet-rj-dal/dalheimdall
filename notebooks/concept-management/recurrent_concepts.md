@@ -1,6 +1,6 @@
-# Recurrent Concept Pool (`AdpRecurrent` / `recurrent_ensemble`)
+# Recurrent Concepts (`recurrent_incremental` / REMIND-I)
 
-This example demonstrates `recurrent_ensemble()` (`AdpRecurrent`) on a recurring concept stream (`A -> B -> A`), storing and reusing learned concepts in a `ConceptPool`.
+`recurrent_incremental()` (`AdpRecurrent`, the REMIND-I method) is a drift-adaptive classifier that **stores and reuses concepts** across recurring regimes: when a regime seen before comes back, it reactivates the concept it had already learned instead of training a new one. This example streams a recurring `A -> B -> A` regime through `StreamPrediction` and contrasts REMIND-I with the baseline `adapt_incremental()` (a single incrementally trained model, no reuse): the concept id that served the first `A` block **reappears** when `A` returns, while the baseline keeps one concept throughout.
 
 **Reference:** Gama, J., Žliobaitė, I., Bifet, A., Pechenizkiy, M., and Bouchachia, A. (2014). *A survey on concept drift adaptation*. ACM Computing Surveys, 46(4), 1-37. doi:10.1145/2523813
 
@@ -10,31 +10,52 @@ import pandas as pd
 import pydaltoolbox as dal
 import dalheimdall as ph
 
-rng = np.random.default_rng(99)
-x_a1 = rng.normal(0.0, 0.5, size=(80, 2))
-y_a1 = (x_a1[:, 0] > 0.0).astype(int)
-x_b = rng.normal(4.0, 0.5, size=(80, 2))
-y_b = (x_b[:, 0] <= 4.0).astype(int)
-x_a2 = rng.normal(0.0, 0.5, size=(80, 2))
-y_a2 = (x_a2[:, 0] > 0.0).astype(int)
+rng = np.random.default_rng(1)
 
-x = np.vstack([x_a1, x_b, x_a2])
-y = np.concatenate([y_a1, y_b, y_a2]).astype(str)
-df = pd.DataFrame({"x1": x[:, 0], "x2": x[:, 1], "y": y})
 
-wf = ph.recurrent_ensemble(
+def gen_regime(regime, n=100):
+    # Each regime has its own feature shift and its own decision boundary, so a
+    # model trained for A does not fit B and vice versa.
+    x1 = rng.uniform(-1.0, 1.0, n) + (0.8 if regime == "B" else 0.0)
+    x2 = rng.uniform(-1.0, 1.0, n)
+    positive = (x2 > 0.3) if regime == "A" else (x2 < -0.3)
+    return pd.DataFrame({"x1": x1, "x2": x2, "y": positive.astype(int).astype(str)})
+
+
+regimes = ["A", "A", "A", "B", "B", "B", "A", "A", "A"]  # 9 batches: A -> B -> A
+df = pd.concat([gen_regime(r) for r in regimes], ignore_index=True)
+
+
+def run_stream(workflow):
+    sim = ph.StreamPrediction(workflow, features=["x1", "x2"], target="y", batch_size=100).fit(df)
+    table = sim.results[["batch", "concept", "f1"]].copy()
+    table.insert(1, "regime", regimes)
+    return sim, table.round(3)
+
+
+def concept_ids(sim):
+    return " ".join("-" if pd.isna(c) else str(int(c)) for c in sim.results["concept"])
+
+
+# REMIND-I: recurrent-concept model with a PSI selector and a small pool.
+remind = ph.recurrent_incremental(
     method=dal.ClaDtree("y", slevels=["0", "1"], random_state=42),
-    train_size=40,
+    train_size=250,
     numerical_cols=["x1", "x2"],
-    detector=ph.DfrAdwin(target_feat="x1", delta=0.002),
-    memory=ph.MemoryBasic(),
-    warmup_size=40,
+    n_slots=4,
+    n_tiles=5,
 )
+sim_remind, res_remind = run_stream(remind)
 
-for start in range(0, len(df), 20):
-    batch = df.iloc[start : start + 20]
-    wf.fit(batch[["x1", "x2"]], batch[["y"]])
+# Baseline: a single incrementally trained model (no concept reuse).
+baseline = ph.adapt_incremental(
+    method=dal.ClaDtree("y", slevels=["0", "1"], random_state=42),
+    train_size=250,
+)
+sim_base, _ = run_stream(baseline)
 
-stored = sum(1 for c in wf.model_manager.concept_storage if c.qty > 0)
-print("Concepts stored in pool:", stored)
+print("REMIND-I — per-batch concept and F1:")
+print(res_remind.to_string(index=False))
+print("\nConcept ids — REMIND-I:", concept_ids(sim_remind))
+print("Concept ids — baseline:", concept_ids(sim_base))
 ```

@@ -135,9 +135,10 @@ from .metrics import (
     f1_aggregate,
 )
 from .norm import NrmBase, NrmMemory
+from .simulation import StreamDetection, StreamPrediction
 from .transforms import OneHot, TransPipeline
 
-__version__ = "1.0.717"
+__version__ = "1.0.727"
 
 __all__ = [
     "IKS",
@@ -220,6 +221,8 @@ __all__ = [
     "SlctPsi",
     "SlctPsiThenBest",
     "SlctPsiThenError",
+    "StreamDetection",
+    "StreamPrediction",
     "TrainIncremental",
     "TrainRetrain",
     "TrainStatic",

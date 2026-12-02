@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "dalheimdall"
-version = "1.0.717"
+version = "1.0.727"
 description = "Drift Adaptable Models (Python port of the R heimdall package)"
 readme = "README.md"
 requires-python = ">=3.9"
@@ -13,6 +13,7 @@ authors = [
   { name = "Lucas Tavares" },
   { name = "Leonardo Carvalho" },
   { name = "Rodrigo Machado" },
+  { name = "Rafaelli Coutinho" },
   { name = "Diego Carvalho" },
   { name = "Esther Pacitti" },
   { name = "Fabio Porto" },
