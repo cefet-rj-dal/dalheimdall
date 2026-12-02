@@ -1,0 +1,62 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dalheimdall"
+version = "1.0.707"
+description = "Drift Adaptable Models (Python port of the R heimdall package)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [
+  { name = "Lucas Tavares" },
+  { name = "Leonardo Carvalho" },
+  { name = "Rodrigo Machado" },
+  { name = "Diego Carvalho" },
+  { name = "Esther Pacitti" },
+  { name = "Fabio Porto" },
+  { name = "Eduardo Ogasawara" },
+]
+maintainers = [
+  { name = "Eduardo Ogasawara", email = "eogasawara@ieee.org" },
+]
+keywords = ["concept drift", "drift detection", "adaptive models", "data streams", "machine learning"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+  "numpy>=1.23",
+  "pandas>=1.5",
+  "scipy>=1.10",
+  "scikit-learn>=1.2",
+  "pydaltoolbox>=0.25.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.1", "build", "twine"]
+docs = ["jupytext>=1.16", "nbconvert>=7", "nbclient>=0.9", "ipykernel>=6"]
+
+[project.urls]
+Homepage = "https://github.com/cefet-rj-dal/pyheimdall"
+Repository = "https://github.com/cefet-rj-dal/pyheimdall"
+"Bug Tracker" = "https://github.com/cefet-rj-dal/pyheimdall/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dalheimdall"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/dalheimdall", "README.md", "LICENSE"]
+exclude = ["develop", "notebooks", "examples", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
