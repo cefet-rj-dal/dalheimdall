@@ -124,3 +124,11 @@ construído sobre **pydaltoolbox** e preservando a **Experiment Line** (`fit`/`u
   para funcionar corretamente na página do pacote no PyPI (e no GitHub).
 - Bump de versão para `1.0.717` (sequência Boeing) em `pyproject.toml` e
   `src/dalheimdall/__init__.py`, com build (`sdist` + `wheel`) e `twine check dist/*` validados.
+- **Reorganização semântica de `notebooks/` → `examples/` (paridade 1:1 com o R `heimdall`):**
+  - Removida a numeração de pastas (`1_detection/`, `2_online_prediction/`) em favor de uma
+    hierarquia semântica no padrão `daltoolbox`/`pydaltoolbox`: `detection/`, `online-prediction/`
+    (cada uma subdividida em `baselines/`, `error-based/`, `univariate/`, `multivariate/`,
+    `neural/`, `ensemble/`) e `concept-management/recurrent_concepts.md`.
+  - Adicionados 16 `README.md` de navegação (raiz, áreas e subfamílias) com explicação didática
+    e trilha de leitura; todos os **78 arquivos Markdown** regenerados e validados com 0 links
+    quebrados (`python notebooks/conversor.py` no Python e `Rscript notebooks/conversor.R` no R).

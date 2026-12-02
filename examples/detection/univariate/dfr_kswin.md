@@ -38,7 +38,7 @@ ax.set_ylabel("Value")
 ax.legend()
 ```
 
-    Detected drift indices: [139, 212, 315, 385, 455]
+    Detected drift indices: [212, 317, 387, 457]
     
 
 

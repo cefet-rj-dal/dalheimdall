@@ -79,11 +79,13 @@ def test_all_detector_helpers_benchmarks_and_workflows_have_citations():
 
 def test_rendered_examples_1to1_exist_and_have_citations():
     root = Path(__file__).resolve().parent.parent / "examples"
-    det_files = sorted((root / "1_detection").glob("*.md"))
-    adp_files = sorted((root / "2_online_prediction").glob("*.md"))
+    det_files = sorted(p for p in (root / "detection").rglob("*.md") if p.name.casefold() != "readme.md")
+    adp_files = sorted(p for p in (root / "online-prediction").rglob("*.md") if p.name.casefold() != "readme.md")
+    cm_files = sorted(p for p in (root / "concept-management").rglob("*.md") if p.name.casefold() != "readme.md")
     assert len(det_files) == 33
-    assert len(adp_files) == 29
-    for md in det_files + adp_files:
+    assert len(adp_files) == 28
+    assert len(cm_files) == 1
+    for md in det_files + adp_files + cm_files:
         text = md.read_text(encoding="utf-8")
         assert "**Reference:**" in text, f"Missing citation in {md.name}"
 

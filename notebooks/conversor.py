@@ -8,8 +8,8 @@ README files are navigation sources and are copied without notebook execution.
 Run from any working directory::
 
     python notebooks/conversor.py
-    python notebooks/conversor.py 1_detection
-    python notebooks/conversor.py 1_detection/01-error-based-ddm.md
+    python notebooks/conversor.py detection/error-based
+    python notebooks/conversor.py detection/error-based/dfr_ddm.md
 """
 from __future__ import annotations
 
