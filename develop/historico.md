@@ -113,3 +113,14 @@ construído sobre **pydaltoolbox** e preservando a **Experiment Line** (`fit`/`u
 - **Release `1.0.707` (Produção):** `Development Status :: 5 - Production/Stable` em
   `pyproject.toml`, versão `1.0.707` em `pyproject.toml` e `src/dalheimdall/__init__.py`,
   `pytest` (69 passed), `ruff check src tests` (0 erros), `python -m build` e `twine check dist/*`.
+  Pacote publicado no PyPI como `dalheimdall 1.0.707`.
+
+## v1.0.717 — Renomeação do repositório GitHub e correção de links para o PyPI (2026-12-02)
+- Repositório GitHub renomeado de `cefet-rj-dal/pyheimdall` para `cefet-rj-dal/dalheimdall`.
+- URLs atualizadas em `pyproject.toml` (`Homepage`, `Repository`, `Bug Tracker`, além da adição de
+  `Examples`) e no badge de licença do `README.md`.
+- Link relativo `[examples/README.md](examples/README.md)` no `README.md` convertido para URL
+  absoluta do GitHub (`https://github.com/cefet-rj-dal/dalheimdall/blob/main/examples/README.md`)
+  para funcionar corretamente na página do pacote no PyPI (e no GitHub).
+- Bump de versão para `1.0.717` (sequência Boeing) em `pyproject.toml` e
+  `src/dalheimdall/__init__.py`, com build (`sdist` + `wheel`) e `twine check dist/*` validados.

@@ -1,7 +1,7 @@
 # dalheimdall
 
 [![Python versions](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/cefet-rj-dal/pyheimdall/blob/main/LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/cefet-rj-dal/dalheimdall/blob/main/LICENSE)
 
 Python port of the R [heimdall](https://github.com/cefet-rj-dal/heimdall) package —
 *Drift Adaptable Models*.
@@ -100,7 +100,7 @@ supporting streaming `update_state(value) -> bool`, batch `fit(data) -> self`
 
 ## Examples
 
-Rendered examples live in [examples/README.md](examples/README.md) and are generated from
+Rendered examples live in [examples/README.md](https://github.com/cefet-rj-dal/dalheimdall/blob/main/examples/README.md) and are generated from
 executable Markdown notebooks under `notebooks/` via:
 
 ```bash

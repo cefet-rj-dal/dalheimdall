@@ -137,7 +137,7 @@ from .metrics import (
 from .norm import NrmBase, NrmMemory
 from .transforms import OneHot, TransPipeline
 
-__version__ = "1.0.707"
+__version__ = "1.0.717"
 
 __all__ = [
     "IKS",

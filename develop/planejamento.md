@@ -18,7 +18,8 @@ sticky, `drifter_output` por observação) e de adaptação (`DriftWorkflow`, `A
 - **Docstrings obrigatórias:** Teoria + `References:` (paper/autor original) + `Porting:`
   (`Mirrors <arquivo>.R. Fidelity: exact|approximate|adapted`).
 - **Bug em qualquer lado → corrigir nos dois** (pedir OK antes de editar o R).
-- **1.0.707 (estabilização/freeze)** só acontece quando o Eduardo autorizar.
+- **Produção (`1.0.707+`):** publicado no PyPI; novas releases exigem bump coordenado de versão
+  em `pyproject.toml` e `src/dalheimdall/__init__.py`.
 
 ---
 
@@ -71,7 +72,15 @@ proibidas e `References:`/`Porting:` em todos os detectores). 67 testes verdes, 
   conferidos com o R) e `Porting:`.
 - 63 exemplos 1:1 gerados e validados (`examples/1_detection/` + `examples/2_online_prediction/`).
 - `Development Status :: 5 - Production/Stable`, versão `1.0.707` em `pyproject.toml` e
-  `src/dalheimdall/__init__.py`, build (`sdist` + `wheel`) e `twine check` aprovados.
+  `src/dalheimdall/__init__.py`, build (`sdist` + `wheel`), `twine check` e publicação no PyPI.
+
+---
+
+## Próximos passos — Manutenção
+- **Publicação da `1.0.717` no PyPI:** build gerado e validado (`python -m build` +
+  `twine check dist/*`) com as URLs de `cefet-rj-dal/dalheimdall` e o link absoluto de
+  `examples/README.md`; falta apenas o upload (`twine upload dist/*`).
+- **Sincronização contínua** com futuras versões do R `heimdall` (`> 1.5.0`).
 
 ---
 
@@ -90,5 +99,7 @@ proibidas e `References:`/`Porting:` em todos os detectores). 67 testes verdes, 
   alfinetadas — a remoção de dependência vai na mensagem de commit, não na docstring.
 - **Bug em qualquer lado → corrigir nos dois** (pedir OK antes de editar o R).
 - **Branches:** trabalhar em `main`; sem branches órfãs.
-- **Deploy:** bump nos **dois** arquivos de versão (`pyproject.toml` **e**
-  `src/dalheimdall/__init__.py`). Verificar publicação com `pypi.org/pypi/dalheimdall/<ver>/json`.
+- **Deploy (versionamento Boeing):** lançamentos seguem a sequência Boeing (`1.0.707`,
+  `1.0.717`, `1.0.727`, `1.0.737`, ...). Fazer bump nos **dois** arquivos de versão
+  (`pyproject.toml` **e** `src/dalheimdall/__init__.py`). Verificar publicação com
+  `pypi.org/pypi/dalheimdall/<ver>/json`.

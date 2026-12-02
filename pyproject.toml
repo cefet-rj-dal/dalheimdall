@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "dalheimdall"
-version = "1.0.707"
+version = "1.0.717"
 description = "Drift Adaptable Models (Python port of the R heimdall package)"
 readme = "README.md"
 requires-python = ">=3.9"
@@ -42,9 +42,10 @@ dev = ["pytest>=7", "ruff>=0.1", "build", "twine"]
 docs = ["jupytext>=1.16", "nbconvert>=7", "nbclient>=0.9", "ipykernel>=6"]
 
 [project.urls]
-Homepage = "https://github.com/cefet-rj-dal/pyheimdall"
-Repository = "https://github.com/cefet-rj-dal/pyheimdall"
-"Bug Tracker" = "https://github.com/cefet-rj-dal/pyheimdall/issues"
+Homepage = "https://github.com/cefet-rj-dal/dalheimdall"
+Repository = "https://github.com/cefet-rj-dal/dalheimdall"
+Examples = "https://github.com/cefet-rj-dal/dalheimdall/blob/main/examples/README.md"
+"Bug Tracker" = "https://github.com/cefet-rj-dal/dalheimdall/issues"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/dalheimdall"]
