@@ -26,12 +26,16 @@ compares. The guards are **R-free at test time**; R is needed only to *regenerat
 
 | Family | Generator | Reference | Guard | Status |
 |---|---|---|---|---|
-| Error-based (DDM/EDDM/HDDM) | `error_based.R` | `error_based_ref.json` | `test_quality_error_based.py` | committed |
-| Error-based (ECDD/CUSUM) | `error_based.R` (extend) | — | — | rollout (M-E2) |
-| Univariate window, sketch, multivariate, adaptation | — | — | — | rollout (M-E3/E4) |
+| Error-based (DDM/EDDM/HDDM/ECDD/CUSUM) | `error_based.R` | `error_based_ref.json` | `test_quality_error_based.py` | committed (exact) |
+| Univariate deterministic (ADWIN/PageHinkley) | `univariate.R` | `univariate_ref.json` | `test_quality_univariate.py` | committed (exact) |
+| Univariate LBDD/MCDD (Levene/Shapiro p) | — | — | — | rollout (backend) |
+| Univariate KSWIN/PADD (random sample) | — | — | — | rollout (stochastic) |
+| Sketch / multivariate / structural / statistical / adaptation | — | — | — | rollout (M-E4) |
 
-Frozen input: `error_stream.csv` — a 160-point 0/1 error stream, stationary low-error (p≈0.10)
-for 80 steps then an abrupt increase (p≈0.70), seeded once and committed.
+Frozen inputs:
+- `error_stream.csv` — 160-point 0/1 error stream, low-error (p≈0.10) for 80 steps then an
+  abrupt increase (p≈0.70), seeded once and committed.
+- `univariate_stream.csv` — 160-point numeric stream, N(0,1) for 80 steps then N(4,1), seeded.
 
 ## Regenerate the reference
 

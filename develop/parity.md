@@ -96,8 +96,10 @@ generator and a frozen CSV stream; the rest are the rollout (M-series, mirroring
 | Family | Invariant | Verdict | Evidence | Guard / generator |
 |---|---|---|---|---|
 | Error-based: `dfr_ddm`→`DfrDdm`, `dfr_eddm`→`DfrEddm`, `dfr_hddm`→`DfrHddm` | per-step numeric output + drift decision | **exact** 🐞 | `max\|Δ\|` ≤1e-9 on the statistic; drift vectors identical; first drift ddm@84 / eddm@112 / hddm@88 on the frozen stream; docstring fix §4.1 | `error_based.R` → `test_quality_error_based.py` |
-| Error-based: `dfr_ecdd`→`DfrEcdd`, `dfr_cusum`→`DfrCusum` | per-step numeric output + drift decision | **(rollout)** | single numeric column confirmed (`Z`, `g`); add to `error_based.R` | — |
-| Univariate window (ADWIN/PageHinkley/KSWIN/LBDD/MCDD/PADD) | statistic + drift decision | **(rollout)** | KSWIN/IKS extra invariant vs `scipy.ks_2samp` already in `test_quality_detectors.py` | — |
+| Error-based: `dfr_ecdd`→`DfrEcdd`, `dfr_cusum`→`DfrCusum` | per-step numeric output + drift decision | **exact** | `Z`/`g` ≤1e-9; ecdd drift @83, cusum no drift on the frozen stream | `error_based.R` → `test_quality_error_based.py` |
+| Univariate window: `dfr_adwin`→`DfrAdwin`, `dfr_page_hinkley`→`DfrPageHinkley` | per-step statistic + drift decision | **exact** | `width`/`ph_statistic` ≤1e-9; drift adwin @127, page_hinkley @89 | `univariate.R` → `test_quality_univariate.py` |
+| Univariate: `dfr_lbdd`→`DfrLbdd` (Levene p), `dfr_mcdd`→`DfrMcdd` (Shapiro p) | statistic + drift decision | **backend (rollout)** | p-values from R vs `scipy` tests; compare the decision, loose tol on p | — |
+| Univariate: `dfr_kswin`→`DfrKswin`, `dfr_padd`→`DfrPadd` | statistic + drift decision | **stochastic (rollout)** | KSWIN draws a random window sample; compare under a seed / agreeing regime | — |
 | Sketch / online (IKS/onlinebcp/greedyks/qts) | statistic + indices | **(rollout)** | IKS==`ks_2samp`, `ks_sf`==`kstwo` already locked | — |
 | Multivariate (`dfr_dde`), Studentized (`dfr_studd`/`dfr_aedd`) | divergence/statistic + decision | **(rollout)** | — | — |
 | Adaptation (`DriftWorkflow`/`AdpRetrain`/`AdpRecurrent`) | adaptation event indices | **(rollout)** | — | — |
@@ -107,10 +109,14 @@ generator and a frozen CSV stream; the rest are the rollout (M-series, mirroring
 ## 6. Open items (parity maturity rollout)
 
 - **M-E1 (done):** error-based DDM/EDDM/HDDM committed as an R-free guard; frozen stream +
-  `error_based.R` generator + `error_based_ref.json`; five docstrings fixed.
-- **M-E2:** extend `error_based.R` to ECDD + CUSUM.
-- **M-E3:** univariate window family (ADWIN/PageHinkley/KSWIN/LBDD/MCDD/PADD) with frozen
-  numeric stream(s); keep the `scipy` extra invariants.
-- **M-E4:** sketch/online, multivariate, studentized, and adaptation families.
+  `error_based.R` + `error_based_ref.json`; five docstrings fixed.
+- **M-E2 (done):** `error_based.R` extended to ECDD + CUSUM (both exact).
+- **M-E3 (partial):** univariate deterministic ADWIN + PageHinkley committed (exact,
+  `univariate.R` + `univariate_ref.json`). Remaining: LBDD/MCDD (backend — Levene/Shapiro p from
+  R vs scipy; compare the decision), KSWIN/PADD (stochastic — random window sample; seed/agreeing
+  regime). Keep the `scipy` extra invariants from `test_quality_detectors.py`.
+- **M-E4:** sketch/online (IKS/greedyks/onlinebcp/qts — several are ✨ native, some already vs
+  scipy), multivariate (`dfr_kldist`/`dfr_aedd`), structural (`dfr_dde`/`dfr_llr2`), statistical
+  (`dfr_psi`/`dfr_cosine`/`dfr_eikmeans`/`dfr_mmqt`), studentized (`dfr_studd`), adaptation.
 - **M-E5:** split `test_quality_detectors.py` into `test_quality_contract.py` (docstring/contract
-  hygiene) and the per-family R-parity guards; build the authoritative matrix + `mapeamento.md`.
+  hygiene) + the per-family R-parity guards; build the authoritative matrix + `mapeamento.md`.

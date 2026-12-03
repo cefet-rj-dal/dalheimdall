@@ -34,9 +34,11 @@ run_detector <- function(ctor) {
 }
 
 detectors <- list(
-  ddm  = run_detector(dfr_ddm(min_instances = 15)),
-  eddm = run_detector(dfr_eddm(min_instances = 15)),
-  hddm = run_detector(dfr_hddm())
+  ddm   = run_detector(dfr_ddm(min_instances = 15)),
+  eddm  = run_detector(dfr_eddm(min_instances = 15)),
+  hddm  = run_detector(dfr_hddm()),
+  ecdd  = run_detector(dfr_ecdd()),
+  cusum = run_detector(dfr_cusum())
 )
 
 ref <- list(

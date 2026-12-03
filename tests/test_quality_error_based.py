@@ -30,6 +30,8 @@ _BUILDERS = {
     "ddm": lambda: ph.DfrDdm(min_instances=15),
     "eddm": lambda: ph.DfrEddm(min_instances=15),
     "hddm": lambda: ph.DfrHddm(),
+    "ecdd": lambda: ph.DfrEcdd(),
+    "cusum": lambda: ph.DfrCusum(),
 }
 
 
