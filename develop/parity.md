@@ -64,10 +64,12 @@ the R behavior is itself wrong, fix it on the R side with Eduardo's OK — parit
 *agreement after both are correct*.
 
 Until this pass, `dalheimdall` had **no R-parity harness** at all: the single
-`tests/test_quality_detectors.py` mixed docstring/contract hygiene with *mathematical* parity
-against `scipy`/brute force (IKS vs `ks_2samp`, `ks_sf` vs `kstwo`, …). That math-parity is kept
-as a valuable **extra** invariant, but it is not R↔Python parity. This document starts the
-committed R-parity ritual, mirroring pytspredit/pyharbinger.
+a single `tests/test_quality_detectors.py` mixed docstring/contract hygiene with *mathematical*
+parity against `scipy`/brute force (IKS vs `ks_2samp`, `ks_sf` vs `kstwo`, …). That file is now
+split (M-E5) into `test_quality_contract.py` (hygiene + fit/reset contract) and
+`test_quality_math.py` (the scipy/brute-force invariants, kept as a valuable **extra** invariant
+that is *not* R↔Python parity). This document started the committed R-parity ritual, mirroring
+pytspredit/pyharbinger.
 
 ---
 
@@ -101,7 +103,7 @@ generator and a frozen CSV stream; the rest are the rollout (M-series, mirroring
 | Univariate: `dfr_lbdd`→`DfrLbdd` (Levene p), `dfr_mcdd`→`DfrMcdd` (Shapiro p) | statistic + drift decision | **backend (rollout)** | p-values from R vs `scipy` tests; compare the decision, loose tol on p | — |
 | Univariate: `dfr_kswin`→`DfrKswin`, `dfr_padd`→`DfrPadd` | statistic + drift decision | **stochastic (rollout)** | KSWIN draws a random window sample; compare under a seed / agreeing regime | — |
 | Multivariate: `dfr_kldist`→`DfrKldist` | per-step divergence + drift decision | **exact** | histogram KL `divergence` ≤1e-9; drift @31 on the frozen 2-feature stream | `multivariate.R` → `test_quality_multivariate.py` |
-| Sketch: `dfr_iks`→`DfrIks` (incremental KS) | per-step `D` statistic + drift decision | **exact (seeded)** | seeded LCG tie-break → with `seed=42` both sides, `max\|ΔD\|`=0.0 and drift identical (first @91); also `IKS`==`scipy.ks_2samp` in `test_quality_detectors.py` | `sketch.R` → `test_quality_sketch.py` |
+| Sketch: `dfr_iks`→`DfrIks` (incremental KS) | per-step `D` statistic + drift decision | **exact (seeded)** | seeded LCG tie-break → with `seed=42` both sides, `max\|ΔD\|`=0.0 and drift identical (first @91); also `IKS`==`scipy.ks_2samp` in `test_quality_math.py` | `sketch.R` → `test_quality_sketch.py` |
 | Statistical: `dfr_onlinebcp`→`DfrOnlinebcp` (Bayesian online CP) | per-step `max_prob`+`location` + drift decision | **exact** | both columns ≤1e-9; drift @81 on the frozen numeric stream | `statistical.R` → `test_quality_statistical.py` |
 | Structural: `dfr_dde`→`DfrDde` (JS feature-drift) | per-step `drifting` count + drift decision | **exact** | `drifting` ≤1e-9; drift @74 on the frozen 2-feature stream (`test="js"`, `seed=42`) | `structural.R` → `test_quality_structural.py` |
 | Sketch / online (IKS/onlinebcp/greedyks/qts) | statistic + indices | **(rollout)** | IKS==`ks_2samp`, `ks_sf`==`kstwo` already locked | — |
@@ -118,12 +120,14 @@ generator and a frozen CSV stream; the rest are the rollout (M-series, mirroring
 - **M-E3 (partial):** univariate deterministic ADWIN + PageHinkley committed (exact,
   `univariate.R` + `univariate_ref.json`). Remaining: LBDD/MCDD (backend — Levene/Shapiro p from
   R vs scipy; compare the decision), KSWIN/PADD (stochastic — random window sample; seed/agreeing
-  regime). Keep the `scipy` extra invariants from `test_quality_detectors.py`.
+  regime). Keep the `scipy` extra invariants from `test_quality_math.py`.
 - **M-E4 (partial):** multivariate `dfr_kldist`→`DfrKldist`, sketch `dfr_iks`→`DfrIks`, and
   statistical `dfr_onlinebcp`→`DfrOnlinebcp`, and structural `dfr_dde`→`DfrDde` committed (all
   exact; IKS exact-under-seed). Remaining: sketch/online (greedyks/qts — ✨ native, some already
   vs scipy), `dfr_aedd` (autoencoder — heavy/stochastic), `dfr_llr2` (n_baseline=4096), statistical
   (`dfr_psi`/`dfr_cosine`/`dfr_eikmeans`/`dfr_mmqt` — large default windows / training batches),
   studentized (`dfr_studd` — teacher/student), adaptation.
-- **M-E5:** split `test_quality_detectors.py` into `test_quality_contract.py` (docstring/contract
-  hygiene) + the per-family R-parity guards; build the authoritative matrix + `mapeamento.md`.
+- **M-E5 (done):** `test_quality_detectors.py` split into `test_quality_contract.py` (hygiene +
+  fit/reset contract) and `test_quality_math.py` (scipy/brute-force invariants); the per-family
+  R-parity guards are the `test_quality_<family>.py` files above. Remaining: a `mapeamento.md`
+  for dalheimdall once the rollout families land.
