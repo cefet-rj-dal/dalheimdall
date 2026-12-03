@@ -1,0 +1,137 @@
+# Parity Verification for the `heimdall` → `dalheimdall` Port
+
+*Profile R (reimplementation). Derives from the backbone
+`../../pydaltoolbox/develop/parity.md`; uniformization standard across the five Python ports:
+`../../pydaltoolbox/develop/parity-uniformizacao.md`. Artifacts in `develop/parity/` — see its
+`README.md`.*
+
+> **Purpose.** How we verify that `dalheimdall` (the Python port) reproduces `heimdall` (the
+> original R package), specialized to **concept-drift detection** over data streams. It shares
+> the general methodology of the backbone (central hazard, taxonomy of disagreement, bug
+> localization, threats to validity); this document adapts the invariants to streaming drift
+> detectors and records the `heimdall`-specific case studies.
+
+---
+
+## 1. The shared protocol (condensed)
+
+1. **Freeze** the input stream once; export to CSV; both sides read the same bytes/order.
+2. **Choose** the coarsest decision-level invariant per detector family.
+3. **Compare** decisions, not representations.
+4. **Classify** each disagreement: exact / benign-stochastic / benign-numeric / weak-default /
+   structural / real defect.
+5. **Evidence** every "benign" verdict.
+6. **Localize** defects by bisecting to the smallest primitive.
+7. **Fix** defects on **both** sides (ask before editing the reference).
+8. **Lock** the outcome with a guard and keep the runnable `<family>.R` generator next to its
+   frozen input and committed JSON reference.
+
+**Central hazard.** A drift detector is a *stateful stream automaton*: its output at step *i*
+depends on the whole prefix. Two runs are comparable only on the **same stream in the same
+order** — so we freeze the stream to CSV and feed byte-identical input to both sides.
+
+---
+
+## 2. Invariants per detector family
+
+Most `heimdall` detectors are **deterministic** given the stream, so the strongest invariant
+applies: the per-step statistic matches **value-wise** and the per-step drift decision matches
+**exactly**.
+
+| Family (R → Py) | Invariant compared |
+|---|---|
+| Error-based (`dfr_ddm`/`dfr_eddm`/`dfr_hddm`/`dfr_ecdd`/`dfr_cusum`) | the per-step numeric drifter output (`max\|Δ\| ≤ 1e-9`) **and** the per-step drift boolean (exact), plus first-drift index and sticky `drifted` |
+| Univariate window (`dfr_adwin`/`dfr_page_hinkley`/`dfr_kswin`/`dfr_lbdd`/`dfr_mcdd`/`dfr_padd`) | the per-step statistic (tol/exact per backend) and the drift decision; KSWIN/IKS also vs `scipy.stats.ks_2samp` as an extra invariant |
+| Sketch / online (`IKS`, `onlinebcp`, `greedyks`, `qts`) | the statistic (exact vs `scipy` where applicable) and the detection indices |
+| Multivariate (`dfr_dde`, divergence-based) | the per-step divergence and the drift decision |
+| Studentized / adaptive (`dfr_studd`, `dfr_aedd`) | the per-step statistic and the drift decision |
+| Workflow / adaptation (`DriftWorkflow`, `AdpRetrain`, `AdpRecurrent`) | the adaptation events (retrain/recur indices) over a frozen stream |
+
+> **Structural note (fit vs update_state).** On both sides `fit()` retains only the per-step
+> **numeric** drifter output (R `.fit_vector_stream` collects `last_drifter_output`; Python
+> `drifter_output` is the same single column). The per-step **drift boolean** is returned by
+> `update_state()` and is *not* stored in `drifter_output`; the sticky verdict is `drifted`.
+> The generators reconstruct the drift vector by driving `update_state()` so the reference
+> carries both. (This corrected a docstring that claimed a `drift` column — see §4.1.)
+
+---
+
+## 3. Reference side
+
+References are generated against the R `heimdall` checkout
+(`pkgload::load_all("c:/Git/dal/heimdall")`, R 4.5.0). **Reference is not ground truth**: where
+the R behavior is itself wrong, fix it on the R side with Eduardo's OK — parity means
+*agreement after both are correct*.
+
+Until this pass, `dalheimdall` had **no R-parity harness** at all: the single
+a single `tests/test_quality_detectors.py` mixed docstring/contract hygiene with *mathematical*
+parity against `scipy`/brute force (IKS vs `ks_2samp`, `ks_sf` vs `kstwo`, …). That file is now
+split (M-E5) into `test_quality_contract.py` (hygiene + fit/reset contract) and
+`test_quality_math.py` (the scipy/brute-force invariants, kept as a valuable **extra** invariant
+that is *not* R↔Python parity). This document started the committed R-parity ritual, mirroring
+pytspredit/pyharbinger.
+
+---
+
+## 4. Case studies
+
+### 4.1 `drifter_output` has no `drift` column — a docstring overclaim (Python side)
+Writing the error-based reference exercised the port and showed that `drifter_output` carries
+only the numeric statistic (e.g. `miss_prob`), **not** the `drift` column five error-based
+docstrings advertised. R behaves the same (its `fit` keeps only `last_drifter_output`), so the
+*behavior* is parity-faithful and the *docstring* was wrong. Fixed the five docstrings
+(`DfrDdm/DfrEddm/DfrHddm/DfrEcdd/DfrCusum`) to describe the real contract (numeric column only;
+drift flag via `update_state()`; sticky `drifted`). *The act of writing a parity reference
+flushed out a latent documentation defect* — the backbone's lesson in miniature.
+
+---
+
+## 5. The R↔Python parity matrix
+
+Verdict legend (shared across the DAL ports — see the uniformization standard): **exact**
+(≤~1e-9, deterministic) · **near-exact** · **backend** · **stochastic** · **quality** ·
+**value-wise** · **✨** (new interface) · **🐞** (fixed on both sides).
+
+As of this pass, one family is committed as an R-free guard with a runnable `<family>.R`
+generator and a frozen CSV stream; the rest are the rollout (M-series, mirroring pytspredit M3).
+
+| Family | Invariant | Verdict | Evidence | Guard / generator |
+|---|---|---|---|---|
+| Error-based: `dfr_ddm`→`DfrDdm`, `dfr_eddm`→`DfrEddm`, `dfr_hddm`→`DfrHddm` | per-step numeric output + drift decision | **exact** 🐞 | `max\|Δ\|` ≤1e-9 on the statistic; drift vectors identical; first drift ddm@84 / eddm@112 / hddm@88 on the frozen stream; docstring fix §4.1 | `error_based.R` → `test_quality_error_based.py` |
+| Error-based: `dfr_ecdd`→`DfrEcdd`, `dfr_cusum`→`DfrCusum` | per-step numeric output + drift decision | **exact** | `Z`/`g` ≤1e-9; ecdd drift @83, cusum no drift on the frozen stream | `error_based.R` → `test_quality_error_based.py` |
+| Univariate window: `dfr_adwin`→`DfrAdwin`, `dfr_page_hinkley`→`DfrPageHinkley` | per-step statistic + drift decision | **exact** | `width`/`ph_statistic` ≤1e-9; drift adwin @127, page_hinkley @89 | `univariate.R` → `test_quality_univariate.py` |
+| Univariate: `dfr_lbdd`→`DfrLbdd` (Levene p) | per-step `levene_p` + drift decision | **exact** | `levene_p` ≤1e-9 (~1.3e-15); drift @85 — R Levene == scipy Levene | `backend.R` → `test_quality_backend.py` |
+| Univariate: `dfr_mcdd`→`DfrMcdd` (Shapiro p) | Shapiro p-values + drift outcome | **backend** | `old/new_shapiro_p` agree ≤1e-9 on the overlap; `comparison_p` diverges (~2.4e-3) and the output-start step differs, flipping the exact drift index (py @91 / R @88) — both still detect drift | `backend.R` → `test_quality_backend.py` |
+| Univariate: `dfr_kswin`→`DfrKswin` | statistic + drift decision | **stochastic (deferred)** | draws a random window sample; R `sample` ≠ numpy RNG, so not reproducible cross-language even under a shared seed — needs an agreeing-regime/distributional check | — |
+| `dfr_padd`→`DfrPadd` | statistic + drift decision | **stochastic/heavy (deferred)** | neural detector (random init + sampling, `chunk_size=200`); belongs with the torch-backed detectors | — |
+| Multivariate: `dfr_kldist`→`DfrKldist` | per-step divergence + drift decision | **exact** | histogram KL `divergence` ≤1e-9; drift @31 on the frozen 2-feature stream | `multivariate.R` → `test_quality_multivariate.py` |
+| Sketch: `dfr_iks`→`DfrIks` (incremental KS) | per-step `D` statistic + drift decision | **exact (seeded)** | seeded LCG tie-break → with `seed=42` both sides, `max\|ΔD\|`=0.0 and drift identical (first @91); also `IKS`==`scipy.ks_2samp` in `test_quality_math.py` | `sketch.R` → `test_quality_sketch.py` |
+| Statistical: `dfr_onlinebcp`→`DfrOnlinebcp` (Bayesian online CP) | per-step `max_prob`+`location` + drift decision | **exact** | both columns ≤1e-9; drift @81 on the frozen numeric stream | `statistical.R` → `test_quality_statistical.py` |
+| Structural: `dfr_dde`→`DfrDde` (JS feature-drift) | per-step `drifting` count + drift decision | **exact** | `drifting` ≤1e-9; drift @74 on the frozen 2-feature stream (`test="js"`, `seed=42`) | `structural.R` → `test_quality_structural.py` |
+| Sketch / online (IKS/onlinebcp/greedyks/qts) | statistic + indices | **(rollout)** | IKS==`ks_2samp`, `ks_sf`==`kstwo` already locked | — |
+| Multivariate (`dfr_dde`), Studentized (`dfr_studd`/`dfr_aedd`) | divergence/statistic + decision | **(rollout)** | — | — |
+| Adaptation (`DriftWorkflow`/`AdpRetrain`/`AdpRecurrent`) | adaptation event indices | **(rollout)** | — | — |
+
+---
+
+## 6. Open items (parity maturity rollout)
+
+- **M-E1 (done):** error-based DDM/EDDM/HDDM committed as an R-free guard; frozen stream +
+  `error_based.R` + `error_based_ref.json`; five docstrings fixed.
+- **M-E2 (done):** `error_based.R` extended to ECDD + CUSUM (both exact).
+- **M-E3 (partial):** univariate deterministic ADWIN + PageHinkley committed (exact,
+  `univariate.R` + `univariate_ref.json`). Remaining: LBDD/MCDD (backend — Levene/Shapiro p from
+  R vs scipy; compare the decision), KSWIN/PADD (stochastic — random window sample; seed/agreeing
+  regime). Keep the `scipy` extra invariants from `test_quality_math.py`.
+- **M-E4 (partial):** multivariate `dfr_kldist`→`DfrKldist`, sketch `dfr_iks`→`DfrIks`, and
+  statistical `dfr_onlinebcp`→`DfrOnlinebcp`, and structural `dfr_dde`→`DfrDde` committed (all
+  exact; IKS exact-under-seed). Remaining: sketch/online (greedyks/qts — ✨ native, some already
+  vs scipy), `dfr_aedd` (autoencoder — heavy/stochastic), `dfr_llr2` (n_baseline=4096), statistical
+  (`dfr_psi`/`dfr_cosine`/`dfr_eikmeans`/`dfr_mmqt` — large default windows / training batches),
+  studentized (`dfr_studd` — teacher/student), adaptation. Univariate `dfr_lbdd`→`DfrLbdd`
+  committed **exact** and `dfr_mcdd`→`DfrMcdd` committed **backend** (`backend.R`); KSWIN/PADD
+  deferred as stochastic (cross-language RNG / neural).
+- **M-E5 (done):** `test_quality_detectors.py` split into `test_quality_contract.py` (hygiene +
+  fit/reset contract) and `test_quality_math.py` (scipy/brute-force invariants); the per-family
+  R-parity guards are the `test_quality_<family>.py` files above. Remaining: a `mapeamento.md`
+  for dalheimdall once the rollout families land.

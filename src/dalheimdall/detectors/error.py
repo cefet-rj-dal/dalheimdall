@@ -48,8 +48,9 @@ class DfrDdm(ErrorBased):
         drifted: ``bool`` flag set to ``True`` once at least one drift has been
             detected since initialization or the last ``reset_state()``.
         drifter_output: ``pandas.DataFrame`` populated by ``fit()`` with column
-            ``miss_prob`` (running error rate estimate at each step) and
-            ``drift`` (boolean drift indicator).
+            ``miss_prob`` (running error rate estimate at each step), mirroring R
+            ``heimdall``. The per-step drift flag is returned by ``update_state()``,
+            not retained in ``drifter_output``; ``drifted`` holds the sticky result.
 
     References:
         Gama, J., Medas, P., Castillo, G., and Rodrigues, P. P. (2004).
@@ -183,8 +184,10 @@ class DfrEddm(ErrorBased):
         drifted: ``bool`` flag set to ``True`` once at least one drift has been
             detected since initialization or the last ``reset_state()``.
         drifter_output: ``pandas.DataFrame`` populated by ``fit()`` with column
-            ``mean_distance`` (running mean distance between consecutive errors)
-            and ``drift`` (boolean drift indicator).
+            ``mean_distance`` (running mean distance between consecutive errors),
+            mirroring R ``heimdall``. The per-step drift flag is returned by
+            ``update_state()``, not retained in ``drifter_output``; ``drifted`` holds
+            the sticky result.
 
     References:
         Baena-Garcia, M., del Campo-Avila, J., Fidalgo, R., Bifet, A.,
@@ -331,8 +334,9 @@ class DfrHddm(ErrorBased):
         drifted: ``bool`` flag set to ``True`` once at least one drift has been
             detected since initialization or the last ``reset_state()``.
         drifter_output: ``pandas.DataFrame`` populated by ``fit()`` with column
-            ``estimation`` (running mean error estimate) and ``drift`` (boolean
-            drift indicator).
+            ``estimation`` (running mean error estimate), mirroring R ``heimdall``.
+            The per-step drift flag is returned by ``update_state()``, not retained in
+            ``drifter_output``; ``drifted`` holds the sticky result.
 
     References:
         Frias-Blanco, I., del Campo-Avila, J., Ramos-Jimenez, G., Morales-Bueno, R.,
@@ -504,8 +508,9 @@ class DfrEcdd(ErrorBased):
         drifted: ``bool`` flag set to ``True`` once at least one drift has been
             detected since initialization or the last ``reset_state()``.
         drifter_output: ``pandas.DataFrame`` populated by ``fit()`` with column
-            ``Z`` (EWMA statistic at each step) and ``drift`` (boolean drift
-            indicator).
+            ``Z`` (EWMA statistic at each step), mirroring R ``heimdall``. The
+            per-step drift flag is returned by ``update_state()``, not retained in
+            ``drifter_output``; ``drifted`` holds the sticky result.
 
     References:
         Ross, G. J., Adams, N. M., Tasoulis, D. K., and Hand, D. J. (2012).
@@ -620,8 +625,9 @@ class DfrCusum(ErrorBased):
         drifted: ``bool`` flag set to ``True`` once at least one drift has been
             detected since initialization or the last ``reset_state()``.
         drifter_output: ``pandas.DataFrame`` populated by ``fit()`` with column
-            ``g`` (cumulative sum statistic at each step) and ``drift`` (boolean
-            drift indicator).
+            ``g`` (cumulative sum statistic at each step), mirroring R ``heimdall``.
+            The per-step drift flag is returned by ``update_state()``, not retained in
+            ``drifter_output``; ``drifted`` holds the sticky result.
 
     References:
         Muthukrishnan, S., Berg, E., and Wu, Y. (2007). Sequential change detection
