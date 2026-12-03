@@ -1,47 +1,95 @@
-# ADWIN (`DfrAdwin`) — Online Prediction with `AdpRetrain`
+# ADWIN Example
 
-This example plugs `DfrAdwin` into `AdpRetrain` alongside a `pydaltoolbox.ClaDtree` classifier to detect concept drift and retrain adaptively.
+ADWIN (Adaptive Windowing) is a sequential detector that maintains a variable-length window and checks whether old and recent observations still look statistically compatible. It is a strong starting point when you want a general detector for changes in a numeric monitored signal.
 
-**Reference:** Bifet, A., and Gavaldà, R. (2007). *Learning from time-changing data with adaptive windowing*. SIAM International Conference on Data Mining (SDM), 443-448. doi:10.1137/1.9781611972771.42
+In this example, ADWIN is used on a univariate stream, so the interpretation is **virtual concept drift**.
+
+**Reference:** Bifet, A., and Gavaldà, R. (2007). *Learning from time-changing data with adaptive windowing*. SIAM International Conference on Data Mining. <doi:10.1137/1.9781611972771.42>
+
+## Learning goal
+
+This example is a compact template for online prediction with distribution-based central-tendency drift monitoring with dalheimdall.
 
 ```python
+# Load dalheimdall and the built-in synthetic data stream.
+from datetime import datetime
+
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import pydaltoolbox as dal
 import dalheimdall as ph
+```
 
-rng = np.random.default_rng(42)
-x1 = rng.normal(0.0, 1.0, size=(120, 2))
-y1 = (x1[:, 0] > 0.0).astype(int)
-x2 = rng.normal(3.0, 1.0, size=(120, 2))
-y2 = (x2[:, 0] <= 3.0).astype(int)
-x = np.vstack([x1, x2])
-y = np.concatenate([y1, y2]).astype(str)
-df = pd.DataFrame({"x1": x[:, 0], "x2": x[:, 1], "y": y})
+```python
+# Fix the seed to make the example reproducible.
+seed = 1
+rng = np.random.default_rng(seed)
+```
 
-wf = ph.AdpRetrain(
-    model=dal.ClaDtree("y", slevels=["0", "1"], random_state=42),
-    drift_method=ph.DfrAdwin(target_feat='x1', delta=0.002),
-    warmup_size=40,
+```python
+# Load the univariate stream and derive the binary monitored signal.
+st_drift_examples = ph.datasets.st_drift_examples()
+df = st_drift_examples["uv_vct_real_drift"].copy()
+```
+
+```python
+# Plot the binary stream monitored by ADWIN.
+plt.figure(figsize=(8, 4))
+plt.scatter(np.arange(len(df)), df["serie"], s=10, c=np.where(df["target"], "red", "black"))
+plt.show()
+```
+
+```python
+# Define features
+features = ["serie"]
+
+## Force Target as Factor
+target = "target"
+df[target] = df[target].astype(str)
+slevels = sorted(df[target].unique())
+
+# Model threshold
+th = 0.5
+
+# Simulation parameters
+batch_size = 50
+warmup_size = batch_size * 2
+# Define the AdpRetrain model
+model = ph.AdpRetrain(
+    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    drift_method=ph.DfrAdwin(target_feat="serie"),  # Using ADWIN
+    norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
+    warmup_size=warmup_size,  # Warmup size used to train models
+    incremental_memory=False,  # Do not force retrain in each batch
+    class_balance="inactive",  # No class balancing
+    target_uni_drifter=False,  # Uses each features individually
+    active_warmup=False,  # Only trains when warmup_size rows are available
+    verbose=True,  # Shows status messages
 )
+```
 
-sim = ph.StreamPrediction(wf, features=["x1", "x2"], target="y", batch_size=40).fit(df)
-print(sim.results.drop(columns=["elapsed"]).round(3).to_string(index=False))
-s = sim.summary
-print()
-print(
-    f"Accuracy {s['accuracy']:.3f} | Precision {s['precision']:.3f} | "
-    f"Recall {s['recall']:.3f} | F1 {s['f1']:.3f} | Drifts {s['drifts']}"
-)
+```python
+# Simulation
+sim = ph.StreamPrediction(model, features=features, target=target, batch_size=batch_size, th=th).fit(df)
+results = sim.results.drop(columns=["elapsed"])
+```
 
-fig, ax = plt.subplots(figsize=(7, 2.8))
-ax.plot(sim.results["batch"], sim.results["accuracy"], marker="o", color="steelblue", label="Accuracy")
-for b in sim.drifts:
-    ax.axvline(b, color="crimson", linestyle="--", label="Drift" if b == sim.drifts[0] else None)
-ax.set_title("AdpRetrain + DfrAdwin — Prequential Accuracy per Batch")
-ax.set_xlabel("Batch")
-ax.set_ylabel("Accuracy")
-ax.set_ylim(-0.05, 1.05)
-ax.legend()
+```python
+# Print the positions where DDM detected drift.
+print(results)
+```
+
+```python
+# Calculate metrics
+print(f"Precision {sim.summary['precision']} Recall {sim.summary['recall']} F1 {sim.summary['f1']} Accuracy {sim.summary['accuracy']}")
+```
+
+```python
+plt.figure(figsize=(8, 4))
+plt.scatter(np.arange(len(df)), df["serie"], s=10, c=np.where(df[target] == "True", "red", "black"))
+plt.axvline(250, color="blue", linestyle="--")
+for drift_index in sim.drifts:
+    plt.axvline(drift_index * batch_size, color="red", linestyle="--")
+plt.show()
 ```

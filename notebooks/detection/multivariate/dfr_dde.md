@@ -1,35 +1,86 @@
-# DDE (`DfrDde`) — Drift Detection Example
+# Domino Drift Effect (DDE) Example
 
-DDE (Domino Drift Effect) tracks how drift propagates across correlated feature subsets by evaluating subset-wise divergence curves and scoring multivariate **virtual concept drift**.
+`DfrDde` monitors a subset of features in a multivariate stream and uses a correlation-based domino curve to estimate the drift probability of the unmonitored features. Because it monitors input distributions, it targets **virtual concept drift**.
 
-**Reference:** Szucs, G., and Nemeth, M. (2025). *Domino drift effect approach for probability estimation of feature drift in high-dimensional data*. Knowledge and Information Systems, 67, 4597-4621. doi:10.1007/s10115-025-02362-0
+**Reference:** Szűcs, G., and Németh, M. (2025). *Domino drift effect approach for probability estimation of feature drift in high-dimensional data*. Knowledge and Information Systems, 67, 4597-4621. <doi:10.1007/s10115-025-02362-0>
 
-## Learning Goal
+## Learning goal
 
-1. Prepare a stream with a known drift point.
-2. Instantiate `DfrDde`.
-3. Run sequential monitoring (`update_state()` / `fit()`).
-4. Inspect the detected drift points and diagnostic plot.
+This example demonstrates how to monitor a subset of correlated features with `DfrDde`:
+
+1. create a 6-feature stream divided into two correlated groups (`a1..a3` and `b1..b3`);
+2. monitor only `a1` and `b1` with `DfrDde`;
+3. inspect the estimated DDE curve and the predicted drift scores for unmonitored features;
+4. visualize the monitored feature alongside detected drifts.
 
 ```python
+# Load pydaltoolbox and dalheimdall.
+from datetime import datetime
+
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+import pydaltoolbox as dal
 import dalheimdall as ph
+```
 
-rng = np.random.default_rng(14)
-part1 = pd.DataFrame(rng.normal(0.0, 0.5, size=(80, 3)), columns=["x1", "x2", "x3"])
-part2 = pd.DataFrame(rng.normal(3.5, 0.5, size=(80, 3)), columns=["x1", "x2", "x3"])
-stream = pd.concat([part1, part2], ignore_index=True)
+```python
+# Fix the seed for reproducibility.
+rng = np.random.default_rng(1)
+```
 
-detector = ph.DfrDde(window_size=40, threshold=0.2)
-detector.fit(stream)
-print("Drift detected:", detector.drifted)
+```python
+# Generate six features in two correlated groups; the first group shifts twice.
+n = 400
 
-fig, ax = plt.subplots(figsize=(8, 3))
-ax.plot(stream["x1"], label="x1", alpha=0.8)
-ax.axvline(80, color="crimson", linestyle="--", label="True shift")
-ax.set_title("DfrDde — Domino Drift Effect")
-ax.set_xlabel("Observation")
-ax.legend()
+
+def make_block(n, shift):
+    a = rng.normal(shift, 1, n)
+    b = rng.standard_normal(n)
+    return pd.DataFrame({
+        "a1": a + rng.normal(0, 0.3, n),
+        "a2": a + rng.normal(0, 0.3, n),
+        "a3": a + rng.normal(0, 0.3, n),
+        "b1": b + rng.normal(0, 0.3, n),
+        "b2": b + rng.normal(0, 0.3, n),
+        "b3": b + rng.normal(0, 0.3, n),
+    })
+
+
+stream = pd.concat([make_block(n, 0), make_block(n, 3), make_block(n, 3), make_block(n, 6)], ignore_index=True)
+```
+
+```python
+# Monitor only a1 and b1; DDE predicts drift on the unmonitored features.
+detector = ph.DfrDde(
+    monitored=["a1", "b1"],
+    test="ks",
+    threshold=1e-3,
+    window_size=200,
+    monitoring_step=50,
+)
+model = detector.fit(stream)
+```
+
+```python
+# Inspect the DDE curve, per-feature drift scores, and detected events.
+print(model.curve)
+print(model.feature_drift)
+print(model.detections)
+```
+
+```python
+# Plot monitored feature a1 with the confirmed drift detections.
+plt.figure(figsize=(8, 4))
+plt.plot(np.arange(len(stream)), stream["a1"])
+plt.xlabel("Observation")
+plt.ylabel("a1")
+plt.title("DfrDde detections on group A")
+for d in model.detections:
+    plt.axvline(d["observation"], color="red", linestyle="--")
+plt.show()
+```
+
+```python
+print(f"Successfull run at {datetime.now()}")
 ```

@@ -1,35 +1,73 @@
-# MMQT (`DfrMmqt`) — Drift Detection Example
+# Multimodal QuantTree (MMQT) Example
 
-MMQT (Multimodal QuantTree) builds a quantile histogram partition over multivariate reference data and runs a distribution-free batch hypothesis test to detect **virtual concept drift**.
+`DfrMmqt` fits one QuantTree histogram per modality discovered via k-means on initial training batches, then tests each incoming batch against its closest modality. It targets **virtual concept drift** in multimodal batch streams.
 
-**Reference:** Boracchi, G., Carrera, D., Cervellera, C., and Macciò, D. (2018). *QuantTree: Histograms for change detection in multivariate data streams*. ICML 2018, PMLR 80, 639-648.
+**Reference:** Stucchi, D., Carrera, D., and Boracchi, G. (2023). *Kernel-Based and QuantTree Multimodal Change Detection in Data Streams*. IEEE Transactions on Neural Networks and Learning Systems. <doi:10.1109/TNNLS.2022.3176731>
 
-## Learning Goal
+## Learning goal
 
-1. Prepare a stream with a known drift point.
-2. Instantiate `DfrMmqt`.
-3. Run sequential monitoring (`update_state()` / `fit()`).
-4. Inspect the detected drift points and diagnostic plot.
+This example demonstrates batch-wise multimodal monitoring with `DfrMmqt`:
+
+1. build a 2D stream of batches alternating between two modes, where the first mode shifts after batch 50;
+2. fit `DfrMmqt` on the stream;
+3. inspect the discovered number of modalities and the flagged batches;
+4. plot the batch test statistic against its threshold.
 
 ```python
+# Load pydaltoolbox and dalheimdall.
+from datetime import datetime
+
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+import pydaltoolbox as dal
 import dalheimdall as ph
+```
 
-rng = np.random.default_rng(20)
-part1 = pd.DataFrame(rng.normal(0.0, 0.8, size=(100, 2)), columns=["x1", "x2"])
-part2 = pd.DataFrame(rng.normal(3.0, 0.8, size=(100, 2)), columns=["x1", "x2"])
-stream = pd.concat([part1, part2], ignore_index=True)
+```python
+# Fix the seed for reproducibility.
+rng = np.random.default_rng(1)
+```
 
-detector = ph.DfrMmqt(window_size=50, batch_size=25, alpha=0.01)
-detector.fit(stream)
-print("Drift detected:", detector.drifted)
+```python
+# Batches of 64 points alternating between two modes; mode 1 shifts after batch 50.
+def make_batch(center):
+    return pd.DataFrame({"x": rng.normal(center, 1, 64), "y": rng.normal(center, 1, 64)})
 
-fig, ax = plt.subplots(figsize=(8, 3))
-ax.plot(stream["x1"], label="x1", alpha=0.8)
-ax.axvline(100, color="crimson", linestyle="--", label="True shift")
-ax.set_title("DfrMmqt — Multimodal QuantTree Drift Detection")
-ax.set_xlabel("Observation")
-ax.legend()
+
+centers = [0, 4] * 25 + [1.5, 4] * 10
+stream = pd.concat([make_batch(c) for c in centers], ignore_index=True)
+```
+
+```python
+# Fit MMQT on the multimodal batch stream.
+detector = ph.DfrMmqt(nu=64, n_train_batches=40, bins=8, n_repeats=2, n_sim=1000, seed=1)
+model = detector.fit(stream)
+print(model.model["n_modalities"])
+```
+
+```python
+# Identify batches whose statistic exceeded the threshold.
+out = model.drifter_output
+evaluated = np.flatnonzero(out["statistic"].notna())
+drifts = np.flatnonzero(out["statistic"] > out["threshold"])
+print((drifts + 1) // 64)
+```
+
+```python
+# Plot batch test statistics and threshold.
+batch = (evaluated + 1) / 64
+plt.figure(figsize=(8, 4))
+plt.plot(batch, out["statistic"].iloc[evaluated], marker="o")
+plt.plot(batch, out["threshold"].iloc[evaluated], color="blue", linestyle="--")
+plt.xlabel("Batch index")
+plt.ylabel("MMQT statistic")
+plt.title("DfrMmqt batch statistics")
+for idx in drifts:
+    plt.axvline((idx + 1) / 64, color="red", linestyle="--")
+plt.show()
+```
+
+```python
+print(f"Successfull run at {datetime.now()}")
 ```

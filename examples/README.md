@@ -19,6 +19,14 @@ If you are new to `dalheimdall`, a practical reading order is:
 3. **Scale to richer streams:** explore [Multivariate](detection/multivariate/README.md), [Neural & Deep CPD](detection/neural/README.md), and [Ensemble](detection/ensemble/README.md) detectors.
 4. **Handle recurring concepts:** finish with [Concept Management](concept-management/README.md) to reuse previously learned models instead of retraining from scratch.
 
+## Folder Contents
+
+Inside each leaf category folder under `examples/`:
+
+- `*.md`: rendered walkthroughs.
+- `fig/`: figures generated during rendering.
+- `python/`: extracted pure Python scripts for users who prefer a plain script version.
+
 ## Generating the Rendered Examples
 
 The sources are executable Markdown notebooks under `notebooks/`. Run the converter from any directory to execute and render all examples:

@@ -1,78 +1,132 @@
-# Recurrent Concepts (`recurrent_incremental` / REMIND-I)
+# Recurrent-concept model manager
 
-`recurrent_incremental()` (`AdpRecurrent`, the REMIND-I method) is a drift-adaptive classifier that **stores and reuses concepts** across recurring regimes: when a regime seen before comes back, it reactivates the concept it had already learned instead of training a new one. This example streams a recurring `A -> B -> A` regime through `StreamPrediction` and contrasts REMIND-I with the baseline `adapt_incremental()` (a single incrementally trained model, no reuse): the concept id that served the first `A` block **reappears** when `A` returns, while the baseline keeps one concept throughout.
+`AdpRecurrent` is a drift-adaptive classifier that **stores and reuses concepts** across recurring
+regimes: when a regime that was seen before comes back, the model reactivates the concept it had already
+learned instead of training a new one from scratch. `recurrent_incremental()` is a ready-made derivation
+of `AdpRecurrent` that reproduces the REMIND-I method with the published defaults (incremental
+training of the active concept, a concept pool with a PSI selector and a learned limit).
 
-**Reference:** Gama, J., Žliobaitė, I., Bifet, A., Pechenizkiy, M., and Bouchachia, A. (2014). *A survey on concept drift adaptation*. ACM Computing Surveys, 46(4), 1-37. doi:10.1145/2523813
+This example contrasts it with the baseline `adapt_incremental()` (a single incrementally trained model,
+no concept reuse) on a stream whose regime alternates `A -> B -> A`.
+
+**Reference:** Gama, J., Žliobaitė, I., Bifet, A., Pechenizkiy, M., and Bouchachia, A. (2014). *A survey on concept drift adaptation*. ACM Computing Surveys, 46(4), 1-37. <doi:10.1145/2523813>
+
+## Learning goal
+
+See how the recurrent-concept model **reuses** a concept when an old regime returns (the answering
+concept id cycles back), while a single-model baseline keeps one concept throughout.
 
 
 ```
-import numpy as np
+# Load dalheimdall and pydaltoolbox (for the base classifier).
 import pandas as pd
+import numpy as np
 import pydaltoolbox as dal
 import dalheimdall as ph
+```
 
+
+```
+# Fix the seed to make the example reproducible.
 rng = np.random.default_rng(1)
+```
 
 
+```
+# Build a synthetic stream with a recurring regime: A -> B -> A.
+# Each regime has its own feature shift and its own decision boundary, so a model
+# trained for A does not fit B and vice versa.
 def gen_regime(regime, n=100):
-    # Each regime has its own feature shift and its own decision boundary, so a
-    # model trained for A does not fit B and vice versa.
-    x1 = rng.uniform(-1.0, 1.0, n) + (0.8 if regime == "B" else 0.0)
-    x2 = rng.uniform(-1.0, 1.0, n)
+    x1 = rng.uniform(-1, 1, n) + (0.8 if regime == "B" else 0)
+    x2 = rng.uniform(-1, 1, n)
     positive = (x2 > 0.3) if regime == "A" else (x2 < -0.3)
-    return pd.DataFrame({"x1": x1, "x2": x2, "y": positive.astype(int).astype(str)})
+    return pd.DataFrame({"x1": x1, "x2": x2, "target": positive.astype(str)})
 
 
-regimes = ["A", "A", "A", "B", "B", "B", "A", "A", "A"]  # 9 batches: A -> B -> A
-df = pd.concat([gen_regime(r) for r in regimes], ignore_index=True)
+regimes = [r for r in ["A", "B", "A"] for _ in range(3)]   # 9 batches of 100 rows (A,A,A,B,B,B,A,A,A)
+batches = [gen_regime(r, n=100) for r in regimes]
+
+features = ["x1", "x2"]
+target = "target"
+slevels = ["False", "True"]
+```
 
 
-def run_stream(workflow):
-    sim = ph.StreamPrediction(workflow, features=["x1", "x2"], target="y", batch_size=100).fit(df)
-    table = sim.results[["batch", "concept", "f1"]].copy()
-    table.insert(1, "regime", regimes)
-    return sim, table.round(3)
+```
+# A helper that streams the batches through a model with stream_prediction and
+# records, per batch, which concept answered (its id) and the F1.
+def run_stream(model):
+    df = pd.concat(batches, ignore_index=True)
+    sim = ph.StreamPrediction(model, features=features, target=target, batch_size=100).fit(df)
+    res = sim.results
+    concept = res["concept"] if "concept" in res.columns else pd.Series([pd.NA] * len(res))
+    concept = concept.astype("Int64")
+    return pd.DataFrame({"batch": res["batch"], "regime": regimes,
+                         "concept": concept, "f1": res["f1"].round(3)})
+```
 
 
-def concept_ids(sim):
-    return " ".join("-" if pd.isna(c) else str(int(c)) for c in sim.results["concept"])
-
-
+```
 # REMIND-I: recurrent-concept model with a PSI selector and a small pool.
 remind = ph.recurrent_incremental(
-    method=dal.ClaDtree("y", slevels=["0", "1"], random_state=42),
+    method=dal.ClaNb(target, slevels),
     train_size=250,
-    numerical_cols=["x1", "x2"],
+    numerical_cols=features,
     n_slots=4,
     n_tiles=5,
 )
-sim_remind, res_remind = run_stream(remind)
-
-# Baseline: a single incrementally trained model (no concept reuse).
-baseline = ph.adapt_incremental(
-    method=dal.ClaDtree("y", slevels=["0", "1"], random_state=42),
-    train_size=250,
-)
-sim_base, _ = run_stream(baseline)
-
-print("REMIND-I — per-batch concept and F1:")
-print(res_remind.to_string(index=False))
-print("\nConcept ids — REMIND-I:", concept_ids(sim_remind))
-print("Concept ids — baseline:", concept_ids(sim_base))
+res_remind = run_stream(remind)
+print(res_remind)
 ```
 
-    REMIND-I — per-batch concept and F1:
-     batch regime  concept    f1
-         1      A      NaN   NaN
-         2      A      NaN   NaN
-         3      A      NaN   NaN
-         4      B      1.0   NaN
-         5      B      2.0 0.754
-         6      B      2.0 1.000
-         7      A      2.0   NaN
-         8      A      1.0 1.000
-         9      A      1.0 1.000
-    
-    Concept ids — REMIND-I: - - - 1 2 2 2 1 1
-    Concept ids — baseline: - - - 1 1 1 1 1 1
-    
+       batch regime  concept     f1
+    0      1      A     <NA>    NaN
+    1      2      A     <NA>    NaN
+    2      3      A     <NA>    NaN
+    3      4      B        1    NaN
+    4      5      B        2    NaN
+    5      6      B        2  1.000
+    6      7      A        2    NaN
+    7      8      A        1  1.000
+    8      9      A        1  0.984
+
+
+
+```
+# Baseline: a single incrementally trained model (no concept reuse).
+baseline = ph.adapt_incremental(
+    method=dal.ClaNb(target, slevels),
+    train_size=250,
+)
+res_base = run_stream(baseline)
+print(res_base)
+```
+
+       batch regime  concept     f1
+    0      1      A     <NA>    NaN
+    1      2      A     <NA>    NaN
+    2      3      A     <NA>    NaN
+    3      4      B        1    NaN
+    4      5      B        1  0.921
+    5      6      B        1  1.000
+    6      7      A        1    NaN
+    7      8      A        1  1.000
+    8      9      A        1  0.984
+
+
+
+```
+# The recurrent model reuses a concept when regime A returns: the concept id
+# that served the first A block reappears in the last A block. The baseline
+# keeps a single concept the whole time.
+def concept_ids(res):
+    return " ".join("NA" if pd.isna(c) else str(c) for c in res["concept"])
+
+
+print("REMIND-I  concept ids:", concept_ids(res_remind))
+print("baseline  concept ids:", concept_ids(res_base))
+```
+
+    REMIND-I  concept ids: NA NA NA 1 2 2 2 1 1
+    baseline  concept ids: NA NA NA 1 1 1 1 1 1
+

@@ -2,7 +2,10 @@
 
 Executable jupytext Markdown files under ``notebooks/`` are run and exported to
 the same relative location under ``examples/``. Binary outputs (plots, for
-example) are written to ``fig/<notebook-name>/`` next to the rendered document.
+example) are written to ``fig/<notebook-name>/`` next to the rendered document,
+and the code cells are also extracted into a plain script at
+``python/<notebook-name>.py`` (the counterpart of the ``r/`` scripts that
+``heimdall``'s ``conversor.R`` extracts with ``knitr::purl``).
 README files are navigation sources and are copied without notebook execution.
 
 Run from any working directory::
@@ -20,6 +23,7 @@ import io
 import re
 import shutil
 import sys
+import warnings
 from pathlib import Path, PurePosixPath
 from urllib.parse import unquote, urlsplit
 
@@ -79,7 +83,9 @@ def _execute_in_process(nb) -> None:
         if cell.cell_type != "code":
             continue
         buf = io.StringIO()
-        with contextlib.redirect_stdout(buf):
+        with contextlib.redirect_stdout(buf), warnings.catch_warnings():
+            # ``plt.show()`` keeps the plain scripts interactive; under Agg it only warns.
+            warnings.filterwarnings("ignore", message=".*non-interactive.*")
             exec(cell.source, namespace)  # noqa: S102
         outputs = []
         out_text = buf.getvalue()
@@ -116,6 +122,14 @@ def _write_rendered_notebook(src: Path, out: Path) -> None:
         resource.write_bytes(data)
 
     out.write_text(body, encoding="utf-8", newline="\n")
+    _write_script(nb, out.parent / "python" / f"{src.stem}.py")
+
+
+def _write_script(nb, script: Path) -> None:
+    """Extract the code cells into a plain Python script (mirror of ``knitr::purl``)."""
+    chunks = [cell.source.strip("\n") for cell in nb.cells if cell.cell_type == "code"]
+    script.parent.mkdir(parents=True, exist_ok=True)
+    script.write_text("\n\n".join(chunks) + "\n", encoding="utf-8", newline="\n")
 
 
 def build_one(src: Path) -> Path:

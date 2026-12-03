@@ -1,65 +1,135 @@
-# KL-Dist (`DfrKldist`) — Online Prediction with `AdpRetrain`
+# KLDIST Example
 
-This example plugs `DfrKldist` into `AdpRetrain` alongside a `pydaltoolbox.ClaDtree` classifier to detect concept drift and retrain adaptively.
+This detector compares historical and recent windows through the Kullback-Leibler divergence. It is a direct way to monitor whether the observed distribution itself is changing over time.
 
-**Reference:** Dasu, T., Krishnan, S., Venkatasubramanian, S., and Yi, K. (2006). *An information-theoretic approach to detecting changes in multi-dimensional data streams*. Symposium on the Interface of Statistics, Computing Science, and Applications.
+In this example, KLDIST is used for **virtual concept drift** detection.
+
+**Reference:** Kullback, S., and Leibler, R. A. (1951). *On information and sufficiency*. The Annals of Mathematical Statistics, 22(1), 79-86. <doi:10.1214/aoms/1177729694>
+
+## Learning goal
+
+This example is a compact template for online prediction with distribution-based central-tendency drift monitoring with dalheimdall.
 
 
 ```
+# Load dalheimdall and the built-in synthetic data stream.
+from datetime import datetime
+
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import pydaltoolbox as dal
 import dalheimdall as ph
-
-rng = np.random.default_rng(42)
-x1 = rng.normal(0.0, 1.0, size=(120, 2))
-y1 = (x1[:, 0] > 0.0).astype(int)
-x2 = rng.normal(3.0, 1.0, size=(120, 2))
-y2 = (x2[:, 0] <= 3.0).astype(int)
-x = np.vstack([x1, x2])
-y = np.concatenate([y1, y2]).astype(str)
-df = pd.DataFrame({"x1": x[:, 0], "x2": x[:, 1], "y": y})
-
-wf = ph.AdpRetrain(
-    model=dal.ClaDtree("y", slevels=["0", "1"], random_state=42),
-    drift_method=ph.DfrKldist(window_size=30, threshold=0.5),
-    warmup_size=40,
-)
-
-sim = ph.StreamPrediction(wf, features=["x1", "x2"], target="y", batch_size=40).fit(df)
-print(sim.results.drop(columns=["elapsed"]).round(3).to_string(index=False))
-s = sim.summary
-print()
-print(
-    f"Accuracy {s['accuracy']:.3f} | Precision {s['precision']:.3f} | "
-    f"Recall {s['recall']:.3f} | F1 {s['f1']:.3f} | Drifts {s['drifts']}"
-)
-
-fig, ax = plt.subplots(figsize=(7, 2.8))
-ax.plot(sim.results["batch"], sim.results["accuracy"], marker="o", color="steelblue", label="Accuracy")
-for b in sim.drifts:
-    ax.axvline(b, color="crimson", linestyle="--", label="Drift" if b == sim.drifts[0] else None)
-ax.set_title("AdpRetrain + DfrKldist — Prequential Accuracy per Batch")
-ax.set_xlabel("Batch")
-ax.set_ylabel("Accuracy")
-ax.set_ylim(-0.05, 1.05)
-ax.legend()
 ```
 
-     batch  tp  fp  tn  fn  drifted  accuracy  precision  recall    f1
-         1   0   0   0   0    False       NaN        NaN     NaN   NaN
-         2  18   0  22   0    False     1.000      1.000     1.0 1.000
-         3  18   0  22   0    False     1.000      1.000     1.0 1.000
-         4  17  23   0   0    False     0.425      0.425     1.0 0.596
-         5  17  23   0   0    False     0.425      0.425     1.0 0.596
-         6  21  19   0   0    False     0.525      0.525     1.0 0.689
-    
-    Accuracy 0.675 | Precision 0.583 | Recall 1.000 | F1 0.737 | Drifts 0
-    
+
+```
+# Fix the seed to make the example reproducible.
+seed = 1
+rng = np.random.default_rng(seed)
+```
+
+
+```
+# Load the univariate stream and derive the binary monitored signal.
+st_drift_examples = ph.datasets.st_drift_examples()
+df = st_drift_examples["mv_vct_real_drift"].copy()
+```
+
+
+```
+# Plot the binary stream monitored by ADWIN.
+plt.figure(figsize=(8, 4))
+plt.scatter(np.arange(len(df)), df["serie1"], s=10, c=np.where(df["target"], "red", "black"))
+plt.show()
+```
 
 
     
-![png](fig/dfr_kldist/output_1_1.png)
+![png](fig/dfr_kldist/output_4_0.png)
+    
+
+
+
+```
+# Define features
+features = ["serie1", "serie2"]
+
+## Force Target as Factor
+target = "target"
+df[target] = df[target].astype(str)
+slevels = sorted(df[target].unique())
+
+# Model threshold
+th = 0.5
+
+# Simulation parameters
+batch_size = 50
+warmup_size = batch_size * 2
+# Define the AdpRetrain model
+model = ph.AdpRetrain(
+    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    drift_method=ph.DfrKldist(window_size=batch_size * 2, breaks=20, threshold=0.35),  # Using KLDIST
+    norm_class=ph.NrmMemory(norm_class=dal.ZScore()),  # Normalization with Z-Score
+    warmup_size=warmup_size,  # Warmup size used to train models
+    incremental_memory=False,  # Do not force retrain in each batch
+    class_balance="inactive",  # No class balancing
+    target_uni_drifter=False,  # Uses each features individually
+    active_warmup=False,  # Only trains when warmup_size rows are available
+    verbose=True,  # Shows status messages
+)
+```
+
+
+```
+# Simulation
+sim = ph.StreamPrediction(model, features=features, target=target, batch_size=batch_size, th=th).fit(df)
+results = sim.results.drop(columns=["elapsed"])
+```
+
+    AdpRetrain detected a drift, discarding old data
+
+
+
+```
+# Print the positions where DDM detected drift.
+print(results)
+```
+
+       batch  tp  fp  tn  fn  drifted  accuracy  precision    recall        f1
+    0      1   0   0   0   0    False       NaN        NaN       NaN       NaN
+    1      2   0   0   0   0    False       NaN        NaN       NaN       NaN
+    2      3  28   3  19   0    False      0.94   0.903226  1.000000  0.949153
+    3      4  27   3  20   0    False      0.94   0.900000  1.000000  0.947368
+    4      5  21   4  25   0    False      0.92   0.840000  1.000000  0.913043
+    5      6  25  25   0   0     True      0.50   0.500000  1.000000  0.666667
+    6      7   0   0   0   0    False       NaN        NaN       NaN       NaN
+    7      8  24   0  23   3    False      0.94   1.000000  0.888889  0.941176
+    8      9  21   0  23   6    False      0.88   1.000000  0.777778  0.875000
+    9     10  18   1  26   5    False      0.88   0.947368  0.782609  0.857143
+
+
+
+```
+# Calculate metrics
+print(f"Precision {sim.summary['precision']} Recall {sim.summary['recall']} F1 {sim.summary['f1']} Accuracy {sim.summary['accuracy']}")
+```
+
+    Precision 0.82 Recall 0.9213483146067416 F1 0.8677248677248677 Accuracy 0.8571428571428571
+
+
+
+```
+plt.figure(figsize=(8, 4))
+plt.scatter(np.arange(len(df)), df["serie1"], s=10, c=np.where(df[target] == "True", "red", "black"))
+plt.axvline(250, color="blue", linestyle="--")
+for drift_index in sim.drifts:
+    plt.axvline(drift_index * batch_size, color="red", linestyle="--")
+plt.show()
+```
+
+
+    
+![png](fig/dfr_kldist/output_9_0.png)
     
 

@@ -1,36 +1,64 @@
-# HDDM (`DfrHddm`) — Drift Detection Example
+# HDDM Example
 
-HDDM (Hoeffding Drift Detection Method, HDDM_A) applies Hoeffding's inequality to bound moving averages of binary classification errors, providing theoretical false-positive guarantees for **real concept drift**.
+HDDM_A uses Hoeffding bounds to test whether the mean of the monitored error stream has increased more than expected under stationarity. In practice, this makes it a detector for **real concept drift**.
 
-**Reference:** Frías-Blanco, I., del Campo-Ávila, J., Ramos-Jiménez, G., Morales-Bueno, R., Ortiz-Díaz, A., and Caballero-Mota, Y. (2015). *Online and non-parametric drift detection methods based on Hoeffding's bounds*. IEEE TKDE, 27(3), 810-823. doi:10.1109/TKDE.2014.2345382
+**Reference:** Frias-Blanco, I., del Campo-Avila, J., Ramos-Jimenez, G., Morales-Bueno, R., Ortiz-Diaz, A., and Caballero-Mota, Y. (2015). *Online and nonparametric drift detection methods based on Hoeffding's bounds*. IEEE Transactions on Knowledge and Data Engineering, 27(3), 810-823. <doi:10.1109/TKDE.2014.2345382>
 
-## Learning Goal
+## Learning goal
 
-1. Prepare a stream with a known drift point.
-2. Instantiate `DfrHddm`.
-3. Replay the stream with `StreamDetection` and collect the alarms.
-4. Inspect the detected drift points and diagnostic plot.
+This example demonstrates how to use a statistically grounded error-based detector within the standard dalheimdall workflow.
 
 ```python
+# Load dalheimdall and the synthetic stream example.
+from datetime import datetime
+
 import matplotlib.pyplot as plt
 import numpy as np
+import pandas as pd
 import dalheimdall as ph
+```
 
-rng = np.random.default_rng(5)
-errors = np.concatenate([(rng.random(150) < 0.05).astype(int), (rng.random(150) < 0.40).astype(int)])
+```python
+# Fix the seed for reproducibility.
+seed = 1
+rng = np.random.default_rng(seed)
+```
 
-detector = ph.DfrHddm(drift_confidence=0.001, warning_confidence=0.005)
-sim = ph.StreamDetection(detector).fit(errors)
-drifts = sim.drifts
+```python
+# Load the stream and derive the binary monitored signal.
+st_drift_examples = ph.datasets.st_drift_examples()
+data = st_drift_examples["uv_virtual_drift"].copy()
+data["prediction"] = st_drift_examples["uv_virtual_drift"]["serie"] > 4
+```
 
-print("Detected drift indices:", drifts)
+```python
+# Plot the binary stream that HDDM_A will monitor.
+plt.figure(figsize=(8, 4))
+plt.scatter(np.arange(len(data)), data["prediction"], s=10, facecolors="none", edgecolors="black")
+plt.show()
+```
 
-fig, ax = plt.subplots(figsize=(8, 3))
-ax.plot(np.convolve(errors, np.ones(15) / 15, mode="same"), label="Rolling error rate")
-for d in drifts:
-    ax.axvline(d, color="crimson", linestyle="--", label="Drift" if d == drifts[0] else None)
-ax.set_title("DfrHddm — Hoeffding Drift Detection")
-ax.set_xlabel("Observation")
-ax.set_ylabel("Error rate")
-ax.legend()
+```python
+# Instantiate the HDDM_A detector.
+model = ph.DfrHddm()
+```
+
+```python
+# Process the stream sequentially and record the detector alarms.
+sim = ph.StreamDetection(model).fit(data["prediction"])
+detection = sim.events
+```
+
+```python
+# Print the detected drift points.
+print(detection[detection["type"] == "drift"])
+```
+
+```python
+# Overlay the alarms on the original numeric stream.
+plt.figure(figsize=(8, 4))
+plt.scatter(np.arange(len(data)), data["serie"], s=10, facecolors="none", edgecolors="black")
+for drift_index in detection.loc[detection["type"] == "drift", "idx"]:
+    plt.axvline(drift_index, color="red", linestyle="--")
+plt.show()
 ```

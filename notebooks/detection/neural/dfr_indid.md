@@ -1,41 +1,76 @@
-# InDiD (`DfrIndid`) — Drift Detection Example
+# InDiD (Instant Disorder Detection) Example
 
-InDiD trains a sequence-to-sequence LSTM with an expected-detection-delay and false-alarm objective (`indid()`) and deploys it online via `DfrIndid` to flag change points in sequential streams.
+`DfrIndid` wraps a sequence-to-sequence LSTM model trained with the InDiD (or BCE) loss (`indid()`) to output the probability of a change point at every step of an incoming stream. It detects **virtual concept drift**.
 
-**Reference:** Romanenkova, E., Stepikin, A., Morozov, M., and Zaytsev, A. (2022). *InDiD: Instant disorder detection via a principled neural network*. ACM Multimedia, 3152-3162. doi:10.1145/3503161.3548182
+**Reference:** Romanenkova, E., Stepikin, A., Morozov, M., and Zaytsev, A. (2022). *InDiD: Instant disorder detection via a principled neural network*. Proceedings of the 30th ACM International Conference on Multimedia, 3152-3162. <doi:10.1145/3503161.3548182>
 
-## Learning Goal
+## Learning goal
 
-1. Prepare a stream with a known drift point.
-2. Instantiate `DfrIndid`.
-3. Run sequential monitoring (`update_state()` / `fit()`).
-4. Inspect the detected drift points and diagnostic plot.
+This example shows the two-step workflow of `DfrIndid`:
+
+1. generate labelled training sequences and train an `indid()` model;
+2. wrap the trained model in `DfrIndid` and monitor a new stream;
+3. inspect the step-by-step change probabilities in `drifter_output`;
+4. plot the probability curve and the detected drift point.
 
 ```python
+# Load pydaltoolbox and dalheimdall.
+from datetime import datetime
+
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+import pydaltoolbox as dal
 import dalheimdall as ph
+```
 
-rng = np.random.default_rng(24)
-x = np.zeros((10, 24, 2))
-y = np.zeros((10, 24))
-for i in range(10):
-    x[i, :12] = rng.normal(0.0, 0.3, size=(12, 2))
-    x[i, 12:] = rng.normal(3.0, 0.3, size=(12, 2))
-    y[i, 12:] = 1.0
+```python
+# Fix the seed for reproducibility.
+rng = np.random.default_rng(1)
+```
 
-model = ph.indid(x, y, hidden_size=8, epochs=15, learning_rate=0.05, seed=24)
-detector = ph.DfrIndid(model, threshold=0.5)
-detector.fit(pd.DataFrame(x[0], columns=["x1", "x2"]))
-print("Drift detected:", detector.drifted)
+```python
+# Build labelled training sequences (half with a change point, half stationary).
+def make_sequences(n):
+    change = rng.integers(2, 33, n)
+    change[: n // 2] = 33
+    steps = np.arange(1, 33)
+    x = np.vstack([rng.normal(np.where(steps < c, 1, 6), 1) for c in change])
+    labels = np.vstack([(steps >= c).astype(float) for c in change])
+    return {"x": x, "labels": labels}
 
-fig, ax = plt.subplots(figsize=(8, 3))
-ax.plot(detector.drifter_output["probability"], label="Change probability")
-ax.axhline(0.5, color="gray", linestyle=":", label="Threshold")
-ax.axvline(12, color="crimson", linestyle="--", label="True change point")
-ax.set_title("DfrIndid — Supervised Sequence-to-Sequence Disorder Detection")
-ax.set_xlabel("Time step")
-ax.set_ylabel("Probability")
-ax.legend()
+
+train = make_sequences(160)
+```
+
+```python
+# Train the InDiD model and monitor a new stream with a shift at observation 21.
+indid_model = ph.indid(train["x"], train["labels"], T=8, learning_rate=0.02, epochs=25, seed=1)
+stream = pd.DataFrame({"value": np.concatenate([rng.normal(1, 1, 20), rng.normal(6, 1, 12)])})
+detector = ph.DfrIndid(indid_model, threshold=0.5).fit(stream)
+```
+
+```python
+# Inspect probabilities and first drift alarm.
+out = detector.drifter_output
+drifts = np.flatnonzero(out["probability"] > 0.5)
+print(drifts)
+```
+
+```python
+# Plot the InDiD change probability curve.
+plt.figure(figsize=(8, 4))
+plt.plot(np.arange(len(out)), out["probability"], marker="o")
+plt.ylim(0, 1)
+plt.xlabel("Observation")
+plt.ylabel("Change probability")
+plt.title("DfrIndid output")
+plt.axhline(0.5, color="blue", linestyle="--")
+if len(drifts) > 0:
+    plt.axvline(drifts[0], color="red", linestyle="--")
+plt.show()
+```
+
+```python
+print(f"Successfull run at {datetime.now()}")
 ```

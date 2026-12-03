@@ -1,43 +1,73 @@
-# STUDD (`DfrStudd`) — Drift Detection Example
+# Student-Teacher Unsupervised Drift Detection (STUDD) Example
 
-STUDD (Student-Teacher Unsupervised Drift Detection) trains a student model to mimic a teacher model's predictions and monitors the student-teacher disagreement rate with an error-based detector to flag **virtual/unsupervised concept drift**.
+`DfrStudd` trains a student model to mimic a teacher classifier on initial data and monitors the student-teacher disagreement stream with Page-Hinkley. True labels are requested only after a drift alarm to retrain the models. It detects **virtual concept drift** affecting the decision boundary.
 
-**Reference:** Cerqueira, V., Gomes, H. M., Bifet, A., and Torgo, L. (2023). *STUDD: A student-teacher method for unsupervised concept drift detection*. Machine Learning, 112, 4351-4378. doi:10.1007/s10994-022-06188-7
+**Reference:** Cerqueira, V., Gomes, H. M., Bifet, A., and Torgo, L. (2023). *STUDD: A student-teacher method for unsupervised concept drift detection*. Machine Learning, 112, 4351-4378. <doi:10.1007/s10994-022-06188-7>
 
-## Learning Goal
+## Learning goal
 
-1. Prepare a stream with a known drift point.
-2. Instantiate `DfrStudd`.
-3. Run sequential monitoring (`update_state()` / `fit()`).
-4. Inspect the detected drift points and diagnostic plot.
+This example shows how to run `DfrStudd` with a `pydaltoolbox` classifier:
+
+1. build a 2D classification stream where observations concentrate near the class boundary after row 1200;
+2. wrap a random forest teacher (`ClaRf`) inside `DfrStudd`;
+3. run `fit()` and inspect the drift alarms and number of labels requested (`model.labels_used`);
+4. visualize the disagreement stream and detected drifts.
 
 ```python
+# Load pydaltoolbox and dalheimdall.
+from datetime import datetime
+
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import pydaltoolbox as dal
 import dalheimdall as ph
+```
 
-rng = np.random.default_rng(26)
-x1 = rng.normal(0.0, 1.0, size=(120, 2))
-y1 = (x1[:, 0] > 0.0).astype(int)
-x2 = rng.normal(3.0, 1.0, size=(120, 2))
-y2 = (x2[:, 0] <= 3.0).astype(int)
-stream = pd.DataFrame(np.vstack([x1, x2]), columns=["x1", "x2"])
-stream["y"] = np.concatenate([y1, y2]).astype(str)
+```python
+# Fix the seed for reproducibility.
+rng = np.random.default_rng(1)
+```
 
+```python
+# Two classes separated by x1 + x2 = 0; after row 1200 points cluster near the boundary.
+n = 2400
+x = rng.standard_normal((n, 2))
+x[1200:, 1] = -x[1200:, 0] + rng.normal(0, 0.2, 1200)
+y = np.where(x[:, 0] + x[:, 1] > 0, "a", "b")
+stream = pd.DataFrame({"x1": x[:, 0], "x2": x[:, 1], "class": y})
+```
+
+```python
+# Configure teacher classifier and run STUDD.
+teacher = dal.ClaRf("class", ["a", "b"], ntree=20)
 detector = ph.DfrStudd(
-    teacher=dal.ClaDtree("y", slevels=["0", "1"], random_state=42),
-    window_size=60,
-    seed=26,
+    teacher,
+    detector=ph.DfrPageHinkley(delta=0.001, threshold=20),
+    window_size=400,
+    seed=1,
 )
-detector.fit(stream)
-print("Drift detected:", detector.drifted)
+model = detector.fit(stream)
+drifts = np.flatnonzero(model.drifter_output["drift"] == 1)
+print(drifts)
+print(f"Labels used: {model.labels_used} out of {len(stream)}")
+```
 
-fig, ax = plt.subplots(figsize=(8, 3))
-ax.plot(stream["x1"], label="x1", alpha=0.8)
-ax.axvline(120, color="crimson", linestyle="--", label="Shift")
-ax.set_title("DfrStudd — Student-Teacher Unsupervised Drift Detection")
-ax.set_xlabel("Observation")
-ax.legend()
+```python
+# Plot the rolling student-teacher mimicking error and detected drifts.
+err = model.drifter_output["error"]
+rolling_err = err.fillna(0).rolling(50).mean()
+plt.figure(figsize=(8, 4))
+plt.plot(np.arange(len(rolling_err)), rolling_err)
+plt.xlabel("Observation")
+plt.ylabel("Rolling mimicking error")
+plt.title("DfrStudd mimicking error and alarms")
+plt.axvline(1200, color="blue", linestyle="--")
+for idx in drifts:
+    plt.axvline(idx, color="red", linestyle="--")
+plt.show()
+```
+
+```python
+print(f"Successfull run at {datetime.now()}")
 ```

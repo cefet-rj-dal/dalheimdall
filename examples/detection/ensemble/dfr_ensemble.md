@@ -1,53 +1,94 @@
-# Ensemble (CEDD / FEDD) (`DfrEnsemble`) — Drift Detection Example
+# Ensemble Drift Detector (CEDD / FEDD) Example
 
-DfrEnsemble combines multiple distribution-based drift detectors via crisp (`tolerance=0`, CEDD) or fuzzy temporal-tolerance voting (`tolerance > 0`, FEDD) for robust multivariate drift detection.
+`DfrEnsemble` combines multiple drift detectors using crisp voting (CEDD) or fuzzy voting over a tolerance window `k` (FEDD), supporting `"majority"`, `"efer"` and `"threshold"` voting rules. The drift type depends on the member detectors.
 
-**Reference:** Giusti Tavares, L., et al. (2025). *Fuzzy-based ensemble method for robust concept drift detection in multivariate time series*. IJCNN 2025. doi:10.1109/IJCNN64981.2025.11228919
+**Reference:** Giusti Tavares, L., Carvalho, L., Machado, R., Carvalho, D., Pacitti, E., Porto, F., and Ogasawara, E. (2025). *Fuzzy Ensemble for Concept Drift Detection*. International Joint Conference on Neural Networks (IJCNN).
 
-## Learning Goal
+## Learning goal
 
-1. Prepare a stream with a known drift point.
-2. Instantiate `DfrEnsemble`.
-3. Run sequential monitoring (`update_state()` / `fit()`).
-4. Inspect the detected drift points and diagnostic plot.
+This example compares crisp and fuzzy ensemble voting on a univariate stream:
+
+1. build a stream with a clear shift in the mean;
+2. combine `DfrPageHinkley`, `DfrKswin` and `DfrAdwin` inside `DfrEnsemble`;
+3. compare crisp majority (`tolerance = 0`) with fuzzy majority (`tolerance = 50`);
+4. visualize the fuzzy ensemble detections on the stream.
 
 
 ```
+# Load pydaltoolbox and dalheimdall.
+from datetime import datetime
+
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+import pydaltoolbox as dal
 import dalheimdall as ph
-
-rng = np.random.default_rng(28)
-part1 = pd.DataFrame(rng.normal(0.0, 1.0, size=(100, 3)), columns=["x1", "x2", "x3"])
-part2 = pd.DataFrame(rng.normal(2.5, 1.0, size=(100, 3)), columns=["x1", "x2", "x3"])
-stream = pd.concat([part1, part2], ignore_index=True)
-
-detector = ph.DfrEnsemble(
-    drifter_list=[
-        ph.DfrAdwin(target_feat="x1"),
-        ph.DfrPageHinkley(target_feat="x2"),
-        ph.DfrPsi(target_feat="x3", window_size=40, threshold=0.25),
-    ],
-    voting="majority",
-    tolerance=25.0,
-)
-detector.fit(stream)
-print("Drift detected:", detector.drifted)
-
-fig, ax = plt.subplots(figsize=(8, 3))
-ax.plot(stream["x1"], label="x1", alpha=0.8)
-ax.axvline(100, color="crimson", linestyle="--", label="True shift")
-ax.set_title("DfrEnsemble — Fuzzy Ensemble Drift Detection (FEDD)")
-ax.set_xlabel("Observation")
-ax.legend()
 ```
 
-    Drift detected: False
-    
+
+```
+# Fix the seed for reproducibility.
+rng = np.random.default_rng(1)
+```
+
+
+```
+# Load the synthetic univariate stream.
+st_drift_examples = ph.datasets.st_drift_examples()
+serie = st_drift_examples["uv_virtual_drift"]
+```
+
+
+```
+# Define the ensemble members.
+members_crisp = {
+    "ph": ph.DfrPageHinkley(target_feat="serie"),
+    "kswin": ph.DfrKswin(target_feat="serie", seed=1),
+    "adwin": ph.DfrAdwin(target_feat="serie"),
+}
+members_fuzzy = {
+    "ph": ph.DfrPageHinkley(target_feat="serie"),
+    "kswin": ph.DfrKswin(target_feat="serie", seed=1),
+    "adwin": ph.DfrAdwin(target_feat="serie"),
+}
+```
+
+
+```
+# Run crisp majority (tolerance = 0) and fuzzy majority (tolerance = 50).
+crisp = ph.DfrEnsemble(members_crisp, voting="majority", tolerance=0).fit(serie)
+fuzzy = ph.DfrEnsemble(members_fuzzy, voting="majority", tolerance=50).fit(serie)
+print(crisp.events)
+print(fuzzy.events)
+```
+
+    []
+    [203, 282, 478]
+
+
+
+```
+# Plot the stream with fuzzy ensemble detections overlaid.
+plt.figure(figsize=(8, 4))
+plt.scatter(np.arange(len(serie)), serie["serie"], s=10, facecolors="none", edgecolors="black")
+plt.xlabel("Observation")
+plt.ylabel("serie")
+plt.title("DfrEnsemble (FEDD) detections")
+for idx in fuzzy.events:
+    plt.axvline(idx, color="red", linestyle="--")
+plt.show()
+```
 
 
     
-![png](fig/dfr_ensemble/output_1_1.png)
+![png](fig/dfr_ensemble/output_6_0.png)
     
+
+
+
+```
+print(f"Successfull run at {datetime.now()}")
+```
+
+    Successfull run at 2026-12-03 18:15:07.210058
 

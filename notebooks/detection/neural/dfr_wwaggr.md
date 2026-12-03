@@ -1,38 +1,78 @@
-# WWAggr (`DfrWwAggr`) — Drift Detection Example
+# WWAggr (Window Wasserstein Aggregation) Example
 
-WWAggr aggregates change-point scores from an ensemble of representation or deep CPD models (`tscp2`, `ts2vec`, `indid`) using sliding-window Wasserstein (or MMD) distances between anchor and current score distributions.
+`DfrWwAggr` aggregates the calibrated change-point scores of an ensemble of deep change-point detectors (`cpd_ensemble_fit()` + `cpd_calibrate()`) using window Wasserstein distance (or MMD / summary statistics) and raises an alarm when the aggregated score exceeds `threshold`. It detects **virtual concept drift**.
 
-**Reference:** Stepikin, A., Romanenkova, E., and Zaytsev, A. (2025). *WWAggr: A window Wasserstein-based aggregation for ensemble change point detection*. IEEE ICDM 2025, 1535-1544. doi:10.1109/ICDM65498.2025.00163
+**Reference:** Stepikin, A., Romanenkova, E., and Zaytsev, A. (2025). *WWAggr: A window Wasserstein-based aggregation for ensemble change point detection*. 2025 IEEE International Conference on Data Mining (ICDM), 1535-1544. <doi:10.1109/ICDM65498.2025.00163>
 
-## Learning Goal
+## Learning goal
 
-1. Prepare a stream with a known drift point.
-2. Instantiate `DfrWwAggr`.
-3. Run sequential monitoring (`update_state()` / `fit()`).
-4. Inspect the detected drift points and diagnostic plot.
+This example shows the full workflow of `DfrWwAggr`:
+
+1. generate labelled training sequences and fit a `cpd_ensemble_fit()` ensemble;
+2. calibrate the ensemble with `cpd_calibrate()`;
+3. wrap the calibrated ensemble in `DfrWwAggr` and monitor a stream with a mean shift;
+4. plot the aggregated Wasserstein score and the detected drift point.
 
 ```python
+# Load pydaltoolbox and dalheimdall.
+from datetime import datetime
+
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+import pydaltoolbox as dal
 import dalheimdall as ph
+```
 
-rng = np.random.default_rng(27)
-x = np.zeros((6, 32, 2))
-for i in range(6):
-    x[i, :16] = rng.normal(0.0, 0.3, size=(16, 2))
-    x[i, 16:] = rng.normal(3.0, 0.3, size=(16, 2))
+```python
+# Fix the seed for reproducibility.
+rng = np.random.default_rng(1)
+```
 
-ens = ph.cpd_ensemble([ph.tscp2(x, window=4, hidden=8, seed=1), ph.ts2vec(x, window=4, hidden=8, seed=2)])
-detector = ph.DfrWwAggr(ens, threshold=0.05, method="wasserstein", window_size=3)
-detector.fit(pd.DataFrame(x[0], columns=["x1", "x2"]))
-print("Drift detected:", detector.drifted)
+```python
+# Generate labelled training sequences (half with a change point, half stationary).
+def make_sequences(n):
+    change = rng.integers(5, 25, n)
+    change[: n // 2] = 25
+    steps = np.arange(1, 25)
+    x = np.vstack([rng.normal(np.where(steps < c, 0, 3), 1) for c in change])
+    return {"x": x, "labels": np.vstack([(steps >= c).astype(float) for c in change])}
 
-fig, ax = plt.subplots(figsize=(8, 3))
-ax.plot(detector.drifter_output["score"], label="WWAggr score")
-ax.axvline(16, color="crimson", linestyle="--", label="True change point")
-ax.set_title("DfrWwAggr — Window Wasserstein Ensemble CPD")
-ax.set_xlabel("Time step")
-ax.set_ylabel("Score")
-ax.legend()
+
+train = make_sequences(96)
+```
+
+```python
+# Fit and calibrate a 3-member BCE ensemble.
+ensemble = ph.cpd_ensemble_fit(
+    train["x"], train["labels"],
+    model="bce", n_models=3, epochs=10, learning_rate=0.01, seed=1,
+)
+ensemble = ph.cpd_calibrate(ensemble, train["x"], train["labels"])
+```
+
+```python
+# Monitor a stream whose mean shifts from 0 to 3 at observation 16.
+stream = pd.DataFrame({"value": np.concatenate([rng.standard_normal(15), rng.normal(3, 1, 15)])})
+detector = ph.DfrWwAggr(ensemble, window_size=2).fit(stream)
+out = detector.drifter_output
+drifts = np.flatnonzero(out["drift"] == 1)
+print(drifts)
+```
+
+```python
+# Plot the aggregated WWAggr score across the stream.
+plt.figure(figsize=(8, 4))
+plt.plot(np.arange(len(out)), out["score"], marker="o")
+plt.xlabel("Observation")
+plt.ylabel("WWAggr score")
+plt.title("DfrWwAggr detections")
+plt.axhline(0.5, color="blue", linestyle="--")
+for idx in drifts:
+    plt.axvline(idx, color="red", linestyle="--")
+plt.show()
+```
+
+```python
+print(f"Successfull run at {datetime.now()}")
 ```

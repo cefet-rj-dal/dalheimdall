@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
-from pydaltoolbox import ClaDtree, ClaNb
+from pydaltoolbox import ClaDtree, ClaNb, ClaRf
 
 from dalheimdall import benchmark
 from dalheimdall.detectors import (
@@ -116,6 +116,25 @@ def test_studd_and_proton():
     proton.fit(p_stream)
     assert bool(proton.drifter_output["calibrated"].iloc[-1]) is True
     assert proton.drifter_output["proto_score"].iloc[-1] > 0.5
+
+
+def test_studd_seed_drives_teacher_and_student_fits():
+    # With the default student (a copy of the teacher) and no random_state, the
+    # seed must give the two random forests different draws, as R's .rng_state().
+    rng = np.random.default_rng(1)
+    n = 1200
+    x = rng.standard_normal((n, 2))
+    x[600:, 1] = -x[600:, 0] + rng.normal(0.0, 0.2, 600)
+    y = np.where(x[:, 0] + x[:, 1] > 0, "a", "b")
+    stream = pd.DataFrame({"x1": x[:, 0], "x2": x[:, 1], "class": y})
+
+    def run(seed: int) -> pd.DataFrame:
+        det = DfrStudd(ClaRf("class", ["a", "b"], ntree=10), window_size=200, seed=seed)
+        return det.fit(stream).drifter_output
+
+    out = run(1)
+    assert out["error"].sum() > 0
+    pd.testing.assert_frame_equal(out, run(1))
 
 
 def test_ensemble_vote_and_dfr_ensemble():

@@ -1,22 +1,59 @@
-# Passive Baseline (`DfrPassive`) — Drift Detection Example
+# Passive Baseline Example
 
-DfrPassive is a blind-retrain baseline that reports drift on every observation or batch, serving as a passive adaptation benchmark against active drift detectors.
+`DfrPassive` is a dummy detector that reports a drift on every observation. It does not monitor anything; it exists as an upper baseline for adaptation: a model wrapped with it is retrained on every batch, which is what a passive (blind) adaptation strategy does.
 
-**Reference:** Gama, J., Žliobaitė, I., Bifet, A., Pechenizkiy, M., and Bouchachia, A. (2014). *A survey on concept drift adaptation*. ACM Computing Surveys, 46(4), 1-37. doi:10.1145/2523813
+**Reference:** Gama, J., Žliobaitė, I., Bifet, A., Pechenizkiy, M., and Bouchachia, A. (2014). *A survey on concept drift adaptation*. ACM Computing Surveys, 46(4), 1-37. <doi:10.1145/2523813>
 
-## Learning Goal
+## Learning goal
 
-1. Prepare a stream with a known drift point.
-2. Instantiate `DfrPassive`.
-3. Run sequential monitoring (`update_state()` / `fit()`).
-4. Inspect the detected drift points and diagnostic plot.
+This example shows that the passive baseline follows the same streaming loop as every other detector, and that it signals a drift at every step.
 
 ```python
-import numpy as np
-import dalheimdall as ph
+# Load dalheimdall and the synthetic stream example.
+from datetime import datetime
 
-detector = ph.DfrPassive()
-detector.fit(np.arange(10, dtype=float))
-print("Drift detected:", detector.drifted)
-print("Output rows   :", len(detector.drifter_output))
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+import dalheimdall as ph
+```
+
+```python
+# Fix the seed for reproducibility.
+seed = 1
+rng = np.random.default_rng(seed)
+```
+
+```python
+# Load the univariate numeric stream used in this example.
+st_drift_examples = ph.datasets.st_drift_examples()
+serie = st_drift_examples["uv_virtual_drift"]
+```
+
+```python
+# Plot the stream; it has four known change points.
+plt.figure(figsize=(8, 4))
+plt.scatter(np.arange(len(serie)), serie["serie"], s=10, facecolors="none", edgecolors="black")
+plt.show()
+```
+
+```python
+# Instantiate the passive baseline.
+model = ph.DfrPassive()
+```
+
+```python
+# Run the usual streaming loop.
+sim = ph.StreamDetection(model).fit(serie["serie"])
+detection = sim.events
+```
+
+```python
+# The baseline reports a drift on every observation.
+print(detection["event"].sum())
+print(len(serie))
+```
+
+```python
+print(f"Successfull run at {datetime.now()}")
 ```

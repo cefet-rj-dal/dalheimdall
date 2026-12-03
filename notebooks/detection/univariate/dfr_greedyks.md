@@ -1,36 +1,59 @@
-# GreedyKS (`DfrGreedyks`) — Drift Detection Example
+# GreedyKS Example
 
-GreedyKS maintains a fixed-size quantile sketch of a univariate stream and tests for **virtual concept drift** against a reference distribution using a one-sample Kolmogorov-Smirnov statistic in constant memory.
+`DfrGreedyks` performs an online one-sample Kolmogorov-Smirnov test on arbitrarily large streams using a constant-memory bucket sketch (GreedyKS). It can compare incoming observations against a known reference CDF or one estimated from an initial reference window, targeting **virtual concept drift** (or **real concept drift** when given an error signal).
 
-**Reference:** Lall, A. (2015). *Data streaming algorithms for the Kolmogorov-Smirnov test*. IEEE International Conference on Big Data, 95-104. doi:10.1109/BigData.2015.7363746
+**Reference:** Cardoso, D. O., and Galeno, R. (2023). *GreedyKS: Online Kolmogorov-Smirnov test with constant memory*. Journal of Computational Science, 71, 102057. <doi:10.1016/j.jocs.2023.102057>
 
-## Learning Goal
+## Learning goal
 
-1. Prepare a stream with a known drift point.
-2. Instantiate `DfrGreedyks`.
-3. Replay the stream with `StreamDetection` and collect the alarms.
-4. Inspect the detected drift points and diagnostic plot.
+This example shows how to monitor a univariate stream with `DfrGreedyks`:
+
+1. build a numeric stream with a shift in location;
+2. instantiate `DfrGreedyks` fitting the reference distribution to the initial observations;
+3. run `fit()` and inspect the drift alarms and KS statistics;
+4. overlay the detected drift points on the stream.
 
 ```python
+# Load pydaltoolbox and dalheimdall.
+from datetime import datetime
+
 import matplotlib.pyplot as plt
 import numpy as np
+import pandas as pd
+import pydaltoolbox as dal
 import dalheimdall as ph
+```
 
-rng = np.random.default_rng(7)
-serie = np.concatenate([rng.normal(0.0, 1.0, 150), rng.normal(2.5, 1.0, 150)])
+```python
+# Fix the seed for reproducibility.
+rng = np.random.default_rng(1)
+```
 
-detector = ph.DfrGreedyks(target_feat="x", reference_size=60, alpha=0.01)
-sim = ph.StreamDetection(detector).fit(serie)
-drifts = sim.drifts
+```python
+# Univariate stream whose mean shifts from 1.0 to 1.5 at observation 1001.
+x = np.concatenate([rng.normal(1, 1, 1000), rng.normal(1.5, 1, 1500)])
+```
 
-print("Detected drift indices:", drifts)
+```python
+# Fit GreedyKS estimating a normal reference distribution from the first 300 points.
+detector = ph.DfrGreedyks(cdf="norm", reference_size=300, alpha=0.01).fit(x)
+drifts = np.flatnonzero(detector.drifter_output["drift"])
+print(drifts)
+```
 
-fig, ax = plt.subplots(figsize=(8, 3))
-ax.plot(serie, linewidth=0.9, label="x")
-for d in drifts:
-    ax.axvline(d, color="crimson", linestyle="--", label="Drift" if d == drifts[0] else None)
-ax.set_title("DfrGreedyks — Online KS Sketch Drift Detection")
-ax.set_xlabel("Observation")
-ax.set_ylabel("Value")
-ax.legend()
+```python
+# Plot the stream and mark the detected drifts.
+plt.figure(figsize=(8, 4))
+plt.scatter(np.arange(len(x)), x, s=1, facecolors="none", edgecolors="black")
+plt.xlabel("Observation")
+plt.ylabel("Value")
+plt.title("DfrGreedyks detections")
+plt.axvline(1000, color="blue", linestyle="--")
+for idx in drifts:
+    plt.axvline(idx, color="red", linestyle="--")
+plt.show()
+```
+
+```python
+print(f"Successfull run at {datetime.now()}")
 ```

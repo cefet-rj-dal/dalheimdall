@@ -1,35 +1,65 @@
-# KSWIN (`DfrKswin`) — Drift Detection Example
+# KSWIN Example
 
-KSWIN (Kolmogorov-Smirnov Windowing) compares the most recent `stat_size` points against a uniform random subsample of older points in a sliding window of length `window_size` using the two-sample KS test to detect **virtual concept drift**.
+KSWIN applies a Kolmogorov-Smirnov test between a recent window and a reference sample from older observations. It is a practical detector when you want to identify changes in the distribution of a numeric stream.
 
-**Reference:** Raab, C., Heusinger, M., and Schleif, F.-M. (2020). *Reactive soft prototype computing for concept drift streams*. Neurocomputing, 416, 340-351. doi:10.1016/j.neucom.2019.11.111
+In this example, KSWIN is used for **virtual concept drift** detection.
 
-## Learning Goal
+**Reference:** Raab, C., Heusinger, M., and Schleif, F.-M. (2020). *Reactive soft prototype computing for concept drift streams*. Neurocomputing, 416, 340-351. <doi:10.1016/j.neucom.2019.11.111>
 
-1. Prepare a stream with a known drift point.
-2. Instantiate `DfrKswin`.
-3. Replay the stream with `StreamDetection` and collect the alarms.
-4. Inspect the detected drift points and diagnostic plot.
+## Learning goal
+
+This example demonstrates how to use a classical window-based statistical test inside the dalheimdall update loop.
 
 ```python
+# Load dalheimdall and the synthetic univariate stream.
+from datetime import datetime
+
 import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
 import dalheimdall as ph
+```
 
-data = ph.datasets.st_drift_examples(seed=1)["uv_virtual_drift"]
-serie = data["serie"].to_numpy()
+```python
+# Fix the seed for reproducibility.
+seed = 1
+rng = np.random.default_rng(seed)
+```
 
-detector = ph.DfrKswin(target_feat="serie", window_size=100, stat_size=30, alpha=0.005)
-sim = ph.StreamDetection(detector).fit(serie)
-drifts = sim.drifts
+```python
+# Load the numeric stream used by the detector.
+st_drift_examples = ph.datasets.st_drift_examples()
+serie = st_drift_examples["uv_virtual_drift"]
+```
 
-print("Detected drift indices:", drifts)
+```python
+# Plot the monitored variable before detection.
+plt.figure(figsize=(8, 4))
+plt.scatter(np.arange(len(serie)), serie["serie"], s=10, facecolors="none", edgecolors="black")
+plt.show()
+```
 
-fig, ax = plt.subplots(figsize=(8, 3))
-ax.plot(serie, linewidth=0.9, label="serie")
-for d in drifts:
-    ax.axvline(d, color="crimson", linestyle="--", label="Drift" if d == drifts[0] else None)
-ax.set_title("DfrKswin — Sliding-Window KS Drift Detection")
-ax.set_xlabel("Observation")
-ax.set_ylabel("Value")
-ax.legend()
+```python
+# Instantiate KSWIN with explicit window parameters.
+model = ph.DfrKswin(target_feat="serie", window_size=100, stat_size=50)
+```
+
+```python
+# Update the detector sequentially and store the alarm positions.
+sim = ph.StreamDetection(model).fit(serie["serie"])
+detection = sim.events
+```
+
+```python
+# Print the points where KSWIN raised drift alarms.
+print(detection[detection["type"] == "drift"])
+```
+
+```python
+# Overlay the detected drifts on the original stream.
+plt.figure(figsize=(8, 4))
+plt.scatter(np.arange(len(serie)), serie["serie"], s=10, facecolors="none", edgecolors="black")
+for drift_index in detection.loc[detection["type"] == "drift", "idx"]:
+    plt.axvline(drift_index, color="red", linestyle="--")
+plt.show()
 ```

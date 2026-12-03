@@ -1,46 +1,88 @@
-# DDM (`DfrDdm`) — Drift Detection Example
+# DDM Example
 
-DDM (Drift Detection Method) models the online error rate of a classifier as a Bernoulli random variable and signals **real concept drift** when `p + s` rises significantly above its historical minimum `p_min + out_control_level * s_min`.
+DDM monitors the online error rate of a predictive process under the assumption that a stable model should keep its error under control over time. Because it operates on model errors, it is a detector of **real concept drift**.
 
-**Reference:** Gama, J., Medas, P., Castillo, G., and Rodrigues, P. (2004). *Learning with drift detection*. Advances in Artificial Intelligence – SBIA 2004, LNCS 3171, 286-295. doi:10.1007/978-3-540-28645-5_29
+**Reference:** Gama, J., Medas, P., Castillo, G., and Rodrigues, P. P. (2004). *Learning with drift detection*. SBIA. <doi:10.1007/978-3-540-28645-5_29>
 
-## Learning Goal
+## Learning goal
 
-1. Prepare a stream with a known drift point.
-2. Instantiate `DfrDdm`.
-3. Replay the stream with `StreamDetection` and collect the alarms.
-4. Inspect the detected drift points and diagnostic plot.
+This example is a compact template for error-based drift monitoring with dalheimdall.
 
 
 ```
+# Load dalheimdall and the built-in synthetic data stream.
+from datetime import datetime
+
 import matplotlib.pyplot as plt
 import numpy as np
+import pandas as pd
 import dalheimdall as ph
-
-rng = np.random.default_rng(1)
-errors = np.concatenate([(rng.random(150) < 0.05).astype(int), (rng.random(150) < 0.40).astype(int)])
-
-detector = ph.DfrDdm(min_instances=30, warning_level=2.0, out_control_level=3.0)
-sim = ph.StreamDetection(detector).fit(errors)
-drifts = sim.drifts
-
-print("Detected drift indices:", drifts)
-
-fig, ax = plt.subplots(figsize=(8, 3))
-ax.plot(np.convolve(errors, np.ones(15) / 15, mode="same"), label="Rolling error rate")
-for d in drifts:
-    ax.axvline(d, color="crimson", linestyle="--", label="Drift" if d == drifts[0] else None)
-ax.set_title("DfrDdm — Real Concept Drift Detection")
-ax.set_xlabel("Observation")
-ax.set_ylabel("Error rate")
-ax.legend()
 ```
 
-    Detected drift indices: [158]
-    
+
+```
+# Fix the seed to make the example reproducible.
+seed = 1
+rng = np.random.default_rng(seed)
+```
+
+
+```
+# Load the univariate stream and derive the binary monitored signal.
+st_drift_examples = ph.datasets.st_drift_examples()
+data = st_drift_examples["uv_virtual_drift"].copy()
+data["prediction"] = st_drift_examples["uv_virtual_drift"]["serie"] > 4
+```
+
+
+```
+# Plot the binary stream monitored by DDM.
+plt.figure(figsize=(8, 4))
+plt.scatter(np.arange(len(data)), data["prediction"], s=10, facecolors="none", edgecolors="black")
+plt.show()
+```
 
 
     
-![png](fig/dfr_ddm/output_1_1.png)
+![png](fig/dfr_ddm/output_4_0.png)
+    
+
+
+
+```
+# Instantiate the DDM detector.
+model = ph.DfrDdm()
+```
+
+
+```
+# Process the stream sequentially and store the drift alarms.
+sim = ph.StreamDetection(model).fit(data["prediction"])
+detection = sim.events
+```
+
+
+```
+# Print the positions where DDM detected drift.
+print(detection[detection["type"] == "drift"])
+```
+
+         idx  event   type
+    200  200   True  drift
+
+
+
+```
+# Show the detected drifts over the original numeric signal.
+plt.figure(figsize=(8, 4))
+plt.scatter(np.arange(len(data)), data["serie"], s=10, facecolors="none", edgecolors="black")
+for drift_index in detection.loc[detection["type"] == "drift", "idx"]:
+    plt.axvline(drift_index, color="red", linestyle="--")
+plt.show()
+```
+
+
+    
+![png](fig/dfr_ddm/output_8_0.png)
     
 

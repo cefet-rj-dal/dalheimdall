@@ -354,8 +354,10 @@ def _dde_correlation(data: Any) -> pd.DataFrame:
     if df.shape[1] < 2:
         raise ValueError("the data must have at least two features")
     corr = df.corr(method="pearson").fillna(0.0)
-    np.fill_diagonal(corr.to_numpy(copy=False), 1.0)
-    return corr
+    # Copy before writing: under pandas copy-on-write the frame's array is read-only.
+    values = corr.to_numpy(copy=True)
+    np.fill_diagonal(values, 1.0)
+    return pd.DataFrame(values, index=corr.index, columns=corr.columns)
 
 
 def dde_curve(

@@ -1,35 +1,69 @@
-# Page-Hinkley (`DfrPageHinkley`) — Drift Detection Example
+# Page-Hinkley Example
 
-The Page-Hinkley test monitors the cumulative difference between incoming values and their running mean (minus a tolerance `delta`), flagging **virtual concept drift** when the statistic exceeds `lambda_`.
+The Page-Hinkley test monitors cumulative deviations from a running mean and raises an alarm when those deviations become persistently large. It is a classical sequential change-point detector and a good tool for learning the idea of stream monitoring.
 
-**Reference:** Page, E. S. (1954). *Continuous inspection schemes*. Biometrika, 41(1/2), 100-115. doi:10.1093/biomet/41.1-2.100
+In this example, Page-Hinkley is used on a numeric stream, so the interpretation is **virtual concept drift**.
 
-## Learning Goal
+**Reference:** Page, E. S. (1954). *Continuous inspection schemes*. Biometrika, 41(1/2), 100-115. <doi:10.2307/2333009>
 
-1. Prepare a stream with a known drift point.
-2. Instantiate `DfrPageHinkley`.
-3. Replay the stream with `StreamDetection` and collect the alarms.
-4. Inspect the detected drift points and diagnostic plot.
+## Learning goal
+
+This example gives a compact introduction to a classic sequential detector and shows how easily it fits into the dalheimdall update loop.
 
 ```python
+# Load dalheimdall and the synthetic stream example.
+from datetime import datetime
+
 import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
 import dalheimdall as ph
+```
 
-data = ph.datasets.st_drift_examples(seed=1)["uv_virtual_drift"]
-serie = data["serie"].to_numpy()
+```python
+# Fix the seed for reproducibility.
+seed = 1
+rng = np.random.default_rng(seed)
+```
 
-detector = ph.DfrPageHinkley(target_feat="serie", delta=0.005, threshold=20.0)
-sim = ph.StreamDetection(detector).fit(serie)
-drifts = sim.drifts
+```python
+# Load the univariate numeric stream monitored in this example.
+st_drift_examples = ph.datasets.st_drift_examples()
+serie = st_drift_examples["uv_virtual_drift"]
+```
 
-print("Detected drift indices:", drifts)
+```python
+# Plot the monitored signal before detection.
+plt.figure(figsize=(8, 4))
+plt.scatter(np.arange(len(serie)), serie["serie"], s=10, facecolors="none", edgecolors="black")
+plt.show()
+```
 
-fig, ax = plt.subplots(figsize=(8, 3))
-ax.plot(serie, linewidth=0.9, label="serie")
-for d in drifts:
-    ax.axvline(d, color="crimson", linestyle="--", label="Drift" if d == drifts[0] else None)
-ax.set_title("DfrPageHinkley — Sequential Change-Point Detection")
-ax.set_xlabel("Observation")
-ax.set_ylabel("Value")
-ax.legend()
+```python
+# Instantiate the Page-Hinkley detector.
+model = ph.DfrPageHinkley(target_feat="serie")
+```
+
+```python
+# Update the detector sequentially and record every drift alarm.
+sim = ph.StreamDetection(model).fit(serie["serie"])
+detection = sim.events
+```
+
+```python
+# Print the detected drift points.
+print(detection[detection["type"] == "drift"])
+```
+
+```python
+# Overlay those alarms on the original numeric stream.
+plt.figure(figsize=(8, 4))
+plt.scatter(np.arange(len(serie)), serie["serie"], s=10, facecolors="none", edgecolors="black")
+for drift_index in detection.loc[detection["type"] == "drift", "idx"]:
+    plt.axvline(drift_index, color="red", linestyle="--")
+plt.show()
+```
+
+```python
+print(f"Successfull run at {datetime.now()}")
 ```

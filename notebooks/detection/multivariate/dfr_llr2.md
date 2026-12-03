@@ -1,35 +1,63 @@
-# LLR2 (SPBN) (`DfrLlr2`) — Drift Detection Example
+# LLR2 (Bayesian Network Log-Likelihood Ratio) Example
 
-DfrLlr2 fits a Semiparametric Bayesian Network (SPBN) on a reference window and monitors the log-likelihood ratio of incoming batches to detect structural and distributional **virtual concept drift**.
+`DfrLlr2` fits a semiparametric Bayesian network (`spbn()`) on an initial baseline and applies a chi-square test to the per-node log-likelihood ratio between a sliding window and a reference window. It detects **virtual concept drift** in multivariate streams, including changes in feature dependencies.
 
-**Reference:** Atienza, D., Bielza, C., and Larrañaga, P. (2022). *Semiparametric Bayesian networks*. Information Sciences, 584, 564-582. doi:10.1016/j.ins.2021.10.070
+**Reference:** Sojo, L., Bielza, C., and Larrañaga, P. (2027). *LLR2: Unsupervised concept drift detection with semiparametric Bayesian networks*. Expert Systems with Applications.
 
-## Learning Goal
+## Learning goal
 
-1. Prepare a stream with a known drift point.
-2. Instantiate `DfrLlr2`.
-3. Run sequential monitoring (`update_state()` / `fit()`).
-4. Inspect the detected drift points and diagnostic plot.
+This example shows how to monitor correlated multivariate data with `DfrLlr2`:
+
+1. build a two-variable stream `(a, b)` where `b` shifts after row 2000;
+2. fit `DfrLlr2` with a 1000-row baseline and sliding windows of 200 rows;
+3. inspect the reported drift positions;
+4. visualize the shifted variable and the detected alarms.
 
 ```python
+# Load pydaltoolbox and dalheimdall.
+from datetime import datetime
+
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+import pydaltoolbox as dal
 import dalheimdall as ph
+```
 
-rng = np.random.default_rng(18)
-part1 = pd.DataFrame(rng.normal(0.0, 0.6, size=(80, 2)), columns=["x1", "x2"])
-part2 = pd.DataFrame(rng.normal(3.5, 0.6, size=(80, 2)), columns=["x1", "x2"])
-stream = pd.concat([part1, part2], ignore_index=True)
+```python
+# Fix the seed for reproducibility.
+rng = np.random.default_rng(1)
+```
 
-detector = ph.DfrLlr2(window_size=40, alpha=0.05)
-detector.fit(stream)
-print("Drift detected:", detector.drifted)
+```python
+# Correlated features (a, b); b shifts by +2 starting at observation 2001.
+n = 2600
+a = rng.standard_normal(n)
+b = a + rng.normal(0, 0.5, n)
+b[2000:] = b[2000:] + 2
+stream = pd.DataFrame({"a": a, "b": b})
+```
 
-fig, ax = plt.subplots(figsize=(8, 3))
-ax.plot(stream["x1"], label="x1", alpha=0.8)
-ax.axvline(80, color="crimson", linestyle="--", label="True shift")
-ax.set_title("DfrLlr2 — SPBN Log-Likelihood Ratio Drift Detection")
-ax.set_xlabel("Observation")
-ax.legend()
+```python
+# Fit LLR2 over the stream.
+detector = ph.DfrLlr2(n_baseline=1000, window_size=200, step=50)
+model = detector.fit(stream)
+print(model.drifts)
+```
+
+```python
+# Plot feature 'b' and overlay the detected drifts.
+plt.figure(figsize=(8, 4))
+plt.scatter(np.arange(len(stream)), stream["b"], s=1, facecolors="none", edgecolors="black")
+plt.xlabel("Observation")
+plt.ylabel("b")
+plt.title("DfrLlr2 detections")
+plt.axvline(2000, color="blue", linestyle="--")
+for d in model.drifts:
+    plt.axvline(d["observation"], color="red", linestyle="--")
+plt.show()
+```
+
+```python
+print(f"Successfull run at {datetime.now()}")
 ```

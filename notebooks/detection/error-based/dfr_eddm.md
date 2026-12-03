@@ -1,36 +1,64 @@
-# EDDM (`DfrEddm`) — Drift Detection Example
+# EDDM Example
 
-EDDM (Early Drift Detection Method) tracks the average distance between consecutive classification errors and its standard deviation, offering improved sensitivity to gradual **real concept drift**.
+EDDM extends DDM by monitoring the distance between classification errors instead of only the error rate. This makes it especially useful when **real concept drift** is gradual rather than abrupt.
 
-**Reference:** Baena-García, M., del Campo-Ávila, J., Fidalgo, R., Bifet, A., Gavaldà, R., and Morales-Bueno, R. (2006). *Early drift detection method*. Fourth International Workshop on Knowledge Discovery from Data Streams (IWKDDS), 77-86.
+**Reference:** Baena-Garcia, M., del Campo-Avila, J., Fidalgo, R., Bifet, A., Gavaldà, R., and Morales-Bueno, R. (2006). *Early drift detection method*. Fourth International Workshop on Knowledge Discovery from Data Streams.
 
-## Learning Goal
+## Learning goal
 
-1. Prepare a stream with a known drift point.
-2. Instantiate `DfrEddm`.
-3. Replay the stream with `StreamDetection` and collect the alarms.
-4. Inspect the detected drift points and diagnostic plot.
+This example is a practical template for users who want to monitor gradual degradation in predictive behavior.
 
 ```python
+# Load dalheimdall and the built-in synthetic stream.
+from datetime import datetime
+
 import matplotlib.pyplot as plt
 import numpy as np
+import pandas as pd
 import dalheimdall as ph
+```
 
-rng = np.random.default_rng(3)
-errors = np.concatenate([(rng.random(150) < 0.08).astype(int), (rng.random(150) < 0.45).astype(int)])
+```python
+# Fix the seed so the results are reproducible.
+seed = 1
+rng = np.random.default_rng(seed)
+```
 
-detector = ph.DfrEddm(min_instances=20)
-sim = ph.StreamDetection(detector).fit(errors)
-drifts = sim.drifts
+```python
+# Load the stream and derive the binary monitored signal.
+st_drift_examples = ph.datasets.st_drift_examples()
+data = st_drift_examples["uv_virtual_drift"].copy()
+data["prediction"] = st_drift_examples["uv_virtual_drift"]["serie"] > 4
+```
 
-print("Detected drift indices:", drifts)
+```python
+# Visualize the binary stream that EDDM will monitor.
+plt.figure(figsize=(8, 4))
+plt.scatter(np.arange(len(data)), data["prediction"], s=10, facecolors="none", edgecolors="black")
+plt.show()
+```
 
-fig, ax = plt.subplots(figsize=(8, 3))
-ax.plot(np.convolve(errors, np.ones(15) / 15, mode="same"), label="Rolling error rate")
-for d in drifts:
-    ax.axvline(d, color="crimson", linestyle="--", label="Drift" if d == drifts[0] else None)
-ax.set_title("DfrEddm — Early Drift Detection")
-ax.set_xlabel("Observation")
-ax.set_ylabel("Error rate")
-ax.legend()
+```python
+# Instantiate the EDDM detector.
+model = ph.DfrEddm()
+```
+
+```python
+# Process the stream sequentially and store each detected alarm.
+sim = ph.StreamDetection(model).fit(data["prediction"])
+detection = sim.events
+```
+
+```python
+# Print the drift alarms returned by EDDM.
+print(detection[detection["type"] == "drift"])
+```
+
+```python
+# Show those alarms on top of the original numeric series.
+plt.figure(figsize=(8, 4))
+plt.scatter(np.arange(len(data)), data["serie"], s=10, facecolors="none", edgecolors="black")
+for drift_index in detection.loc[detection["type"] == "drift", "idx"]:
+    plt.axvline(drift_index, color="red", linestyle="--")
+plt.show()
 ```

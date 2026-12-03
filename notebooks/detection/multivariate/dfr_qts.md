@@ -1,36 +1,62 @@
-# QTS (`DfrQts`) — Drift Detection Example
+# Quadtree Spatial Mapping (QTS) Example
 
-DfrQts monitors changes in spatial occupancy across a recursive quadtree partition of multivariate feature space to detect **virtual concept drift**.
+`DfrQts` maps recent observations onto a quadtree over `[lower, upper]` and signals **virtual concept drift** when the tree occupancy (number of occupied leaves) shifts or its derivative changes significantly relative to a reference period.
 
-**Reference:** Ramos, B. A., Castro, C. L., Coelho, T. A., and Angelov, P. P. (2024). *Unsupervised drift detection using quadtree spatial mapping*. ESANN 2024, 467-472; Coelho, R., Torres, L., and Castro, C. (2023). *Concept drift detection with quadtree-based spatial mapping of streaming data*. Information Sciences, 625, 578-592. doi:10.1016/j.ins.2023.01.023
+**Reference:** Ramos, G., et al. (2024). *Quadtree Spatial Mapping for Unsupervised Concept Drift Detection*. European Symposium on Artificial Neural Networks (ESANN).
 
-## Learning Goal
+## Learning goal
 
-1. Prepare a stream with a known drift point.
-2. Instantiate `DfrQts`.
-3. Run sequential monitoring (`update_state()` / `fit()`).
-4. Inspect the detected drift points and diagnostic plot.
+This example shows how `DfrQts` detects a spatial spread change in 2D data:
+
+1. build a 2D stream that starts tightly clustered and spreads over the unit square after row 1500;
+2. fit `DfrQts` over the stream;
+3. inspect `model.detections` and `drifter_output["occupancy"]`;
+4. plot the quadtree occupancy curve with detected drift points.
 
 ```python
+# Load pydaltoolbox and dalheimdall.
+from datetime import datetime
+
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+import pydaltoolbox as dal
 import dalheimdall as ph
+```
 
-rng = np.random.default_rng(23)
-part1 = pd.DataFrame(rng.normal(0.0, 0.5, size=(80, 2)), columns=["x1", "x2"])
-part2 = pd.DataFrame(rng.normal(3.0, 0.5, size=(80, 2)), columns=["x1", "x2"])
-stream = pd.concat([part1, part2], ignore_index=True)
+```python
+# Fix the seed for reproducibility.
+rng = np.random.default_rng(1)
+```
 
-detector = ph.DfrQts(window_size=30)
-detector.fit(stream)
-print("Drift detected:", detector.drifted)
+```python
+# Concentrated cluster in [0, 1]^2 that spreads uniformly after row 1500.
+n = 1500
+before = pd.DataFrame({"x": rng.normal(0.3, 0.05, n), "y": rng.normal(0.3, 0.05, n)})
+after = pd.DataFrame({"x": rng.uniform(size=n), "y": rng.uniform(size=n)})
+stream = pd.concat([before, after], ignore_index=True)
+```
 
-fig, ax = plt.subplots(figsize=(8, 3))
-ax.plot(stream["x1"], label="x1", alpha=0.8)
-ax.plot(stream["x2"], label="x2", alpha=0.8)
-ax.axvline(80, color="crimson", linestyle="--", label="True shift")
-ax.set_title("DfrQts — Quadtree Occupancy Drift Detection")
-ax.set_xlabel("Observation")
-ax.legend()
+```python
+# Fit QTS over the 2D stream.
+model = ph.DfrQts(window_size=200, reference_size=600).fit(stream)
+print(model.detections)
+```
+
+```python
+# Plot quadtree occupancy and overlay the detected drifts.
+plt.figure(figsize=(8, 4))
+plt.plot(model.drifter_output["occupancy"].to_numpy())
+plt.xlabel("Observation")
+plt.ylabel("Occupancy")
+plt.title("DfrQts occupancy curve")
+plt.axvline(n, color="blue", linestyle="--")
+if len(model.detections) > 0:
+    for obs in model.detections["observation"]:
+        plt.axvline(obs, color="red", linestyle="--")
+plt.show()
+```
+
+```python
+print(f"Successfull run at {datetime.now()}")
 ```

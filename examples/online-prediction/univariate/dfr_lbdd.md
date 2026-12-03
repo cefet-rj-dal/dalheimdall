@@ -1,65 +1,135 @@
-# LBDD (`DfrLbdd`) — Online Prediction with `AdpRetrain`
+# LBDD Example
 
-This example plugs `DfrLbdd` into `AdpRetrain` alongside a `pydaltoolbox.ClaDtree` classifier to detect concept drift and retrain adaptively.
+LBDD compares the variability of historical and recent windows using Levene's test. It is useful when the most relevant change is not the average level of the signal, but its dispersion.
 
-**Reference:** Levene, H. (1960). *Robust tests for equality of variances*. In Contributions to Probability and Statistics, Stanford University Press, 278-292.
+In this example, LBDD is used for **virtual concept drift** detection.
+
+**Reference:** Giusti, L., Carvalho, L., Gomes, A. T., Coutinho, R., Soares, J., and Ogasawara, E. (2021). *Analysing flight delay under concept drift*. Evolving Systems. <doi:10.1007/s12530-021-09415-z>
+
+## Learning goal
+
+This example is a compact template for online prediction with distribution-based dispersion drift monitoring with dalheimdall.
 
 
 ```
+# Load dalheimdall and the built-in synthetic data stream.
+from datetime import datetime
+
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import pydaltoolbox as dal
 import dalheimdall as ph
-
-rng = np.random.default_rng(42)
-x1 = rng.normal(0.0, 1.0, size=(120, 2))
-y1 = (x1[:, 0] > 0.0).astype(int)
-x2 = rng.normal(3.0, 1.0, size=(120, 2))
-y2 = (x2[:, 0] <= 3.0).astype(int)
-x = np.vstack([x1, x2])
-y = np.concatenate([y1, y2]).astype(str)
-df = pd.DataFrame({"x1": x[:, 0], "x2": x[:, 1], "y": y})
-
-wf = ph.AdpRetrain(
-    model=dal.ClaDtree("y", slevels=["0", "1"], random_state=42),
-    drift_method=ph.DfrLbdd(target_feat='x1', window_size=30, alpha=0.01),
-    warmup_size=40,
-)
-
-sim = ph.StreamPrediction(wf, features=["x1", "x2"], target="y", batch_size=40).fit(df)
-print(sim.results.drop(columns=["elapsed"]).round(3).to_string(index=False))
-s = sim.summary
-print()
-print(
-    f"Accuracy {s['accuracy']:.3f} | Precision {s['precision']:.3f} | "
-    f"Recall {s['recall']:.3f} | F1 {s['f1']:.3f} | Drifts {s['drifts']}"
-)
-
-fig, ax = plt.subplots(figsize=(7, 2.8))
-ax.plot(sim.results["batch"], sim.results["accuracy"], marker="o", color="steelblue", label="Accuracy")
-for b in sim.drifts:
-    ax.axvline(b, color="crimson", linestyle="--", label="Drift" if b == sim.drifts[0] else None)
-ax.set_title("AdpRetrain + DfrLbdd — Prequential Accuracy per Batch")
-ax.set_xlabel("Batch")
-ax.set_ylabel("Accuracy")
-ax.set_ylim(-0.05, 1.05)
-ax.legend()
 ```
 
-     batch  tp  fp  tn  fn  drifted  accuracy  precision  recall    f1
-         1   0   0   0   0    False       NaN        NaN     NaN   NaN
-         2  18   0  22   0    False     1.000      1.000     1.0 1.000
-         3  18   0  22   0    False     1.000      1.000     1.0 1.000
-         4  17  23   0   0     True     0.425      0.425     1.0 0.596
-         5  17   0  23   0     True     1.000      1.000     1.0 1.000
-         6  21   0  19   0    False     1.000      1.000     1.0 1.000
-    
-    Accuracy 0.885 | Precision 0.798 | Recall 1.000 | F1 0.888 | Drifts 2
-    
+
+```
+# Fix the seed to make the example reproducible.
+seed = 1
+rng = np.random.default_rng(seed)
+```
+
+
+```
+# Load the univariate stream and derive the binary monitored signal.
+st_drift_examples = ph.datasets.st_drift_examples()
+df = st_drift_examples["uv_vdp_real_drift"].copy()
+```
+
+
+```
+# Plot the binary stream monitored by ADWIN.
+plt.figure(figsize=(8, 4))
+plt.scatter(np.arange(len(df)), df["serie"], s=10, c=np.where(df["target"], "red", "black"))
+plt.show()
+```
 
 
     
-![png](fig/dfr_lbdd/output_1_1.png)
+![png](fig/dfr_lbdd/output_4_0.png)
+    
+
+
+
+```
+# Define features
+features = ["serie"]
+
+## Force Target as Factor
+target = "target"
+df[target] = df[target].astype(str)
+slevels = sorted(df[target].unique())
+
+# Model threshold
+th = 0.5
+
+# Simulation parameters
+batch_size = 50
+warmup_size = batch_size * 2
+# Define the AdpRetrain model
+model = ph.AdpRetrain(
+    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    drift_method=ph.DfrLbdd(target_feat="serie", alpha=0.05, window_size=100),  # Using LBDD
+    norm_class=ph.NrmMemory(norm_class=dal.ZScore()),  # Normalization with Z-Score
+    warmup_size=warmup_size,  # Warmup size used to train models
+    incremental_memory=False,  # Do not force retrain in each batch
+    class_balance="inactive",  # No class balancing
+    target_uni_drifter=False,  # Uses each features individually
+    active_warmup=False,  # Only trains when warmup_size rows are available
+    verbose=True,  # Shows status messages
+)
+```
+
+
+```
+# Simulation
+sim = ph.StreamPrediction(model, features=features, target=target, batch_size=batch_size, th=th).fit(df)
+results = sim.results.drop(columns=["elapsed"])
+```
+
+    AdpRetrain detected a drift, discarding old data
+
+
+
+```
+# Print the positions where DDM detected drift.
+print(results)
+```
+
+       batch  tp  fp  tn  fn  drifted  accuracy  precision  recall   f1
+    0      1   0   0   0   0    False       NaN        NaN     NaN  NaN
+    1      2   0   0   0   0    False       NaN        NaN     NaN  NaN
+    2      3  22   0  28   0    False       1.0        1.0     1.0  1.0
+    3      4  26   0  24   0    False       1.0        1.0     1.0  1.0
+    4      5  18   0  32   0    False       1.0        1.0     1.0  1.0
+    5      6   0  28   0  22     True       0.0        0.0     0.0  NaN
+    6      7   0   0   0   0    False       NaN        NaN     NaN  NaN
+    7      8  24   0  26   0    False       1.0        1.0     1.0  1.0
+    8      9  29   0  21   0    False       1.0        1.0     1.0  1.0
+    9     10  27   0  23   0    False       1.0        1.0     1.0  1.0
+
+
+
+```
+# Calculate metrics
+print(f"Precision {sim.summary['precision']} Recall {sim.summary['recall']} F1 {sim.summary['f1']} Accuracy {sim.summary['accuracy']}")
+```
+
+    Precision 0.8390804597701149 Recall 0.8690476190476191 F1 0.8538011695906432 Accuracy 0.8571428571428571
+
+
+
+```
+plt.figure(figsize=(8, 4))
+plt.scatter(np.arange(len(df)), df["serie"], s=10, c=np.where(df[target] == "True", "red", "black"))
+plt.axvline(250, color="blue", linestyle="--")
+for drift_index in sim.drifts:
+    plt.axvline(drift_index * batch_size, color="red", linestyle="--")
+plt.show()
+```
+
+
+    
+![png](fig/dfr_lbdd/output_9_0.png)
     
 

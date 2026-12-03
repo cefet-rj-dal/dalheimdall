@@ -1,36 +1,73 @@
-# EI-kMeans (`DfrEikmeans`) — Drift Detection Example
+# EI-kMeans Example
 
-EI-kMeans partitions a multivariate reference window into equal-intensity Voronoi cells via greedy k-means and compares incoming windows with Pearson's chi-square test to detect **virtual concept drift**.
+`DfrEikmeans` partitions the feature space using equal-intensity k-means clusters learned on an initial training window and tests each subsequent window against the reference histogram with Pearson's chi-square test. It detects **virtual concept drift** in multivariate streams.
 
-**Reference:** Liu, A., Lu, J., Liu, F., and Zhang, G. (2018). *Accumulating regional density dissimilarity for concept drift detection in data streams*. Pattern Recognition, 76, 256-272. doi:10.1016/j.patcog.2017.11.009
+**Reference:** Liu, A., Lu, J., and Zhang, G. (2021). *Concept drift detection via equal intensity k-means space partitioning*. IEEE Transactions on Cybernetics, 51(6), 3198-3211. <doi:10.1109/TCYB.2020.2983962>
 
-## Learning Goal
+## Learning goal
 
-1. Prepare a stream with a known drift point.
-2. Instantiate `DfrEikmeans`.
-3. Run sequential monitoring (`update_state()` / `fit()`).
-4. Inspect the detected drift points and diagnostic plot.
+This example shows how to run `DfrEikmeans` on a 2D stream with a shifting cluster:
+
+1. build a 2D stream where one cluster shifts after row 700;
+2. fit `DfrEikmeans` on the stream;
+3. inspect the window p-values in `drifter_output`;
+4. plot the p-value trajectory and detected drift windows.
 
 ```python
+# Load pydaltoolbox and dalheimdall.
+from datetime import datetime
+
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+import pydaltoolbox as dal
 import dalheimdall as ph
+```
 
-rng = np.random.default_rng(15)
-part1 = pd.DataFrame(rng.normal(0.0, 0.6, size=(100, 2)), columns=["x1", "x2"])
-part2 = pd.DataFrame(rng.normal(3.0, 0.6, size=(100, 2)), columns=["x1", "x2"])
-stream = pd.concat([part1, part2], ignore_index=True)
+```python
+# Fix the seed for reproducibility.
+rng = np.random.default_rng(1)
+```
 
-detector = ph.DfrEikmeans(window_size=50, k=4, alpha=0.01)
-detector.fit(stream)
-print("Drift detected:", detector.drifted)
+```python
+# Two clusters; after 700 rows the right cluster moves.
+def cluster(n, x):
+    return pd.DataFrame({"x1": rng.normal(x, 1, n), "x2": rng.standard_normal(n)})
 
-fig, ax = plt.subplots(figsize=(8, 3))
-ax.plot(stream["x1"], label="x1", alpha=0.8)
-ax.plot(stream["x2"], label="x2", alpha=0.8)
-ax.axvline(100, color="crimson", linestyle="--", label="True shift")
-ax.set_title("DfrEikmeans — Equal-Intensity k-Means Drift Detection")
-ax.set_xlabel("Observation")
-ax.legend()
+
+stream = pd.concat([cluster(350, 0), cluster(350, 5)], ignore_index=True).iloc[rng.permutation(700)]
+drifted = pd.concat([cluster(150, 0), cluster(150, 6)], ignore_index=True).iloc[rng.permutation(300)]
+full_stream = pd.concat([stream, drifted], ignore_index=True)
+```
+
+```python
+# Instantiate and run EI-kMeans over the stream.
+detector = ph.DfrEikmeans(n_train=500, window_size=100, k=10, min_points=20)
+model = detector.fit(full_stream)
+```
+
+```python
+# Inspect evaluated windows and detected drifts (p_value < 0.05).
+out = model.drifter_output
+evaluated = np.flatnonzero(out["p_value"].notna())
+print(out.iloc[evaluated].rename_axis("idx").reset_index())
+drifts = np.flatnonzero(out["p_value"] < 0.05)
+print(drifts)
+```
+
+```python
+# Plot chi-square statistic across evaluated windows and mark detected drifts.
+plt.figure(figsize=(8, 4))
+plt.plot(evaluated, out["statistic"].iloc[evaluated], marker="o")
+plt.xlabel("Observation")
+plt.ylabel("Chi-square statistic")
+plt.title("DfrEikmeans window test statistics")
+plt.axvline(700, color="blue", linestyle="--")
+for idx in drifts:
+    plt.axvline(idx, color="red", linestyle="--")
+plt.show()
+```
+
+```python
+print(f"Successfull run at {datetime.now()}")
 ```

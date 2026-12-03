@@ -1,22 +1,68 @@
-# Inactive Baseline (`DfrInactive`) — Drift Detection Example
+# Inactive Baseline Example
 
-DfrInactive is a no-op baseline detector that never raises a drift alarm, useful for establishing the lower-bound static-model performance in adaptation benchmarks.
+`DfrInactive` is a dummy detector that never reports a drift. It does not monitor anything; it exists as a lower baseline, so that the benefit of a real detector can be measured against a model that is never retrained.
 
-**Reference:** Gama, J., Žliobaitė, I., Bifet, A., Pechenizkiy, M., and Bouchachia, A. (2014). *A survey on concept drift adaptation*. ACM Computing Surveys, 46(4), 1-37. doi:10.1145/2523813
+**Reference:** Gama, J., Žliobaitė, I., Bifet, A., Pechenizkiy, M., and Bouchachia, A. (2014). *A survey on concept drift adaptation*. ACM Computing Surveys, 46(4), 1-37. <doi:10.1145/2523813>
 
-## Learning Goal
+## Learning goal
 
-1. Prepare a stream with a known drift point.
-2. Instantiate `DfrInactive`.
-3. Run sequential monitoring (`update_state()` / `fit()`).
-4. Inspect the detected drift points and diagnostic plot.
+This example shows that the inactive baseline follows the same streaming loop as every other detector, so it can replace any detector in an experiment without changing the surrounding code.
 
 ```python
-import numpy as np
-import dalheimdall as ph
+# Load dalheimdall and the synthetic stream example.
+from datetime import datetime
 
-detector = ph.DfrInactive()
-detector.fit(np.arange(50, dtype=float))
-print("Drift detected:", detector.drifted)
-print("Output rows   :", len(detector.drifter_output))
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+import dalheimdall as ph
+```
+
+```python
+# Fix the seed for reproducibility.
+seed = 1
+rng = np.random.default_rng(seed)
+```
+
+```python
+# Load the univariate numeric stream used in this example.
+st_drift_examples = ph.datasets.st_drift_examples()
+serie = st_drift_examples["uv_virtual_drift"]
+```
+
+```python
+# Plot the stream; it has four known change points.
+plt.figure(figsize=(8, 4))
+plt.scatter(np.arange(len(serie)), serie["serie"], s=10, facecolors="none", edgecolors="black")
+plt.show()
+```
+
+```python
+# Instantiate the inactive baseline.
+model = ph.DfrInactive()
+```
+
+```python
+# Run the usual streaming loop.
+sim = ph.StreamDetection(model).fit(serie["serie"])
+detection = sim.events
+```
+
+```python
+# The baseline never reports a drift, whatever the stream.
+print(detection[detection["type"] == "drift"])
+print(detection["event"].sum())
+```
+
+```python
+# The known change points are still there; the baseline simply ignores them.
+plt.figure(figsize=(8, 4))
+plt.scatter(np.arange(len(serie)), serie["serie"], s=10, facecolors="none", edgecolors="black")
+for drift_index in np.flatnonzero(serie["event"]):
+    plt.axvline(drift_index, color="blue", linestyle="--")
+plt.show()
+```
+
+```python
+print(f"Successfull run at {datetime.now()}")
 ```

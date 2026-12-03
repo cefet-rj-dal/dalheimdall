@@ -1,46 +1,92 @@
-# LBDD (`DfrLbdd`) — Drift Detection Example
+# LBDD Example
 
-LBDD (Levene-Based Drift Detector) compares the dispersion (variance/spread) of two consecutive windows using Levene's test to detect **virtual concept drift** driven by scale changes.
+LBDD compares the variability of historical and recent windows using Levene's test. It is useful when the most relevant change is not the average level of the signal, but its dispersion.
 
-**Reference:** Levene, H. (1960). *Robust tests for equality of variances*. In Contributions to Probability and Statistics, Stanford University Press, 278-292.
+In this example, LBDD is used for **virtual concept drift** detection.
 
-## Learning Goal
+**Reference:** Giusti, L., Carvalho, L., Gomes, A. T., Coutinho, R., Soares, J., and Ogasawara, E. (2021). *Analysing flight delay under concept drift*. Evolving Systems. <doi:10.1007/s12530-021-09415-z>
 
-1. Prepare a stream with a known drift point.
-2. Instantiate `DfrLbdd`.
-3. Replay the stream with `StreamDetection` and collect the alarms.
-4. Inspect the detected drift points and diagnostic plot.
+## Learning goal
+
+This example is intended to show how a variance-oriented detector can be used in the same streaming workflow as the other dalheimdall methods.
 
 
 ```
+# Load dalheimdall and the synthetic univariate stream.
+from datetime import datetime
+
 import matplotlib.pyplot as plt
 import numpy as np
+import pandas as pd
 import dalheimdall as ph
-
-rng = np.random.default_rng(9)
-serie = np.concatenate([rng.normal(0.0, 0.5, 150), rng.normal(0.0, 3.0, 150)])
-
-detector = ph.DfrLbdd(target_feat="x", window_size=40, alpha=0.01)
-sim = ph.StreamDetection(detector).fit(serie)
-drifts = sim.drifts
-
-print("Detected drift indices:", drifts)
-
-fig, ax = plt.subplots(figsize=(8, 3))
-ax.plot(serie, linewidth=0.9, label="x")
-for d in drifts:
-    ax.axvline(d, color="crimson", linestyle="--", label="Drift" if d == drifts[0] else None)
-ax.set_title("DfrLbdd — Levene Variance Drift Detection")
-ax.set_xlabel("Observation")
-ax.set_ylabel("Value")
-ax.legend()
 ```
 
-    Detected drift indices: [158]
-    
+
+```
+# Fix the seed for reproducibility.
+seed = 1
+rng = np.random.default_rng(seed)
+```
+
+
+```
+# Load the numeric stream monitored by the detector.
+st_drift_examples = ph.datasets.st_drift_examples()
+serie = st_drift_examples["uv_virtual_drift"]
+```
+
+
+```
+# Plot the series before starting drift detection.
+plt.figure(figsize=(8, 4))
+plt.scatter(np.arange(len(serie)), serie["serie"], s=10, facecolors="none", edgecolors="black")
+plt.show()
+```
 
 
     
-![png](fig/dfr_lbdd/output_1_1.png)
+![png](fig/dfr_lbdd/output_4_0.png)
+    
+
+
+
+```
+# Instantiate the Levene-based detector.
+model = ph.DfrLbdd(target_feat="serie", window_size=100)
+```
+
+
+```
+# Update the detector over the stream and record each drift alarm.
+sim = ph.StreamDetection(model).fit(serie["serie"])
+detection = sim.events
+```
+
+
+```
+# Print the positions where LBDD detected drift.
+print(detection[detection["type"] == "drift"])
+```
+
+         idx  event   type
+    125  125   True  drift
+    225  225   True  drift
+    327  327   True  drift
+    427  427   True  drift
+
+
+
+```
+# Overlay those drift points on the original numeric stream.
+plt.figure(figsize=(8, 4))
+plt.scatter(np.arange(len(serie)), serie["serie"], s=10, facecolors="none", edgecolors="black")
+for drift_index in detection.loc[detection["type"] == "drift", "idx"]:
+    plt.axvline(drift_index, color="red", linestyle="--")
+plt.show()
+```
+
+
+    
+![png](fig/dfr_lbdd/output_8_0.png)
     
 

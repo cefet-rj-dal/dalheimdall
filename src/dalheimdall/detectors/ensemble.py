@@ -70,7 +70,10 @@ class DfrStudd(MvDistBased):
             already-fitted ``teacher`` without retraining or requiring labels.
         target_feat: Feature column name(s) to monitor. ``None`` uses all
             numeric columns except the teacher's label column.
-        seed: Optional random seed stored with the detector.
+        seed: Optional seed of the random stream used when the models are
+            trained. Each fit of a classifier whose ``random_state`` is ``None``
+            draws its own ``random_state`` from this stream, so the teacher and
+            a student copied from it differ, and runs are reproducible.
 
     Attributes:
         drifted (bool): Whether at least one drift has been detected since the
@@ -128,6 +131,9 @@ class DfrStudd(MvDistBased):
         self._attribute = teacher.attribute
         self._slevels = [str(lv) for lv in teacher.slevels] if teacher.slevels is not None else []
         self._seed = seed
+        # Mirrors R's ``.rng_state(seed)``: one seeded stream drives every model fit,
+        # so the teacher and a student copied from it are trained with different draws.
+        self._rng = np.random.default_rng(seed)
 
         self.teacher: dict[str, Any] | None = None if self._fit_teacher else {"model": teacher, "constant": None}
         self.student: dict[str, Any] | None = None
@@ -146,6 +152,8 @@ class DfrStudd(MvDistBased):
             return {"model": None, "constant": present[0]}
         clf = copy.deepcopy(template)
         clf.slevels = present
+        if getattr(clf, "random_state", 0) is None:
+            clf.random_state = int(self._rng.integers(2**31 - 1))
         x_df[self._attribute] = y_vals
         return {"model": clf.fit(x_df), "constant": None}
 
