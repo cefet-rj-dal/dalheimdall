@@ -32,7 +32,8 @@ compares. The guards are **R-free at test time**; R is needed only to *regenerat
 | Univariate KSWIN/PADD (random sample) | — | — | — | rollout (stochastic) |
 | Multivariate KL-distance (kldist) | `multivariate.R` | `multivariate_ref.json` | `test_quality_multivariate.py` | committed (exact) |
 | Sketch IKS (incremental KS) | `sketch.R` | `sketch_ref.json` | `test_quality_sketch.py` | committed (exact, seeded) |
-| Sketch greedyks/onlinebcp/qts, structural, statistical, aedd, adaptation | — | — | — | rollout (M-E4) |
+| Statistical onlinebcp (Bayesian CP) | `statistical.R` | `statistical_ref.json` | `test_quality_statistical.py` | committed (exact) |
+| Sketch greedyks/qts, structural, psi/cosine/eikmeans/mmqt, aedd, adaptation | — | — | — | rollout (M-E4) |
 
 Frozen inputs:
 - `error_stream.csv` — 160-point 0/1 error stream, low-error (p≈0.10) for 80 steps then an
