@@ -23,7 +23,7 @@ from .utils import (
 
 __all__ = [
     "DfrInactive",
-    "DfrMultiCriteria",
+    "DfrCrisp",
     "DfrPassive",
     "DistBased",
     "DriftWorkflow",
@@ -220,7 +220,7 @@ class MvDistBased(Drifter):
         self.target_feat: list[str] | None = check_target_feat(target_feat, multiple=True)
 
 
-class DfrMultiCriteria(Drifter):
+class DfrCrisp(Drifter):
     """Combines multiple distribution-based detectors into a single decision.
 
     Supports three combination rules:
@@ -233,7 +233,7 @@ class DfrMultiCriteria(Drifter):
       half the number of detectors.
 
     Porting:
-        Mirrors ``ac_drifter.R`` (``dfr_multi_criteria``). Fidelity: exact.
+        Mirrors ``ac_drifter.R`` (``dfr_multi_criteria``, renamed ``DfrCrisp`` here). Fidelity: exact.
     """
 
     def __init__(
@@ -325,10 +325,10 @@ class DfrMultiCriteria(Drifter):
 
         return has_drift
 
-    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> DfrMultiCriteria:
+    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> DfrCrisp:
         return fit_row_stream(self, data, output_names=list(self.drifter_list.keys()))
 
-    def reset_state(self) -> DfrMultiCriteria:
+    def reset_state(self) -> DfrCrisp:
         self._init_runtime_state()
         return self
 

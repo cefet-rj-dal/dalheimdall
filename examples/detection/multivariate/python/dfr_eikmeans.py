@@ -1,44 +1,75 @@
-# Load pydaltoolbox and dalheimdall.
+# Load dalheimdall and the built-in synthetic data streams.
 from datetime import datetime
 
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import pydaltoolbox as dal
 import dalheimdall as ph
 
-# Fix the seed for reproducibility.
-rng = np.random.default_rng(1)
+# Fix the seed to make the example reproducible.
+seed = 1
+rng = np.random.default_rng(seed)
 
-# Two clusters; after 700 rows the right cluster moves.
-def cluster(n, x):
-    return pd.DataFrame({"x1": rng.normal(x, 1, n), "x2": rng.standard_normal(n)})
+# Load the synthetic streams and choose the monitored features.
+st_drift_examples = ph.datasets.st_drift_examples()
+features = ["serie1", "serie2"]
 
+# Load the stream with a mean shift.
+data = st_drift_examples["mv_vct_real_drift"].copy()
 
-stream = pd.concat([cluster(350, 0), cluster(350, 5)], ignore_index=True).iloc[rng.permutation(700)]
-drifted = pd.concat([cluster(150, 0), cluster(150, 6)], ignore_index=True).iloc[rng.permutation(300)]
-full_stream = pd.concat([stream, drifted], ignore_index=True)
+# Plot the features monitored by EI-kMeans.
+for feature in features:
+    plt.figure(figsize=(8, 4))
+    plt.scatter(np.arange(len(data)), data[feature], s=10, facecolors="none", edgecolors="black")
+    plt.ylabel(feature)
+    plt.show()
 
-# Instantiate and run EI-kMeans over the stream.
-detector = ph.DfrEikmeans(n_train=500, window_size=100, k=10, min_points=20)
-model = detector.fit(full_stream)
+# Instantiate the EI-kMeans detector.
+# Learn 4 equal-intensity clusters on the first 200 rows; test windows of 25 rows.
+model = ph.DfrEikmeans(n_train=200, window_size=25, k=4, min_points=5)
 
-# Inspect evaluated windows and detected drifts (p_value < 0.05).
-out = model.drifter_output
-evaluated = np.flatnonzero(out["p_value"].notna())
-print(out.iloc[evaluated].rename_axis("idx").reset_index())
-drifts = np.flatnonzero(out["p_value"] < 0.05)
-print(drifts)
+# Process the stream sequentially and store the drift alarms.
+sim = ph.StreamDetection(model).fit(data[features])
+detection = sim.events
 
-# Plot chi-square statistic across evaluated windows and mark detected drifts.
-plt.figure(figsize=(8, 4))
-plt.plot(evaluated, out["statistic"].iloc[evaluated], marker="o")
-plt.xlabel("Observation")
-plt.ylabel("Chi-square statistic")
-plt.title("DfrEikmeans window test statistics")
-plt.axvline(700, color="blue", linestyle="--")
-for idx in drifts:
-    plt.axvline(idx, color="red", linestyle="--")
-plt.show()
+# Print the positions where EI-kMeans detected drift.
+print(detection[detection["type"] == "drift"])
 
-print(f"Successfull run at {datetime.now()}")
+# Show the detected drifts over each monitored feature.
+for feature in features:
+    plt.figure(figsize=(8, 4))
+    plt.scatter(np.arange(len(data)), data[feature], s=10, facecolors="none", edgecolors="black")
+    plt.ylabel(feature)
+    for drift_index in detection.loc[detection["type"] == "drift", "idx"]:
+        plt.axvline(drift_index, color="red", linestyle="--")
+    plt.show()
+
+# Load the stream with a variance shift.
+data = st_drift_examples["mv_vdp_real_drift"].copy()
+
+# Plot the features monitored by EI-kMeans.
+for feature in features:
+    plt.figure(figsize=(8, 4))
+    plt.scatter(np.arange(len(data)), data[feature], s=10, facecolors="none", edgecolors="black")
+    plt.ylabel(feature)
+    plt.show()
+
+# Instantiate the EI-kMeans detector.
+# Learn 4 equal-intensity clusters on the first 200 rows; test windows of 25 rows.
+model = ph.DfrEikmeans(n_train=200, window_size=25, k=4, min_points=5)
+
+# Process the stream sequentially and store the drift alarms.
+sim = ph.StreamDetection(model).fit(data[features])
+detection = sim.events
+
+# Print the positions where EI-kMeans detected drift.
+print(detection[detection["type"] == "drift"])
+
+# Show the detected drifts over each monitored feature.
+for feature in features:
+    plt.figure(figsize=(8, 4))
+    plt.scatter(np.arange(len(data)), data[feature], s=10, facecolors="none", edgecolors="black")
+    plt.ylabel(feature)
+    for drift_index in detection.loc[detection["type"] == "drift", "idx"]:
+        plt.axvline(drift_index, color="red", linestyle="--")
+    plt.show()

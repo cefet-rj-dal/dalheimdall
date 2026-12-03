@@ -1,36 +1,75 @@
-# Load pydaltoolbox and dalheimdall.
+# Load dalheimdall and the built-in synthetic data streams.
 from datetime import datetime
 
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import pydaltoolbox as dal
 import dalheimdall as ph
 
-# Fix the seed for reproducibility.
-rng = np.random.default_rng(1)
+# Fix the seed to make the example reproducible.
+seed = 1
+rng = np.random.default_rng(seed)
 
-# Correlated features (a, b); b shifts by +2 starting at observation 2001.
-n = 2600
-a = rng.standard_normal(n)
-b = a + rng.normal(0, 0.5, n)
-b[2000:] = b[2000:] + 2
-stream = pd.DataFrame({"a": a, "b": b})
+# Load the synthetic streams and choose the monitored features.
+st_drift_examples = ph.datasets.st_drift_examples()
+features = ["serie1", "serie2"]
 
-# Fit LLR2 over the stream.
-detector = ph.DfrLlr2(n_baseline=1000, window_size=200, step=50)
-model = detector.fit(stream)
-print(model.drifts)
+# Load the stream with a mean shift.
+data = st_drift_examples["mv_vct_real_drift"].copy()
 
-# Plot feature 'b' and overlay the detected drifts.
-plt.figure(figsize=(8, 4))
-plt.scatter(np.arange(len(stream)), stream["b"], s=1, facecolors="none", edgecolors="black")
-plt.xlabel("Observation")
-plt.ylabel("b")
-plt.title("DfrLlr2 detections")
-plt.axvline(2000, color="blue", linestyle="--")
-for d in model.drifts:
-    plt.axvline(d["observation"], color="red", linestyle="--")
-plt.show()
+# Plot the features monitored by LLR2.
+for feature in features:
+    plt.figure(figsize=(8, 4))
+    plt.scatter(np.arange(len(data)), data[feature], s=10, facecolors="none", edgecolors="black")
+    plt.ylabel(feature)
+    plt.show()
 
-print(f"Successfull run at {datetime.now()}")
+# Instantiate the LLR2 detector.
+# Fit the Bayesian network on the first 200 rows; test windows of 25 rows every 10 rows.
+model = ph.DfrLlr2(n_baseline=200, window_size=25, step=10)
+
+# Process the stream sequentially and store the drift alarms.
+sim = ph.StreamDetection(model).fit(data[features])
+detection = sim.events
+
+# Print the positions where LLR2 detected drift.
+print(detection[detection["type"] == "drift"])
+
+# Show the detected drifts over each monitored feature.
+for feature in features:
+    plt.figure(figsize=(8, 4))
+    plt.scatter(np.arange(len(data)), data[feature], s=10, facecolors="none", edgecolors="black")
+    plt.ylabel(feature)
+    for drift_index in detection.loc[detection["type"] == "drift", "idx"]:
+        plt.axvline(drift_index, color="red", linestyle="--")
+    plt.show()
+
+# Load the stream with a variance shift.
+data = st_drift_examples["mv_vdp_real_drift"].copy()
+
+# Plot the features monitored by LLR2.
+for feature in features:
+    plt.figure(figsize=(8, 4))
+    plt.scatter(np.arange(len(data)), data[feature], s=10, facecolors="none", edgecolors="black")
+    plt.ylabel(feature)
+    plt.show()
+
+# Instantiate the LLR2 detector.
+# Fit the Bayesian network on the first 200 rows; test windows of 25 rows every 10 rows.
+model = ph.DfrLlr2(n_baseline=200, window_size=25, step=10)
+
+# Process the stream sequentially and store the drift alarms.
+sim = ph.StreamDetection(model).fit(data[features])
+detection = sim.events
+
+# Print the positions where LLR2 detected drift.
+print(detection[detection["type"] == "drift"])
+
+# Show the detected drifts over each monitored feature.
+for feature in features:
+    plt.figure(figsize=(8, 4))
+    plt.scatter(np.arange(len(data)), data[feature], s=10, facecolors="none", edgecolors="black")
+    plt.ylabel(feature)
+    for drift_index in detection.loc[detection["type"] == "drift", "idx"]:
+        plt.axvline(drift_index, color="red", linestyle="--")
+    plt.show()

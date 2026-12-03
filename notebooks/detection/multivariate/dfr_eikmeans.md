@@ -6,68 +6,118 @@
 
 ## Learning goal
 
-This example shows how to run `DfrEikmeans` on a 2D stream with a shifting cluster:
-
-1. build a 2D stream where one cluster shifts after row 700;
-2. fit `DfrEikmeans` on the stream;
-3. inspect the window p-values in `drifter_output`;
-4. plot the p-value trajectory and detected drift windows.
+This example is a compact template for multivariate drift monitoring with dalheimdall. EI-kMeans is applied to two bivariate streams whose distribution changes at observation 250: a mean shift (`mv_vct_real_drift`) and a variance shift (`mv_vdp_real_drift`).
 
 ```python
-# Load pydaltoolbox and dalheimdall.
+# Load dalheimdall and the built-in synthetic data streams.
 from datetime import datetime
 
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import pydaltoolbox as dal
 import dalheimdall as ph
 ```
 
 ```python
-# Fix the seed for reproducibility.
-rng = np.random.default_rng(1)
+# Fix the seed to make the example reproducible.
+seed = 1
+rng = np.random.default_rng(seed)
 ```
 
 ```python
-# Two clusters; after 700 rows the right cluster moves.
-def cluster(n, x):
-    return pd.DataFrame({"x1": rng.normal(x, 1, n), "x2": rng.standard_normal(n)})
+# Load the synthetic streams and choose the monitored features.
+st_drift_examples = ph.datasets.st_drift_examples()
+features = ["serie1", "serie2"]
+```
 
+## Mean shift (`mv_vct_real_drift`)
 
-stream = pd.concat([cluster(350, 0), cluster(350, 5)], ignore_index=True).iloc[rng.permutation(700)]
-drifted = pd.concat([cluster(150, 0), cluster(150, 6)], ignore_index=True).iloc[rng.permutation(300)]
-full_stream = pd.concat([stream, drifted], ignore_index=True)
+Both features shift their mean by +15 at observation 250.
+
+```python
+# Load the stream with a mean shift.
+data = st_drift_examples["mv_vct_real_drift"].copy()
 ```
 
 ```python
-# Instantiate and run EI-kMeans over the stream.
-detector = ph.DfrEikmeans(n_train=500, window_size=100, k=10, min_points=20)
-model = detector.fit(full_stream)
+# Plot the features monitored by EI-kMeans.
+for feature in features:
+    plt.figure(figsize=(8, 4))
+    plt.scatter(np.arange(len(data)), data[feature], s=10, facecolors="none", edgecolors="black")
+    plt.ylabel(feature)
+    plt.show()
 ```
 
 ```python
-# Inspect evaluated windows and detected drifts (p_value < 0.05).
-out = model.drifter_output
-evaluated = np.flatnonzero(out["p_value"].notna())
-print(out.iloc[evaluated].rename_axis("idx").reset_index())
-drifts = np.flatnonzero(out["p_value"] < 0.05)
-print(drifts)
+# Instantiate the EI-kMeans detector.
+# Learn 4 equal-intensity clusters on the first 200 rows; test windows of 25 rows.
+model = ph.DfrEikmeans(n_train=200, window_size=25, k=4, min_points=5)
 ```
 
 ```python
-# Plot chi-square statistic across evaluated windows and mark detected drifts.
-plt.figure(figsize=(8, 4))
-plt.plot(evaluated, out["statistic"].iloc[evaluated], marker="o")
-plt.xlabel("Observation")
-plt.ylabel("Chi-square statistic")
-plt.title("DfrEikmeans window test statistics")
-plt.axvline(700, color="blue", linestyle="--")
-for idx in drifts:
-    plt.axvline(idx, color="red", linestyle="--")
-plt.show()
+# Process the stream sequentially and store the drift alarms.
+sim = ph.StreamDetection(model).fit(data[features])
+detection = sim.events
 ```
 
 ```python
-print(f"Successfull run at {datetime.now()}")
+# Print the positions where EI-kMeans detected drift.
+print(detection[detection["type"] == "drift"])
+```
+
+```python
+# Show the detected drifts over each monitored feature.
+for feature in features:
+    plt.figure(figsize=(8, 4))
+    plt.scatter(np.arange(len(data)), data[feature], s=10, facecolors="none", edgecolors="black")
+    plt.ylabel(feature)
+    for drift_index in detection.loc[detection["type"] == "drift", "idx"]:
+        plt.axvline(drift_index, color="red", linestyle="--")
+    plt.show()
+```
+
+## Variance shift (`mv_vdp_real_drift`)
+
+The standard deviation of both features grows from 1 to 2 at observation 250.
+
+```python
+# Load the stream with a variance shift.
+data = st_drift_examples["mv_vdp_real_drift"].copy()
+```
+
+```python
+# Plot the features monitored by EI-kMeans.
+for feature in features:
+    plt.figure(figsize=(8, 4))
+    plt.scatter(np.arange(len(data)), data[feature], s=10, facecolors="none", edgecolors="black")
+    plt.ylabel(feature)
+    plt.show()
+```
+
+```python
+# Instantiate the EI-kMeans detector.
+# Learn 4 equal-intensity clusters on the first 200 rows; test windows of 25 rows.
+model = ph.DfrEikmeans(n_train=200, window_size=25, k=4, min_points=5)
+```
+
+```python
+# Process the stream sequentially and store the drift alarms.
+sim = ph.StreamDetection(model).fit(data[features])
+detection = sim.events
+```
+
+```python
+# Print the positions where EI-kMeans detected drift.
+print(detection[detection["type"] == "drift"])
+```
+
+```python
+# Show the detected drifts over each monitored feature.
+for feature in features:
+    plt.figure(figsize=(8, 4))
+    plt.scatter(np.arange(len(data)), data[feature], s=10, facecolors="none", edgecolors="black")
+    plt.ylabel(feature)
+    for drift_index in detection.loc[detection["type"] == "drift", "idx"]:
+        plt.axvline(drift_index, color="red", linestyle="--")
+    plt.show()
 ```

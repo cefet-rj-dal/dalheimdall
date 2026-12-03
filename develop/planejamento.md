@@ -44,7 +44,7 @@ Scaffolding, núcleo/contrato, métricas, transforms, normalização, memória, 
 ---
 
 ## Ciclo 2 / v0.4.0 — Detectores Multivariados Estruturais, Ensembles e Benchmarks (✅ CONCLUÍDO — ver `historico.md`)
-`DfrQts`, `DfrDde`, `DfrLlr2`, `DfrStudd`, `DfrProton`, `DfrEnsemble` (`ensemble_vote`) e
+`DfrQts`, `DfrDde`, `DfrLlr2`, `DfrStudd`, `DfrProton`, `DfrFedd` (`ensemble_vote`) e
 módulo completo `benchmark.py` (`dsg_*`).
 
 ---

@@ -12,7 +12,7 @@ __all__ = ["st_drift_examples"]
 
 
 def st_drift_examples(seed: int = 1) -> dict[str, pd.DataFrame]:
-    """Generate the six canonical synthetic drift series from ``heimdall``.
+    """Generate the synthetic drift series used by the examples.
 
     Returns a dict with keys:
 
@@ -22,10 +22,14 @@ def st_drift_examples(seed: int = 1) -> dict[str, pd.DataFrame]:
     * ``"mv_real_drift"``: 500-row bivariate series with pure real drift (XOR flip).
     * ``"mv_vct_real_drift"``: 500-row bivariate series with mean shift + real drift.
     * ``"mv_vdp_real_drift"``: 500-row bivariate series with variance shift + real drift.
+    * ``"uv_error_real_drift"``: 500-row binary stream of prediction errors (``error``:
+      1 = wrong prediction, 0 = correct). The error rate rises from 10% to 50% at row
+      250 (real drift), the input expected by error-based detectors such as DDM.
 
     Porting:
-        Mirrors ``data-gen/data_gen_st_examples.R`` and ``data.R``. Fidelity: adapted
-        (uses NumPy's PRNG with ``seed`` rather than R's Mersenne-Twister ``rnorm``).
+        The first six series mirror ``data-gen/data_gen_st_examples.R`` and ``data.R``.
+        Fidelity: adapted (uses NumPy's PRNG with ``seed`` rather than R's
+        Mersenne-Twister ``rnorm``). ``uv_error_real_drift`` is a dalheimdall addition.
     """
     examples: dict[str, pd.DataFrame] = {}
 
@@ -121,6 +125,14 @@ def st_drift_examples(seed: int = 1) -> dict[str, pd.DataFrame]:
             "i": idx,
             "drift": drift_col,
         }
+    )
+
+    # 7. uv_error_real_drift: error stream of a classifier that degrades after the drift
+    rng = np.random.default_rng(seed)
+    error_rate = np.where(idx <= half, 0.1, 0.5)
+    error = (rng.random(n) < error_rate).astype(int)
+    examples["uv_error_real_drift"] = pd.DataFrame(
+        {"error": error, "i": idx, "drift": drift_col}
     )
 
     return examples

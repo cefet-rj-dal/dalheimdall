@@ -57,7 +57,7 @@ tests under `tests/`.
 
 | Detector | Proposed in | Validation | How it works | Drift |
 |---|---|---|---|---|
-| `DfrEnsemble()` (CEDD / FEDD) | Giusti Tavares et al. (2025), IJCNN | The published member detections on 3W are combined: the crisp ensembles match the reference files exactly (28 of 28 examples), and Table IV is reproduced within 0.01 | Members vote with the EFER, majority or threshold rule; FEDD gives each detection a triangular fuzzy score over a tolerance $k$ | Depends on the members |
+| `DfrFedd()` (CEDD / FEDD) | Giusti Tavares et al. (2025), IJCNN | The published member detections on 3W are combined: the crisp ensembles match the reference files exactly (28 of 28 examples), and Table IV is reproduced within 0.01 | Members vote with the EFER, majority or threshold rule; FEDD gives each detection a triangular fuzzy score over a tolerance $k$ | Depends on the members |
 | `DfrMmqt()` | Stucchi et al. (2023), *IEEE TNNLS* | QuantTree port identical to the reference code; MMQT written from the paper (not in the reference repository). FPR kept at 5% on synthetic data; CWRU bearing results of Table VI reproduced | Batch-wise test with one QuantTree histogram per modality (found by k-means); each batch is tested against its closest modality | Virtual |
 | `DfrEikmeans()` | Liu, Lu & Zhang (2021), *IEEE Trans. Cybernetics* | Equivalent to the reference code (16,000 of 16,000 decisions identical); Tables III-V and X-XI reproduced | Equal-intensity k-means partition of the training data; chi-square test on the bin counts of each window | Virtual |
 | `DfrMcd()` (MCD-DD) | Wan, Liang & Yoon (2024), KDD | Step-by-step trace against the reference within `1e-14` (encoder, gradients, Adam, decisions); Table 2 matches the reference on 6 of 7 synthetic data sets | Contrastive encoder of sample sets of sub-windows; drift when the discrepancy between consecutive sub-window concepts exceeds a learned quantile | Virtual |
@@ -121,8 +121,8 @@ monitoring (during the warmup, or after a drift until the model is retrained).
 | `DfrProton()` | OOD / VLM | `score`, `base_score`, `proto_score`, `alpha`, `variance`, `calibrated`, `class`, `enqueued` |
 | `DfrStudd()` | student-teacher | `teacher`, `student`, `error`, `statistic`, `drift`: predictions, mimicking error and detector output |
 | `DfrWwAggr()` | deep ensemble | `score`, `drift`: aggregated Wasserstein/MMD score across ensemble members |
-| `DfrEnsemble()` | combined | member detections and crisp/fuzzy ensemble vote |
-| `DfrMultiCriteria()` | combined | one boolean column per drifter in `drifter_list`, with its decision on that observation |
+| `DfrFedd()` | combined | member detections and crisp/fuzzy ensemble vote |
+| `DfrCrisp()` | combined | one boolean column per drifter in `drifter_list`, with its decision on that observation |
 | `DfrInactive()`, `DfrPassive()` | baseline | no columns: they monitor nothing |
 
 ------------------------------------------------------------------------
@@ -138,7 +138,7 @@ Every distribution-based detector selects its input through `target_feat`:
   `DfrPsi()`, `DfrQts()`) take one or more column names, and monitor every numeric column
   when `target_feat=None`.
 
-Inside `AdpRetrain()` and `DfrMultiCriteria()`, a univariate detector without a
+Inside `AdpRetrain()` and `DfrCrisp()`, a univariate detector without a
 `target_feat` receives the mean of each row. In `AdpRetrain()`, column names refer to the
 one-hot encoded, normalized columns, so numeric columns keep their names.
 
@@ -147,7 +147,7 @@ one-hot encoded, normalized columns, so numeric columns keep their names.
 ## What each detector cannot see
 
 Each detector is blind to some kinds of change. Combine detectors with
-`DfrMultiCriteria()` when several kinds of change matter.
+`DfrCrisp()` when several kinds of change matter.
 
 | Drifter | Reacts to | Does not see |
 |---|---|---|
@@ -261,12 +261,12 @@ supporting streaming `update_state(value) -> bool`, batch `fit(data) -> self`
 
 | Group | Classes & Functions |
 |---|---|
-| **Core & Infrastructure** | `Drifter`, `Dummy`, `DfrInactive`, `DfrPassive`, `ErrorBased`, `DistBased`, `MvDistBased`, `DfrMultiCriteria`, `DriftWorkflow`, `drift_step`, `OneHot`, `TransPipeline`, `NrmBase`, `NrmMemory`, `MemoryManager`, `MemoryBasic`, `MemoryOversampling`, `MemoryUndersampling` |
+| **Core & Infrastructure** | `Drifter`, `Dummy`, `DfrInactive`, `DfrPassive`, `ErrorBased`, `DistBased`, `MvDistBased`, `DfrCrisp`, `DriftWorkflow`, `drift_step`, `OneHot`, `TransPipeline`, `NrmBase`, `NrmMemory`, `MemoryManager`, `MemoryBasic`, `MemoryOversampling`, `MemoryUndersampling` |
 | **Metrics** | `Metric`, `MtAccuracy`, `MtPrecision`, `MtRecall`, `MtFscore`, `MtRocauc`, `cm_metrics`, `f1_aggregate` |
 | **Error-Based Detectors** | `DfrDdm`, `DfrEddm`, `DfrHddm`, `DfrEcdd`, `DfrCusum` |
 | **Univariate Distribution Detectors** | `DfrAdwin`, `DfrPageHinkley`, `DfrKswin`, `DfrLbdd`, `DfrMcdd`, `DfrPsi`, `DfrOnlinebcp`, `DfrFastlr`, `DfrGreedyks`, `DfrIks`, `DfrQts`, `psi`, `online_bcp`, `fastlr_split`, `ks_sf`, `GreedyKS`, `iks_ca`, `IKS` |
 | **Multivariate & Structural Detectors** | `DfrKldist`, `DfrAedd`, `DfrCosine`, `DfrEikmeans`, `DfrMmqt`, `DfrDde`, `DfrLlr2`, `cosine_score`, `eikmeans`, `eikmeans_test`, `mmqt`, `mmqt_test`, `dde_curve`, `dde_score`, `dde_feature_drift`, `spbn`, `spbn_loglik` |
-| **Ensemble, OOD & Student-Teacher** | `DfrStudd`, `DfrProton`, `DfrEnsemble`, `ensemble_vote` |
+| **Ensemble, OOD & Student-Teacher** | `DfrStudd`, `DfrProton`, `DfrFedd`, `ensemble_vote` |
 | **Neural & Deep CPD Detectors** | `DfrPadd`, `DfrMcd`, `DfrIndid`, `DfrWwAggr`, `indid`, `indid_predict`, `tscp2`, `ts2vec`, `cpd_scores`, `cpd_calibrate`, `cpd_ensemble`, `cpd_ensemble_fit`, `wwaggr` |
 | **Adaptive Workflows** | `AdpRetrain`, `AdpRecurrent`, `adapt_static`, `adapt_retrain`, `adapt_incremental`, `adapt_reset`, `recurrent_ensemble`, `recurrent_incremental`, `Concept`, `ConceptPool`, `ConceptPoolInactive`, `TrainStatic`, `TrainRetrain`, `TrainIncremental`, `SlctInactive`, `SlctPsi`, `SlctErrorMetrics`, `SlctPsiThenBest`, `SlctPsiThenError`, `SlctAe`, `EvtLeastUsed`, `EvtRedundant`, `RankRatio`, `RankPsi`, `RareKeep`, `RareDrop`, `RecAlways`, `RecStable`, `LearnedLimit` |
 | **Benchmarks & Datasets** | `datasets.st_drift_examples()`, `dsg_source`, `dsg_take`, `dsg_drift`, `dsg_stream`, `dsg_mmd_test`, `dsg_source_data`, `dsg_source_regions`, `dsg_sea`, `dsg_sine`, `dsg_mixed`, `dsg_agrawal` |

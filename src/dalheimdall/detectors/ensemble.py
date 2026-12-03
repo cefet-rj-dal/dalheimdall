@@ -26,7 +26,7 @@ from ..utils import (
 )
 from .univariate import DfrPageHinkley
 
-__all__ = ["DfrEnsemble", "DfrProton", "DfrStudd", "ensemble_vote"]
+__all__ = ["DfrFedd", "DfrProton", "DfrStudd", "ensemble_vote"]
 
 
 # =============================================================================
@@ -567,7 +567,7 @@ def ensemble_vote(
     return result, vote_arr
 
 
-class DfrEnsemble(Drifter):
+class DfrFedd(Drifter):
     """Ensemble drift detector supporting crisp (CEDD) and fuzzy (FEDD) voting.
 
     Runs a collection of distribution-based drift detectors (``DistBased`` or
@@ -612,7 +612,7 @@ class DfrEnsemble(Drifter):
         doi:10.1109/IJCNN64981.2025.11228919.
 
     Porting:
-        Mirrors ``dfr_ensemble.R`` (``dfr_ensemble``). Fidelity: exact.
+        Mirrors ``dfr_ensemble.R`` (``dfr_ensemble``, renamed ``DfrFedd`` here). Fidelity: exact.
     """
 
     def __init__(
@@ -627,7 +627,7 @@ class DfrEnsemble(Drifter):
         if voting not in ("majority", "efer", "threshold"):
             raise ValueError(f"voting must be 'majority', 'efer', or 'threshold', got '{voting}'")
         if voting == "threshold" and threshold is None:
-            raise ValueError("DfrEnsemble: threshold voting needs a threshold")
+            raise ValueError("DfrFedd: threshold voting needs a threshold")
         tolerance = check_number(tolerance, "tolerance", min_value=0.0)
 
         if isinstance(drifter_list, Mapping):
@@ -641,7 +641,7 @@ class DfrEnsemble(Drifter):
 
         offending = [k for k, d in named.items() if not isinstance(d, (DistBased, MvDistBased))]
         if offending:
-            raise ValueError(f"DfrEnsemble: members must inherit from DistBased or MvDistBased: {', '.join(offending)}")
+            raise ValueError(f"DfrFedd: members must inherit from DistBased or MvDistBased: {', '.join(offending)}")
 
         self.drifter_list = copy.deepcopy(named)
         self._voting = voting
@@ -733,7 +733,7 @@ class DfrEnsemble(Drifter):
             return True
         return False
 
-    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> DfrEnsemble:
+    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> DfrFedd:
         if not isinstance(data, pd.DataFrame):
             arr = np.asarray(data)
             data = pd.DataFrame({"V1": arr.ravel()}) if arr.ndim == 1 else pd.DataFrame(arr)
@@ -744,7 +744,7 @@ class DfrEnsemble(Drifter):
             self.drifted = True
         return self
 
-    def reset_state(self) -> DfrEnsemble:
+    def reset_state(self) -> DfrFedd:
         self.drifted = False
         members = {k: copy.deepcopy(d).reset_state() for k, d in self.drifter_list.items()}
         n = len(members)

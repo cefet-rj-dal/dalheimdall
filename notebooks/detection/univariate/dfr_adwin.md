@@ -47,7 +47,7 @@ plt.show()
 
 ```python
 # Instantiate ADWIN to monitor the numeric stream directly.
-model = ph.DfrAdwin(target_feat="serie")
+model = ph.DfrAdwin(target_feat="serie", delta=0.001)
 ```
 
 ```python

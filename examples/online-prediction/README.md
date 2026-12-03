@@ -9,4 +9,4 @@ The subfolders mirror the exact same detector families used in [Drift Detection]
 - [Univariate Distribution Detectors](univariate/README.md) — reactive retraining driven by univariate feature shifts.
 - [Multivariate & Structural Detectors](multivariate/README.md) — reactive retraining driven by multivariate distribution tests.
 - [Neural Detectors](neural/README.md) — reactive retraining driven by `DfrAedd`, `DfrPadd`, and `DfrMcd`.
-- [Ensemble & Multi-Criteria](ensemble/README.md) — reactive retraining driven by `DfrMultiCriteria`.
+- [Ensemble & Crisp Combination](ensemble/README.md) — reactive retraining driven by `DfrCrisp`.

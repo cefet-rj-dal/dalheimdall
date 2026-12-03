@@ -1,32 +1,40 @@
-# Load pydaltoolbox and dalheimdall.
+# Load dalheimdall so the detector and built-in datasets are available.
 from datetime import datetime
 
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import pydaltoolbox as dal
 import dalheimdall as ph
 
-# Fix the seed for reproducibility.
-rng = np.random.default_rng(1)
+# Fix the seed to keep the example reproducible.
+seed = 1
+rng = np.random.default_rng(seed)
 
-# Univariate stream whose mean shifts from 1.0 to 1.5 at observation 1001.
-x = np.concatenate([rng.normal(1, 1, 1000), rng.normal(1.5, 1, 1500)])
+# Load the synthetic univariate stream used in the walkthrough.
+st_drift_examples = ph.datasets.st_drift_examples()
+serie = st_drift_examples["uv_virtual_drift"]
 
-# Fit GreedyKS estimating a normal reference distribution from the first 300 points.
-detector = ph.DfrGreedyks(cdf="norm", reference_size=300, alpha=0.01).fit(x)
-drifts = np.flatnonzero(detector.drifter_output["drift"])
-print(drifts)
-
-# Plot the stream and mark the detected drifts.
+# Plot the monitored variable before starting the sequential updates.
 plt.figure(figsize=(8, 4))
-plt.scatter(np.arange(len(x)), x, s=1, facecolors="none", edgecolors="black")
-plt.xlabel("Observation")
-plt.ylabel("Value")
-plt.title("DfrGreedyks detections")
-plt.axvline(1000, color="blue", linestyle="--")
-for idx in drifts:
-    plt.axvline(idx, color="red", linestyle="--")
+plt.scatter(np.arange(len(serie)), serie["serie"], s=10, facecolors="none", edgecolors="black")
+plt.show()
+
+# Instantiate GreedyKS, estimating a normal reference distribution from the first 30
+# observations after each reset.
+model = ph.DfrGreedyks(target_feat="serie", cdf="norm", reference_size=30, alpha=0.01)
+
+# Run the sequential detection loop and record every drift alarm.
+sim = ph.StreamDetection(model).fit(serie["serie"])
+detection = sim.events
+
+# Print the drift positions detected by GreedyKS.
+print(detection[detection["type"] == "drift"])
+
+# Overlay the detected drifts on the original numeric stream.
+plt.figure(figsize=(8, 4))
+plt.scatter(np.arange(len(serie)), serie["serie"], s=10, facecolors="none", edgecolors="black")
+for drift_index in detection.loc[detection["type"] == "drift", "idx"]:
+    plt.axvline(drift_index, color="red", linestyle="--")
 plt.show()
 
 print(f"Successfull run at {datetime.now()}")

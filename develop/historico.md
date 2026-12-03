@@ -13,7 +13,7 @@ construído sobre **pydaltoolbox** e preservando a **Experiment Line** (`fit`/`u
   `examples/`, `tests/`), `src/dalheimdall/`, `tests/`, e documentação de trabalho em `develop/`
   (`planejamento.md`, `mapeamento.md`, `historico.md`, `nextprompt.md`).
 - Núcleo e contrato (`base.py`, `utils.py`): `Drifter`, `Dummy`, `DfrInactive`, `DfrPassive`,
-  `ErrorBased`, `DistBased`, `MvDistBased`, `DfrMultiCriteria` (`or`/`and`/`fuzzy`),
+  `ErrorBased`, `DistBased`, `MvDistBased`, `DfrCrisp` (`or`/`and`/`fuzzy`),
   `DriftWorkflow`, `drift_step`. Contrato Python idiomático: `update_state(value) -> bool`
   muta `self` in-place, `drifted` sticky até `reset_state()`, `drifter_output` em
   `pandas.DataFrame` com uma linha por observação.
@@ -61,7 +61,7 @@ construído sobre **pydaltoolbox** e preservando a **Experiment Line** (`fit`/`u
 ## Ciclo 2 / v0.4.0 — Detectores Estruturais, Ensembles, OOD e Benchmarks (2026-12-02)
 - `detectors/structural.py`: `DfrQts`, `dde_curve`, `dde_score`, `dde_feature_drift`, `DfrDde`,
   `spbn`, `spbn_loglik`, `DfrLlr2`.
-- `detectors/ensemble.py`: `DfrStudd`, `DfrProton`, `ensemble_vote`, `DfrEnsemble`.
+- `detectors/ensemble.py`: `DfrStudd`, `DfrProton`, `ensemble_vote`, `DfrFedd`.
 - `benchmark.py`: `dsg_source`, `dsg_take`, `dsg_drift`, `dsg_stream`, `dsg_mmd_test`,
   `dsg_source_data`, `dsg_source_regions`, `dsg_sea`, `dsg_sine`, `dsg_mixed`, `dsg_agrawal`.
 - Testes em `tests/test_detectors_cycle2.py` (37 testes verdes, ruff limpo).

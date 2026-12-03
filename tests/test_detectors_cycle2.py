@@ -9,7 +9,7 @@ from dalheimdall import benchmark
 from dalheimdall.detectors import (
     DfrAdwin,
     DfrDde,
-    DfrEnsemble,
+    DfrFedd,
     DfrLlr2,
     DfrPageHinkley,
     DfrProton,
@@ -137,7 +137,7 @@ def test_studd_seed_drives_teacher_and_student_fits():
     pd.testing.assert_frame_equal(out, run(1))
 
 
-def test_ensemble_vote_and_dfr_ensemble():
+def test_ensemble_vote_and_dfr_fedd():
     dets = np.zeros((100, 3), dtype=bool)
     dets[40, 0] = True
     dets[43, 1] = True
@@ -149,7 +149,7 @@ def test_ensemble_vote_and_dfr_ensemble():
 
     rng = np.random.default_rng(5)
     df = pd.DataFrame({"serie": np.concatenate([rng.normal(0.0, 1.0, 200), rng.normal(5.0, 1.0, 200)])})
-    ens = DfrEnsemble(
+    ens = DfrFedd(
         {"ph": DfrPageHinkley(threshold=15.0), "adwin": DfrAdwin(delta=1e-3)},
         voting="efer",
         tolerance=20,

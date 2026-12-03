@@ -6,100 +6,51 @@
 
 ## Learning goal
 
-This example demonstrates how to monitor a subset of correlated features with `DfrDde`:
-
-1. create a 6-feature stream divided into two correlated groups (`a1..a3` and `b1..b3`);
-2. monitor only `a1` and `b1` with `DfrDde`;
-3. inspect the estimated DDE curve and the predicted drift scores for unmonitored features;
-4. visualize the monitored feature alongside detected drifts.
+This example is a compact template for multivariate drift monitoring with dalheimdall. DDE is applied to two bivariate streams whose distribution changes at observation 250: a mean shift (`mv_vct_real_drift`) and a variance shift (`mv_vdp_real_drift`).
 
 
 ```
-# Load pydaltoolbox and dalheimdall.
+# Load dalheimdall and the built-in synthetic data streams.
 from datetime import datetime
 
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import pydaltoolbox as dal
 import dalheimdall as ph
 ```
 
 
 ```
-# Fix the seed for reproducibility.
-rng = np.random.default_rng(1)
+# Fix the seed to make the example reproducible.
+seed = 1
+rng = np.random.default_rng(seed)
 ```
 
 
 ```
-# Generate six features in two correlated groups; the first group shifts twice.
-n = 400
+# Load the synthetic streams and choose the monitored features.
+st_drift_examples = ph.datasets.st_drift_examples()
+features = ["serie1", "serie2"]
+```
+
+## Mean shift (`mv_vct_real_drift`)
+
+Both features shift their mean by +15 at observation 250.
 
 
-def make_block(n, shift):
-    a = rng.normal(shift, 1, n)
-    b = rng.standard_normal(n)
-    return pd.DataFrame({
-        "a1": a + rng.normal(0, 0.3, n),
-        "a2": a + rng.normal(0, 0.3, n),
-        "a3": a + rng.normal(0, 0.3, n),
-        "b1": b + rng.normal(0, 0.3, n),
-        "b2": b + rng.normal(0, 0.3, n),
-        "b3": b + rng.normal(0, 0.3, n),
-    })
-
-
-stream = pd.concat([make_block(n, 0), make_block(n, 3), make_block(n, 3), make_block(n, 6)], ignore_index=True)
+```
+# Load the stream with a mean shift.
+data = st_drift_examples["mv_vct_real_drift"].copy()
 ```
 
 
 ```
-# Monitor only a1 and b1; DDE predicts drift on the unmonitored features.
-detector = ph.DfrDde(
-    monitored=["a1", "b1"],
-    test="ks",
-    threshold=1e-3,
-    window_size=200,
-    monitoring_step=50,
-)
-model = detector.fit(stream)
-```
-
-
-```
-# Inspect the DDE curve, per-feature drift scores, and detected events.
-print(model.curve)
-print(model.feature_drift)
-print(model.detections)
-```
-
-       threshold  pairs  drifting_pairs  probability      lift
-    0        0.0   15.0             3.0     0.400000  1.000000
-    1        0.1   14.0             3.0     0.428571  1.071429
-    2        0.2    6.0             3.0     1.000000  2.500000
-    3        0.3    6.0             3.0     1.000000  2.500000
-    4        0.4    6.0             3.0     1.000000  2.500000
-    5        0.5    6.0             3.0     1.000000  2.500000
-    6        0.6    6.0             3.0     1.000000  2.500000
-    7        0.7    6.0             3.0     1.000000  2.500000
-    8        0.8    6.0             3.0     1.000000  2.500000
-    9        0.9    5.0             2.0     0.800000  2.000000
-    {'a1': 1.0, 'a2': 1.0, 'a3': 0.8, 'b1': 0.0, 'b2': 0.4, 'b3': 0.4}
-    [{'observation': 550, 'drifting': ['a1', 'a2', 'a3'], 'scores': None, 'initialization': True}, {'observation': 1350, 'drifting': ['a1'], 'scores': {'a2': 1.0, 'a3': 0.8, 'b2': 0.4, 'b3': 0.4}, 'initialization': False}]
-
-
-
-```
-# Plot monitored feature a1 with the confirmed drift detections.
-plt.figure(figsize=(8, 4))
-plt.plot(np.arange(len(stream)), stream["a1"])
-plt.xlabel("Observation")
-plt.ylabel("a1")
-plt.title("DfrDde detections on group A")
-for d in model.detections:
-    plt.axvline(d["observation"], color="red", linestyle="--")
-plt.show()
+# Plot the features monitored by DDE.
+for feature in features:
+    plt.figure(figsize=(8, 4))
+    plt.scatter(np.arange(len(data)), data[feature], s=10, facecolors="none", edgecolors="black")
+    plt.ylabel(feature)
+    plt.show()
 ```
 
 
@@ -109,9 +60,135 @@ plt.show()
 
 
 
+    
+![png](fig/dfr_dde/output_6_1.png)
+    
+
+
+
 ```
-print(f"Successfull run at {datetime.now()}")
+# Instantiate the DDE detector.
+# Compare windows of 50 rows with the Kolmogorov-Smirnov test every 10 rows.
+model = ph.DfrDde(test="ks", window_size=50, monitoring_step=10, seed=1)
 ```
 
-    Successfull run at 2026-12-03 18:15:26.738108
+
+```
+# Process the stream sequentially and store the drift alarms.
+sim = ph.StreamDetection(model).fit(data[features])
+detection = sim.events
+```
+
+
+```
+# Print the positions where DDE detected drift.
+print(detection[detection["type"] == "drift"])
+```
+
+         idx  event   type
+    294  294   True  drift
+
+
+
+```
+# Show the detected drifts over each monitored feature.
+for feature in features:
+    plt.figure(figsize=(8, 4))
+    plt.scatter(np.arange(len(data)), data[feature], s=10, facecolors="none", edgecolors="black")
+    plt.ylabel(feature)
+    for drift_index in detection.loc[detection["type"] == "drift", "idx"]:
+        plt.axvline(drift_index, color="red", linestyle="--")
+    plt.show()
+```
+
+
+    
+![png](fig/dfr_dde/output_10_0.png)
+    
+
+
+
+    
+![png](fig/dfr_dde/output_10_1.png)
+    
+
+
+## Variance shift (`mv_vdp_real_drift`)
+
+The standard deviation of both features grows from 1 to 2 at observation 250.
+
+
+```
+# Load the stream with a variance shift.
+data = st_drift_examples["mv_vdp_real_drift"].copy()
+```
+
+
+```
+# Plot the features monitored by DDE.
+for feature in features:
+    plt.figure(figsize=(8, 4))
+    plt.scatter(np.arange(len(data)), data[feature], s=10, facecolors="none", edgecolors="black")
+    plt.ylabel(feature)
+    plt.show()
+```
+
+
+    
+![png](fig/dfr_dde/output_13_0.png)
+    
+
+
+
+    
+![png](fig/dfr_dde/output_13_1.png)
+    
+
+
+
+```
+# Instantiate the DDE detector.
+# Compare windows of 50 rows with the Kolmogorov-Smirnov test every 10 rows.
+model = ph.DfrDde(test="ks", window_size=50, monitoring_step=10, seed=1)
+```
+
+
+```
+# Process the stream sequentially and store the drift alarms.
+sim = ph.StreamDetection(model).fit(data[features])
+detection = sim.events
+```
+
+
+```
+# Print the positions where DDE detected drift.
+print(detection[detection["type"] == "drift"])
+```
+
+         idx  event   type
+    314  314   True  drift
+
+
+
+```
+# Show the detected drifts over each monitored feature.
+for feature in features:
+    plt.figure(figsize=(8, 4))
+    plt.scatter(np.arange(len(data)), data[feature], s=10, facecolors="none", edgecolors="black")
+    plt.ylabel(feature)
+    for drift_index in detection.loc[detection["type"] == "drift", "idx"]:
+        plt.axvline(drift_index, color="red", linestyle="--")
+    plt.show()
+```
+
+
+    
+![png](fig/dfr_dde/output_17_0.png)
+    
+
+
+
+    
+![png](fig/dfr_dde/output_17_1.png)
+    
 

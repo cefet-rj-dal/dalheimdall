@@ -58,7 +58,7 @@ plt.show()
 
 ```
 # Instantiate ADWIN to monitor the numeric stream directly.
-model = ph.DfrAdwin(target_feat="serie")
+model = ph.DfrAdwin(target_feat="serie", delta=0.001)
 ```
 
 
@@ -77,7 +77,7 @@ print(detection[detection["type"] == "drift"])
          idx  event   type
     223  223   True  drift
     351  351   True  drift
-    447  447   True  drift
+    415  415   True  drift
 
 
 
@@ -101,5 +101,5 @@ plt.show()
 print(f"Successfull run at {datetime.now()}")
 ```
 
-    Successfull run at 2026-12-03 18:15:51.247042
+    Successfull run at 2026-12-03 21:12:13.262080
 

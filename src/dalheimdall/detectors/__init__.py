@@ -1,7 +1,7 @@
 """Concept drift detectors."""
 from __future__ import annotations
 
-from .ensemble import DfrEnsemble, DfrProton, DfrStudd, ensemble_vote
+from .ensemble import DfrFedd, DfrProton, DfrStudd, ensemble_vote
 from .error import DfrCusum, DfrDdm, DfrEcdd, DfrEddm, DfrHddm
 from .multivariate import DfrAedd, DfrKldist
 from .neural import (
@@ -66,7 +66,7 @@ __all__ = [
     "DfrEcdd",
     "DfrEddm",
     "DfrEikmeans",
-    "DfrEnsemble",
+    "DfrFedd",
     "DfrFastlr",
     "DfrGreedyks",
     "DfrHddm",

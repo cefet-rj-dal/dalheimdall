@@ -1,20 +1,17 @@
 # Student-Teacher Unsupervised Drift Detection (STUDD) Example
 
-`DfrStudd` trains a student model to mimic a teacher classifier on initial data and monitors the student-teacher disagreement stream with Page-Hinkley. True labels are requested only after a drift alarm to retrain the models. It detects **virtual concept drift** affecting the decision boundary.
+`DfrStudd` trains a teacher classifier on an initial labelled window and a student classifier that imitates the teacher's predictions. During monitoring, it uses no labels: each observation is classified by both models, and Page-Hinkley monitors the stream of disagreements between them. When the inputs move to a region where the two models disagree, an alarm is raised and the labels of the most recent window are requested to retrain both models. STUDD detects **virtual concept drift** that affects the models' decisions.
 
 **Reference:** Cerqueira, V., Gomes, H. M., Bifet, A., and Torgo, L. (2023). *STUDD: A student-teacher method for unsupervised concept drift detection*. Machine Learning, 112, 4351-4378. <doi:10.1007/s10994-022-06188-7>
 
 ## Learning goal
 
-This example shows how to run `DfrStudd` with a `pydaltoolbox` classifier:
+This example is a compact template for student-teacher drift monitoring with dalheimdall. STUDD is applied to two bivariate streams whose distribution changes at observation 250: a mean shift (`mv_vct_real_drift`) and a variance shift (`mv_vdp_real_drift`). The `target` column of each stream is the class used to train the teacher.
 
-1. build a 2D classification stream where observations concentrate near the class boundary after row 1200;
-2. wrap a random forest teacher (`ClaRf`) inside `DfrStudd`;
-3. run `fit()` and inspect the drift alarms and number of labels requested (`model.labels_used`);
-4. visualize the disagreement stream and detected drifts.
+The student must be a different kind of model than the teacher. A copy of the teacher would learn the same decision rule and agree with it everywhere, even after the drift. In this example, the teacher is an SVM and the student is a k-nearest neighbours classifier. They agree on the training region but disagree on the regions the drifted observations move into.
 
 ```python
-# Load pydaltoolbox and dalheimdall.
+# Load pydaltoolbox, dalheimdall and the built-in synthetic data streams.
 from datetime import datetime
 
 import matplotlib.pyplot as plt
@@ -25,47 +22,123 @@ import dalheimdall as ph
 ```
 
 ```python
-# Fix the seed for reproducibility.
-rng = np.random.default_rng(1)
+# Fix the seed to make the example reproducible.
+seed = 1
+rng = np.random.default_rng(seed)
 ```
 
 ```python
-# Two classes separated by x1 + x2 = 0; after row 1200 points cluster near the boundary.
-n = 2400
-x = rng.standard_normal((n, 2))
-x[1200:, 1] = -x[1200:, 0] + rng.normal(0, 0.2, 1200)
-y = np.where(x[:, 0] + x[:, 1] > 0, "a", "b")
-stream = pd.DataFrame({"x1": x[:, 0], "x2": x[:, 1], "class": y})
+# Load the synthetic streams and choose the monitored features.
+st_drift_examples = ph.datasets.st_drift_examples()
+features = ["serie1", "serie2"]
+```
+
+## Mean shift (`mv_vct_real_drift`)
+
+Both features shift their mean by +15 at observation 250.
+
+```python
+# Load the stream with a mean shift and turn the boolean target into class labels.
+data = st_drift_examples["mv_vct_real_drift"].copy()
+data["target"] = np.where(data["target"], "yes", "no")
 ```
 
 ```python
-# Configure teacher classifier and run STUDD.
-teacher = dal.ClaRf("class", ["a", "b"], ntree=20)
-detector = ph.DfrStudd(
-    teacher,
-    detector=ph.DfrPageHinkley(delta=0.001, threshold=20),
-    window_size=400,
-    seed=1,
+# Plot the features monitored by STUDD.
+for feature in features:
+    plt.figure(figsize=(8, 4))
+    plt.scatter(np.arange(len(data)), data[feature], s=10, facecolors="none", edgecolors="black")
+    plt.ylabel(feature)
+    plt.show()
+```
+
+```python
+# Instantiate the STUDD detector.
+# Train an SVM teacher and a k-NN student on the first 150 rows, and monitor their
+# disagreements with Page-Hinkley.
+model = ph.DfrStudd(
+    dal.ClaSvm("target", ["no", "yes"]),
+    student=dal.ClaKnn("target", ["no", "yes"], k=5),
+    detector=ph.DfrPageHinkley(min_instances=10, delta=0.001, threshold=4),
+    window_size=150,
+    seed=seed,
 )
-model = detector.fit(stream)
-drifts = np.flatnonzero(model.drifter_output["drift"] == 1)
-print(drifts)
-print(f"Labels used: {model.labels_used} out of {len(stream)}")
 ```
 
 ```python
-# Plot the rolling student-teacher mimicking error and detected drifts.
-err = model.drifter_output["error"]
-rolling_err = err.fillna(0).rolling(50).mean()
-plt.figure(figsize=(8, 4))
-plt.plot(np.arange(len(rolling_err)), rolling_err)
-plt.xlabel("Observation")
-plt.ylabel("Rolling mimicking error")
-plt.title("DfrStudd mimicking error and alarms")
-plt.axvline(1200, color="blue", linestyle="--")
-for idx in drifts:
-    plt.axvline(idx, color="red", linestyle="--")
-plt.show()
+# Process the stream sequentially and store the drift alarms.
+sim = ph.StreamDetection(model).fit(data[features + ["target"]])
+detection = sim.events
+```
+
+```python
+# Print the positions where STUDD detected drift.
+print(detection[detection["type"] == "drift"])
+```
+
+```python
+# Show the detected drifts over each monitored feature.
+for feature in features:
+    plt.figure(figsize=(8, 4))
+    plt.scatter(np.arange(len(data)), data[feature], s=10, facecolors="none", edgecolors="black")
+    plt.ylabel(feature)
+    for drift_index in detection.loc[detection["type"] == "drift", "idx"]:
+        plt.axvline(drift_index, color="red", linestyle="--")
+    plt.show()
+```
+
+## Variance shift (`mv_vdp_real_drift`)
+
+The standard deviation of both features grows from 1 to 2 at observation 250.
+
+```python
+# Load the stream with a variance shift and turn the boolean target into class labels.
+data = st_drift_examples["mv_vdp_real_drift"].copy()
+data["target"] = np.where(data["target"], "yes", "no")
+```
+
+```python
+# Plot the features monitored by STUDD.
+for feature in features:
+    plt.figure(figsize=(8, 4))
+    plt.scatter(np.arange(len(data)), data[feature], s=10, facecolors="none", edgecolors="black")
+    plt.ylabel(feature)
+    plt.show()
+```
+
+```python
+# Instantiate the STUDD detector.
+# Train an SVM teacher and a k-NN student on the first 150 rows, and monitor their
+# disagreements with Page-Hinkley.
+model = ph.DfrStudd(
+    dal.ClaSvm("target", ["no", "yes"]),
+    student=dal.ClaKnn("target", ["no", "yes"], k=5),
+    detector=ph.DfrPageHinkley(min_instances=10, delta=0.001, threshold=4),
+    window_size=150,
+    seed=seed,
+)
+```
+
+```python
+# Process the stream sequentially and store the drift alarms.
+sim = ph.StreamDetection(model).fit(data[features + ["target"]])
+detection = sim.events
+```
+
+```python
+# Print the positions where STUDD detected drift.
+print(detection[detection["type"] == "drift"])
+```
+
+```python
+# Show the detected drifts over each monitored feature.
+for feature in features:
+    plt.figure(figsize=(8, 4))
+    plt.scatter(np.arange(len(data)), data[feature], s=10, facecolors="none", edgecolors="black")
+    plt.ylabel(feature)
+    for drift_index in detection.loc[detection["type"] == "drift", "idx"]:
+        plt.axvline(drift_index, color="red", linestyle="--")
+    plt.show()
 ```
 
 ```python

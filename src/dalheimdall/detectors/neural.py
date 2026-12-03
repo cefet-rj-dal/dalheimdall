@@ -816,6 +816,30 @@ def indid_predict(model: dict[str, Any], x: Any) -> np.ndarray:
     return _indid_forward(model["params"], x_arr, keep=False)["p"]
 
 
+def _reference_standardize(state: dict[str, Any], arr: np.ndarray, reference_size: int | None) -> np.ndarray | None:
+    """Standardize ``arr`` with statistics of a reference period collected after each reset.
+
+    While fewer than ``reference_size`` observations have been collected since
+    the last reset, the observation is stored and ``None`` is returned (nothing
+    is scored). The last reference observation fixes the per-feature mean and
+    standard deviation; later observations are returned as ``(arr - mean) / std``.
+    With ``reference_size=None`` the observation is returned unchanged.
+    """
+    if reference_size is None:
+        return arr
+    ref = state["reference"]
+    if isinstance(ref, list):
+        ref.append(arr)
+        if len(ref) == reference_size:
+            mat = np.asarray(ref, dtype=float)
+            std = mat.std(axis=0, ddof=1) if reference_size > 1 else np.ones(mat.shape[1])
+            std = np.where(np.isfinite(std) & (std > 0), std, 1.0)
+            state["reference"] = (mat.mean(axis=0), std)
+        return None
+    mean, std = ref
+    return (arr - mean) / std
+
+
 class DfrIndid(MvDistBased):
     """InDiD online stream drift detector backed by a trained InDiD LSTM.
 
@@ -836,13 +860,21 @@ class DfrIndid(MvDistBased):
         horizon: Optional number of observations after which the LSTM state is
             periodically reset (e.g., ``model["seq_len"]``). ``None`` resets
             only on drift.
+        reference_size: Optional number of observations collected after each
+            reset (at the start and after every drift) to estimate the
+            per-feature mean and standard deviation of the current regime.
+            Reference observations are not scored; later observations are
+            standardized with these statistics before entering the LSTM, so the
+            regime that follows a drift becomes the new normal. Train the model
+            on standardized sequences when using it. ``None`` (default) feeds
+            the raw observations.
 
     Attributes:
         drifted (bool): Whether at least one drift has been detected since the
             last reset.
         drifter_output (pd.DataFrame | None): Populated after ``fit()`` with
             column ``probability`` (predicted change probability per
-            observation).
+            observation; ``NaN`` while the reference is being collected).
         model (dict[str, Any]): Underlying trained InDiD model dictionary.
 
     References:
@@ -852,7 +884,9 @@ class DfrIndid(MvDistBased):
         3152-3162. doi:10.1145/3503161.3548182.
 
     Porting:
-        Mirrors ``dfr_indid.R`` (``dfr_indid``). Fidelity: exact.
+        Mirrors ``dfr_indid.R`` (``dfr_indid``). Fidelity: exact with the
+        default ``reference_size=None``; ``reference_size`` is a dalheimdall
+        addition.
     """
 
     def __init__(
@@ -861,11 +895,15 @@ class DfrIndid(MvDistBased):
         threshold: float = 0.5,
         target_feat: str | Sequence[str] | None = None,
         horizon: int | None = None,
+        reference_size: int | None = None,
     ) -> None:
         super().__init__(target_feat=target_feat)
         self.model = model
         self._threshold = check_probability(threshold, "threshold")
         self._horizon = check_positive_integer(horizon, "horizon", min_value=1) if horizon is not None else None
+        self._reference_size = (
+            check_positive_integer(reference_size, "reference_size", min_value=1) if reference_size is not None else None
+        )
         self.reset_state()
 
     def update_state(self, value: Any, **kwargs: Any) -> bool:
@@ -878,6 +916,9 @@ class DfrIndid(MvDistBased):
             return False
 
         state = self.state
+        arr = _reference_standardize(state, arr, self._reference_size)
+        if arr is None:
+            return False
         if state["fresh"] or (self._horizon is not None and state["steps"] >= self._horizon):
             sz = self.model["params"]["W_hh"].shape[1]
             state["h"] = np.zeros((1, sz), dtype=float)
@@ -893,6 +934,7 @@ class DfrIndid(MvDistBased):
         drift = prob > self._threshold
         if drift:
             state["fresh"] = True
+            state["reference"] = []
             self.drifted = True
         return drift
 
@@ -904,7 +946,7 @@ class DfrIndid(MvDistBased):
 
     def reset_state(self) -> DfrIndid:
         self.drifted = False
-        self.state = {"h": None, "c": None, "fresh": True, "steps": 0}
+        self.state = {"h": None, "c": None, "fresh": True, "steps": 0, "reference": []}
         self.last_drifter_output = None
         self.drifter_output = None
         return self
@@ -1450,13 +1492,22 @@ class DfrWwAggr(MvDistBased):
         horizon: Optional number of observations after which member states and
             score buffers restart periodically. ``None`` restarts only on
             drift.
+        reference_size: Optional number of observations collected after each
+            reset (at the start and after every drift) to estimate the
+            per-feature mean and standard deviation of the current regime.
+            Reference observations are not scored; later observations are
+            standardized with these statistics before entering the ensemble,
+            so the regime that follows a drift becomes the new normal. Train
+            the ensemble on standardized sequences when using it. ``None``
+            (default) feeds the raw observations.
 
     Attributes:
         drifted (bool): Whether at least one drift has been detected since the
             last reset.
         drifter_output (pd.DataFrame | None): Populated after ``fit()`` with
             columns ``score`` (aggregated WWAggr score per observation, ``NaN``
-            during warm-up) and ``drift`` (``0.0``/``1.0``).
+            during warm-up and while the reference is being collected) and
+            ``drift`` (``0.0``/``1.0``).
         ensemble (dict[str, Any]): Underlying ``cpd_ensemble`` dictionary.
 
     References:
@@ -1466,7 +1517,9 @@ class DfrWwAggr(MvDistBased):
         doi:10.1109/ICDM65498.2025.00163.
 
     Porting:
-        Mirrors ``dfr_wwaggr.R`` (``dfr_wwaggr``). Fidelity: exact.
+        Mirrors ``dfr_wwaggr.R`` (``dfr_wwaggr``). Fidelity: exact with the
+        default ``reference_size=None``; ``reference_size`` is a dalheimdall
+        addition.
     """
 
     def __init__(
@@ -1482,6 +1535,7 @@ class DfrWwAggr(MvDistBased):
         q: float = 0.5,
         target_feat: str | Sequence[str] | None = None,
         horizon: int | None = None,
+        reference_size: int | None = None,
     ) -> None:
         super().__init__(target_feat=target_feat)
         if ensemble.get("type") != "cpd_ensemble":
@@ -1496,6 +1550,9 @@ class DfrWwAggr(MvDistBased):
         self._bandwidth = bandwidth
         self._q = check_probability(q, "q")
         self._horizon = check_positive_integer(horizon, "horizon", min_value=1) if horizon is not None else None
+        self._reference_size = (
+            check_positive_integer(reference_size, "reference_size", min_value=1) if reference_size is not None else None
+        )
         self.reset_state()
 
     def _member_step(self, member: dict[str, Any], row: np.ndarray, mstate: Any) -> tuple[float, Any]:
@@ -1538,6 +1595,9 @@ class DfrWwAggr(MvDistBased):
             return False
 
         state = self.state
+        arr = _reference_standardize(state, arr, self._reference_size)
+        if arr is None:
+            return False
         if self._horizon is not None and state["steps"] >= self._horizon:
             state["members"] = [None] * len(self.ensemble["members"])
             state["scores"] = []
@@ -1571,6 +1631,7 @@ class DfrWwAggr(MvDistBased):
             state["members"] = [None] * len(self.ensemble["members"])
             state["scores"] = []
             state["steps"] = 0
+            state["reference"] = []
             self.drifted = True
 
         self.last_drifter_output = {"score": score, "drift": 1.0 if drift else 0.0}
@@ -1588,6 +1649,7 @@ class DfrWwAggr(MvDistBased):
             "members": [None] * len(self.ensemble["members"]),
             "scores": [],
             "steps": 0,
+            "reference": [],
         }
         self.last_drifter_output = None
         self.drifter_output = None

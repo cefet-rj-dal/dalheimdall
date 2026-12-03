@@ -1,4 +1,4 @@
-# Load dalheimdall and the synthetic univariate stream.
+# Load dalheimdall so the detector and built-in datasets are available.
 from datetime import datetime
 
 import matplotlib.pyplot as plt
@@ -6,32 +6,34 @@ import numpy as np
 import pandas as pd
 import dalheimdall as ph
 
-# Fix the seed for reproducibility.
+# Fix the seed to keep the example reproducible.
 seed = 1
 rng = np.random.default_rng(seed)
 
-# Load the numeric stream used by the detector.
+# Load the synthetic univariate stream used in the walkthrough.
 st_drift_examples = ph.datasets.st_drift_examples()
 serie = st_drift_examples["uv_virtual_drift"]
 
-# Plot the monitored variable before detection.
+# Plot the monitored variable before starting the sequential updates.
 plt.figure(figsize=(8, 4))
 plt.scatter(np.arange(len(serie)), serie["serie"], s=10, facecolors="none", edgecolors="black")
 plt.show()
 
 # Instantiate KSWIN with explicit window parameters.
-model = ph.DfrKswin(target_feat="serie", window_size=100, stat_size=50)
+model = ph.DfrKswin(target_feat="serie", window_size=100, stat_size=20, alpha=1e-4)
 
-# Update the detector sequentially and store the alarm positions.
+# Run the sequential detection loop and record every drift alarm.
 sim = ph.StreamDetection(model).fit(serie["serie"])
 detection = sim.events
 
-# Print the points where KSWIN raised drift alarms.
+# Print the drift positions detected by KSWIN.
 print(detection[detection["type"] == "drift"])
 
-# Overlay the detected drifts on the original stream.
+# Overlay the detected drifts on the original numeric stream.
 plt.figure(figsize=(8, 4))
 plt.scatter(np.arange(len(serie)), serie["serie"], s=10, facecolors="none", edgecolors="black")
 for drift_index in detection.loc[detection["type"] == "drift", "idx"]:
     plt.axvline(drift_index, color="red", linestyle="--")
 plt.show()
+
+print(f"Successfull run at {datetime.now()}")

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
+import pytest
 
 import dalheimdall as ph
 
@@ -78,6 +79,30 @@ def test_indid_train_predict_and_detector():
     assert det.drifter_output is not None
     assert len(det.drifter_output) == 24
     assert "probability" in det.drifter_output.columns
+
+
+def test_indid_reference_is_recollected_after_each_drift():
+    x_train, y_train = _make_shift_sequences(n=10, length=24, dim=2, seed=21)
+    model = ph.indid(x_train, y_train, hidden_size=8, epochs=5, learning_rate=0.05, seed=21)
+    # threshold=0 makes every scored observation a drift, exposing the reset cycle:
+    # 5 reference rows (not scored), 1 scored row (drift), 5 new reference rows, ...
+    det = ph.DfrIndid(model, threshold=0.0, reference_size=5)
+    det.fit(pd.DataFrame(np.random.default_rng(1).standard_normal((18, 2)), columns=["x1", "x2"]))
+    scored = det.drifter_output["probability"].notna().to_numpy()
+    assert np.flatnonzero(scored).tolist() == [5, 11, 17]
+
+    with pytest.raises(ValueError):
+        ph.DfrIndid(model, reference_size=0)
+
+
+def test_wwaggr_reference_is_recollected_after_each_drift():
+    x_train, y_train = _make_shift_sequences(n=6, length=20, dim=2, seed=44)
+    ens = ph.cpd_ensemble_fit(x_train, y_train, model="bce", n_models=2, epochs=3, hidden_size=4, seed=44)
+    det = ph.DfrWwAggr(ens, threshold=-1.0, window_size=1, reference_size=4)
+    det.fit(pd.DataFrame(np.random.default_rng(2).standard_normal((15, 2)), columns=["x1", "x2"]))
+    drifts = np.flatnonzero(det.drifter_output["drift"].to_numpy() == 1.0).tolist()
+    assert drifts[0] >= 4  # nothing is scored while the first reference is collected
+    assert all(b - a >= 5 for a, b in zip(drifts, drifts[1:]))  # each drift restarts the reference
 
 
 def test_tscp2_ts2vec_calibrate_and_wwaggr():

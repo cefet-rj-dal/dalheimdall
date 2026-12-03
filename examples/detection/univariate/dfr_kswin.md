@@ -8,11 +8,17 @@ In this example, KSWIN is used for **virtual concept drift** detection.
 
 ## Learning goal
 
-This example demonstrates how to use a classical window-based statistical test inside the dalheimdall update loop.
+This example is meant to help you understand the standard dalheimdall workflow for a distribution-based detector:
+
+1.  load a stream;
+2.  instantiate the detector;
+3.  update it one observation at a time;
+4.  store the detected drift points;
+5.  visualize the alarms on top of the signal.
 
 
 ```
-# Load dalheimdall and the synthetic univariate stream.
+# Load dalheimdall so the detector and built-in datasets are available.
 from datetime import datetime
 
 import matplotlib.pyplot as plt
@@ -23,21 +29,21 @@ import dalheimdall as ph
 
 
 ```
-# Fix the seed for reproducibility.
+# Fix the seed to keep the example reproducible.
 seed = 1
 rng = np.random.default_rng(seed)
 ```
 
 
 ```
-# Load the numeric stream used by the detector.
+# Load the synthetic univariate stream used in the walkthrough.
 st_drift_examples = ph.datasets.st_drift_examples()
 serie = st_drift_examples["uv_virtual_drift"]
 ```
 
 
 ```
-# Plot the monitored variable before detection.
+# Plot the monitored variable before starting the sequential updates.
 plt.figure(figsize=(8, 4))
 plt.scatter(np.arange(len(serie)), serie["serie"], s=10, facecolors="none", edgecolors="black")
 plt.show()
@@ -52,33 +58,31 @@ plt.show()
 
 ```
 # Instantiate KSWIN with explicit window parameters.
-model = ph.DfrKswin(target_feat="serie", window_size=100, stat_size=50)
+model = ph.DfrKswin(target_feat="serie", window_size=100, stat_size=20, alpha=1e-4)
 ```
 
 
 ```
-# Update the detector sequentially and store the alarm positions.
+# Run the sequential detection loop and record every drift alarm.
 sim = ph.StreamDetection(model).fit(serie["serie"])
 detection = sim.events
 ```
 
 
 ```
-# Print the points where KSWIN raised drift alarms.
+# Print the drift positions detected by KSWIN.
 print(detection[detection["type"] == "drift"])
 ```
 
          idx  event   type
-    220  220   True  drift
-    270  270   True  drift
-    330  330   True  drift
-    380  380   True  drift
-    430  430   True  drift
+    213  213   True  drift
+    322  322   True  drift
+    402  402   True  drift
 
 
 
 ```
-# Overlay the detected drifts on the original stream.
+# Overlay the detected drifts on the original numeric stream.
 plt.figure(figsize=(8, 4))
 plt.scatter(np.arange(len(serie)), serie["serie"], s=10, facecolors="none", edgecolors="black")
 for drift_index in detection.loc[detection["type"] == "drift", "idx"]:
@@ -90,4 +94,12 @@ plt.show()
     
 ![png](fig/dfr_kswin/output_8_0.png)
     
+
+
+
+```
+print(f"Successfull run at {datetime.now()}")
+```
+
+    Successfull run at 2026-12-03 21:12:14.198620
 

@@ -1,36 +1,39 @@
-# Load pydaltoolbox and dalheimdall.
+# Load dalheimdall and the built-in synthetic data stream.
 from datetime import datetime
 
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import pydaltoolbox as dal
 import dalheimdall as ph
 
-# Fix the seed for reproducibility.
-rng = np.random.default_rng(1)
+# Fix the seed to make the example reproducible.
+seed = 1
+rng = np.random.default_rng(seed)
 
-# Binary error stream with error rate 0.25 -> 0.75 -> 0.25.
-x = np.concatenate([rng.binomial(1, 0.25, 1000), rng.binomial(1, 0.75, 1000), rng.binomial(1, 0.25, 1000)])
+# Load the error stream: 1 = wrong prediction, 0 = correct prediction.
+# The error rate rises from about 10% to 50% at row 250 (real drift).
+st_drift_examples = ph.datasets.st_drift_examples()
+data = st_drift_examples["uv_error_real_drift"].copy()
 
-# Run FastLR on the binary stream.
-detector = ph.DfrFastlr(tau=6, eps=0.1).fit(x)
-out = detector.drifter_output
-alarm_idx = np.flatnonzero(out["change_point"].notna())
-cp_idx = out["change_point"].to_numpy()[alarm_idx]
-print(pd.DataFrame({"alarm": alarm_idx, "estimated_change_point": cp_idx}))
-
-# Plot a rolling error rate with alarm times (red) and estimated change points (blue).
-rolling_err = pd.Series(x).rolling(50).mean()
+# Plot the binary stream monitored by FastLR.
 plt.figure(figsize=(8, 4))
-plt.plot(np.arange(len(x)), rolling_err)
-plt.xlabel("Observation")
-plt.ylabel("Rolling error rate")
-plt.title("DfrFastlr detections")
-for idx in alarm_idx:
-    plt.axvline(idx, color="red", linestyle="--")
-for idx in cp_idx:
-    plt.axvline(idx, color="blue", linestyle=":")
+plt.scatter(np.arange(len(data)), data["error"], s=10, facecolors="none", edgecolors="black")
 plt.show()
 
-print(f"Successfull run at {datetime.now()}")
+# Instantiate the FastLR detector.
+model = ph.DfrFastlr()
+
+# Process the stream sequentially and store the drift alarms.
+sim = ph.StreamDetection(model).fit(data["error"])
+detection = sim.events
+
+# Print the positions where FastLR detected drift.
+print(detection[detection["type"] == "drift"])
+
+# Show the detected drifts over the rolling error rate (window of 30 rows).
+plt.figure(figsize=(8, 4))
+plt.plot(np.arange(len(data)), data["error"].rolling(30).mean(), color="black")
+plt.ylabel("Rolling error rate")
+for drift_index in detection.loc[detection["type"] == "drift", "idx"]:
+    plt.axvline(drift_index, color="red", linestyle="--")
+plt.show()

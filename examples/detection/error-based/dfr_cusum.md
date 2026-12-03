@@ -6,7 +6,7 @@ CUSUM is a sequential detector that accumulates evidence of persistent deviation
 
 ## Learning goal
 
-This example shows how to turn a simple prediction rule into a binary monitored signal and feed that signal into a detector that focuses on performance changes.
+This example shows how to feed a stream of prediction errors into a detector that focuses on performance changes.
 
 
 ```
@@ -28,17 +28,17 @@ rng = np.random.default_rng(seed)
 
 
 ```
-# Load the stream and derive a simple binary error-like signal.
+# Load the error stream: 1 = wrong prediction, 0 = correct prediction.
+# The error rate rises from about 10% to 50% at row 250 (real drift).
 st_drift_examples = ph.datasets.st_drift_examples()
-data = st_drift_examples["uv_virtual_drift"].copy()
-data["prediction"] = st_drift_examples["uv_virtual_drift"]["serie"] > 4
+data = st_drift_examples["uv_error_real_drift"].copy()
 ```
 
 
 ```
 # Plot the binary monitored stream used by CUSUM.
 plt.figure(figsize=(8, 4))
-plt.scatter(np.arange(len(data)), data["prediction"], s=10, facecolors="none", edgecolors="black")
+plt.scatter(np.arange(len(data)), data["error"], s=10, facecolors="none", edgecolors="black")
 plt.show()
 ```
 
@@ -50,14 +50,15 @@ plt.show()
 
 
 ```
-# Instantiate the CUSUM detector.
-model = ph.DfrCusum()
+# Instantiate the CUSUM detector. A lower threshold (lambda_=10) reacts sooner
+# to the persistent increase in errors.
+model = ph.DfrCusum(lambda_=10)
 ```
 
 
 ```
 # Update the detector sequentially over the binary stream.
-sim = ph.StreamDetection(model).fit(data["prediction"])
+sim = ph.StreamDetection(model).fit(data["error"])
 detection = sim.events
 ```
 
@@ -68,14 +69,15 @@ print(detection[detection["type"] == "drift"])
 ```
 
          idx  event   type
-    257  257   True  drift
+    259  259   True  drift
 
 
 
 ```
-# Map the drift alarms back onto the original numeric series.
+# Show the detected drifts over the rolling error rate (window of 30 rows).
 plt.figure(figsize=(8, 4))
-plt.scatter(np.arange(len(data)), data["serie"], s=10, facecolors="none", edgecolors="black")
+plt.plot(np.arange(len(data)), data["error"].rolling(30).mean(), color="black")
+plt.ylabel("Rolling error rate")
 for drift_index in detection.loc[detection["type"] == "drift", "idx"]:
     plt.axvline(drift_index, color="red", linestyle="--")
 plt.show()

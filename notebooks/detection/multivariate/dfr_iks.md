@@ -6,57 +6,118 @@
 
 ## Learning goal
 
-This example shows how to monitor a multivariate stream with `DfrIks`:
-
-1. build a two-feature stream where feature `a` shifts at observation 601;
-2. fit `DfrIks` over the stream;
-3. inspect the drift detections in `drifter_output`;
-4. plot feature `a` with the detected drift positions.
+This example is a compact template for multivariate drift monitoring with dalheimdall. IKS is applied to two bivariate streams whose distribution changes at observation 250: a mean shift (`mv_vct_real_drift`) and a variance shift (`mv_vdp_real_drift`).
 
 ```python
-# Load pydaltoolbox and dalheimdall.
+# Load dalheimdall and the built-in synthetic data streams.
 from datetime import datetime
 
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import pydaltoolbox as dal
 import dalheimdall as ph
 ```
 
 ```python
-# Fix the seed for reproducibility.
-rng = np.random.default_rng(1)
+# Fix the seed to make the example reproducible.
+seed = 1
+rng = np.random.default_rng(seed)
 ```
 
 ```python
-# Feature 'a' shifts mean by +1 after row 600; feature 'b' stays stationary.
-data = pd.DataFrame({
-    "a": np.concatenate([rng.standard_normal(600), rng.normal(1, 1, 600)]),
-    "b": rng.standard_normal(1200),
-})
+# Load the synthetic streams and choose the monitored features.
+st_drift_examples = ph.datasets.st_drift_examples()
+features = ["serie1", "serie2"]
+```
+
+## Mean shift (`mv_vct_real_drift`)
+
+Both features shift their mean by +15 at observation 250.
+
+```python
+# Load the stream with a mean shift.
+data = st_drift_examples["mv_vct_real_drift"].copy()
 ```
 
 ```python
-# Run IKS on the two-feature stream.
-detector = ph.DfrIks(window_size=100, seed=1).fit(data)
-drifts = np.flatnonzero(detector.drifter_output["drift"])
-print(drifts)
+# Plot the features monitored by IKS.
+for feature in features:
+    plt.figure(figsize=(8, 4))
+    plt.scatter(np.arange(len(data)), data[feature], s=10, facecolors="none", edgecolors="black")
+    plt.ylabel(feature)
+    plt.show()
 ```
 
 ```python
-# Plot feature 'a' and overlay the detected drifts.
-plt.figure(figsize=(8, 4))
-plt.scatter(np.arange(len(data)), data["a"], s=1, facecolors="none", edgecolors="black")
-plt.xlabel("Observation")
-plt.ylabel("a")
-plt.title("DfrIks detections")
-plt.axvline(600, color="blue", linestyle="--")
-for idx in drifts:
-    plt.axvline(idx, color="red", linestyle="--")
-plt.show()
+# Instantiate the IKS detector.
+# Compare a reference sample with a sliding window of 100 rows.
+model = ph.DfrIks(window_size=100, seed=1)
 ```
 
 ```python
-print(f"Successfull run at {datetime.now()}")
+# Process the stream sequentially and store the drift alarms.
+sim = ph.StreamDetection(model).fit(data[features])
+detection = sim.events
+```
+
+```python
+# Print the positions where IKS detected drift.
+print(detection[detection["type"] == "drift"])
+```
+
+```python
+# Show the detected drifts over each monitored feature.
+for feature in features:
+    plt.figure(figsize=(8, 4))
+    plt.scatter(np.arange(len(data)), data[feature], s=10, facecolors="none", edgecolors="black")
+    plt.ylabel(feature)
+    for drift_index in detection.loc[detection["type"] == "drift", "idx"]:
+        plt.axvline(drift_index, color="red", linestyle="--")
+    plt.show()
+```
+
+## Variance shift (`mv_vdp_real_drift`)
+
+The standard deviation of both features grows from 1 to 2 at observation 250.
+
+```python
+# Load the stream with a variance shift.
+data = st_drift_examples["mv_vdp_real_drift"].copy()
+```
+
+```python
+# Plot the features monitored by IKS.
+for feature in features:
+    plt.figure(figsize=(8, 4))
+    plt.scatter(np.arange(len(data)), data[feature], s=10, facecolors="none", edgecolors="black")
+    plt.ylabel(feature)
+    plt.show()
+```
+
+```python
+# Instantiate the IKS detector.
+# Compare a reference sample with a sliding window of 100 rows.
+model = ph.DfrIks(window_size=100, seed=1)
+```
+
+```python
+# Process the stream sequentially and store the drift alarms.
+sim = ph.StreamDetection(model).fit(data[features])
+detection = sim.events
+```
+
+```python
+# Print the positions where IKS detected drift.
+print(detection[detection["type"] == "drift"])
+```
+
+```python
+# Show the detected drifts over each monitored feature.
+for feature in features:
+    plt.figure(figsize=(8, 4))
+    plt.scatter(np.arange(len(data)), data[feature], s=10, facecolors="none", edgecolors="black")
+    plt.ylabel(feature)
+    for drift_index in detection.loc[detection["type"] == "drift", "idx"]:
+        plt.axvline(drift_index, color="red", linestyle="--")
+    plt.show()
 ```

@@ -14,7 +14,7 @@ genéricos S3 (`fit`/`update_state`/`reset_state`/`evaluate`/`transform`/`predic
 | `ac_drifter.R` | `drifter`, `fit`, `update_state`, `reset_state`, `drifter_input` | `Drifter`, `.fit()`, `.update_state()`, `.reset_state()`, `.drifter_input()` | ✅ |
 | `ac_drifter.R` | `dummy`, `dfr_inactive`, `dfr_passive` | `Dummy`, `DfrInactive`, `DfrPassive` | ✅ |
 | `ac_drifter.R` | `error_based`, `dist_based`, `mv_dist_based` | `ErrorBased`, `DistBased`, `MvDistBased` | ✅ |
-| `ac_drifter.R` | `dfr_multi_criteria` | `DfrMultiCriteria` | ✅ |
+| `ac_drifter.R` | `dfr_multi_criteria` | `DfrCrisp` | ✅ |
 | `ac_drift_workflow.R` | `drift_workflow`, `drift_step` | `DriftWorkflow`, `drift_step` | ✅ |
 | `stream_detection.R` | `stream_detection`, `fit.stream_detection` | `StreamDetection`, `.fit()` | ✅ |
 | `stream_prediction.R` | `stream_prediction`, `fit.stream_prediction` | `StreamPrediction`, `.fit()` | ✅ |
@@ -88,7 +88,7 @@ genéricos S3 (`fit`/`update_state`/`reset_state`/`evaluate`/`transform`/`predic
 | `dfr_llr2.R` | `spbn`, `spbn_loglik`, `dfr_llr2` | `spbn`, `spbn_loglik`, `DfrLlr2` | ✅ |
 | `dfr_studd.R` | `dfr_studd` | `DfrStudd` | ✅ |
 | `dfr_proton.R` | `dfr_proton` | `DfrProton` | ✅ |
-| `dfr_ensemble.R` | `dfr_ensemble`, `ensemble_vote` | `DfrEnsemble`, `ensemble_vote` | ✅ |
+| `dfr_ensemble.R` | `dfr_ensemble`, `ensemble_vote` | `DfrFedd`, `ensemble_vote` | ✅ |
 | `dsg_benchmark.R` | `dsg_source`, `dsg_source_data`, `dsg_source_regions`, `dsg_agrawal`, `dsg_sea`, `dsg_sine`, `dsg_mixed`, `dsg_take`, `dsg_drift`, `dsg_stream`, `dsg_mmd_test` | `dsg_*` (módulo `dalheimdall.benchmark`) | ✅ |
 
 ## Detectores Recentes — Neurais / Change-Point Profundos (Ciclo 3)

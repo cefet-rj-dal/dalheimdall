@@ -11,3 +11,8 @@ Unsupervised detectors designed for multi-dimensional feature spaces, capturing 
 - [dfr_qts.md](dfr_qts.md) — `DfrQts`: QTS — quadtree spatial occupancy and derivative monitoring for 2D/multivariate streams.
 - [dfr_dde.md](dfr_dde.md) — `DfrDde`: DDE — Domino Drift Effect monitoring across correlated feature subsets.
 - [dfr_llr2.md](dfr_llr2.md) — `DfrLlr2`: LLR2 — semiparametric Bayesian network log-likelihood ratio test.
+- [dfr_aedd.md](dfr_aedd.md) — `DfrAedd`: AEDD — autoencoder reconstruction-error comparison between reference and recent windows.
+- [dfr_padd.md](dfr_padd.md) — `DfrPadd`: PADD — t-tests on the activations of a random, untrained neural network.
+- [dfr_mcd.md](dfr_mcd.md) — `DfrMcd`: MCD-DD — maximum concept discrepancy from a contrastive set encoder.
+- [dfr_indid.md](dfr_indid.md) — `DfrIndid`: InDiD — LSTM change-point model trained offline on labelled sequences.
+- [dfr_wwaggr.md](dfr_wwaggr.md) — `DfrWwAggr`: WWAggr — Window Wasserstein aggregation over an ensemble of change-point models.

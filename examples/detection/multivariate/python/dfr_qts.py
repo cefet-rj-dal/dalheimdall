@@ -1,4 +1,4 @@
-# Load pydaltoolbox and dalheimdall.
+# Load dalheimdall and the built-in synthetic data streams.
 from datetime import datetime
 
 import matplotlib.pyplot as plt
@@ -7,29 +7,82 @@ import pandas as pd
 import pydaltoolbox as dal
 import dalheimdall as ph
 
-# Fix the seed for reproducibility.
-rng = np.random.default_rng(1)
+# Fix the seed to make the example reproducible.
+seed = 1
+rng = np.random.default_rng(seed)
 
-# Concentrated cluster in [0, 1]^2 that spreads uniformly after row 1500.
-n = 1500
-before = pd.DataFrame({"x": rng.normal(0.3, 0.05, n), "y": rng.normal(0.3, 0.05, n)})
-after = pd.DataFrame({"x": rng.uniform(size=n), "y": rng.uniform(size=n)})
-stream = pd.concat([before, after], ignore_index=True)
+# Load the synthetic streams and choose the monitored features.
+st_drift_examples = ph.datasets.st_drift_examples()
+features = ["serie1", "serie2"]
 
-# Fit QTS over the 2D stream.
-model = ph.DfrQts(window_size=200, reference_size=600).fit(stream)
-print(model.detections)
+# Load the stream with a mean shift.
+data = st_drift_examples["mv_vct_real_drift"].copy()
 
-# Plot quadtree occupancy and overlay the detected drifts.
-plt.figure(figsize=(8, 4))
-plt.plot(model.drifter_output["occupancy"].to_numpy())
-plt.xlabel("Observation")
-plt.ylabel("Occupancy")
-plt.title("DfrQts occupancy curve")
-plt.axvline(n, color="blue", linestyle="--")
-if len(model.detections) > 0:
-    for obs in model.detections["observation"]:
-        plt.axvline(obs, color="red", linestyle="--")
-plt.show()
+# Plot the features monitored by QTS.
+for feature in features:
+    plt.figure(figsize=(8, 4))
+    plt.scatter(np.arange(len(data)), data[feature], s=10, facecolors="none", edgecolors="black")
+    plt.ylabel(feature)
+    plt.show()
 
-print(f"Successfull run at {datetime.now()}")
+# QTS maps observations onto the unit square [0, 1]^2, so rescale the features.
+# For simplicity the scale is learned on the whole stream; in production, learn
+# it on a reference period and apply it to the incoming data.
+monitored = data[features].copy()
+monitored[features] = dal.MinMax().fit(monitored).transform(monitored)
+
+# Instantiate the QTS detector.
+# Use the first 200 rows as reference and windows of 50 rows.
+model = ph.DfrQts(window_size=50, reference_size=200, height=3, recent=0.2)
+
+# Process the stream sequentially and store the drift alarms.
+sim = ph.StreamDetection(model).fit(monitored)
+detection = sim.events
+
+# Print the positions where QTS detected drift.
+print(detection[detection["type"] == "drift"])
+
+# Show the detected drifts over each monitored feature.
+for feature in features:
+    plt.figure(figsize=(8, 4))
+    plt.scatter(np.arange(len(data)), data[feature], s=10, facecolors="none", edgecolors="black")
+    plt.ylabel(feature)
+    for drift_index in detection.loc[detection["type"] == "drift", "idx"]:
+        plt.axvline(drift_index, color="red", linestyle="--")
+    plt.show()
+
+# Load the stream with a variance shift.
+data = st_drift_examples["mv_vdp_real_drift"].copy()
+
+# Plot the features monitored by QTS.
+for feature in features:
+    plt.figure(figsize=(8, 4))
+    plt.scatter(np.arange(len(data)), data[feature], s=10, facecolors="none", edgecolors="black")
+    plt.ylabel(feature)
+    plt.show()
+
+# QTS maps observations onto the unit square [0, 1]^2, so rescale the features.
+# For simplicity the scale is learned on the whole stream; in production, learn
+# it on a reference period and apply it to the incoming data.
+monitored = data[features].copy()
+monitored[features] = dal.MinMax().fit(monitored).transform(monitored)
+
+# Instantiate the QTS detector.
+# Use the first 200 rows as reference and windows of 50 rows.
+model = ph.DfrQts(window_size=50, reference_size=200, height=3, recent=0.2)
+
+# Process the stream sequentially and store the drift alarms.
+sim = ph.StreamDetection(model).fit(monitored)
+detection = sim.events
+
+# Print the positions where QTS detected drift.
+print(detection[detection["type"] == "drift"])
+
+# Show the detected drifts over each monitored feature.
+for feature in features:
+    plt.figure(figsize=(8, 4))
+    plt.scatter(np.arange(len(data)), data[feature], s=10, facecolors="none", edgecolors="black")
+    plt.ylabel(feature)
+    for drift_index in detection.loc[detection["type"] == "drift", "idx"]:
+        plt.axvline(drift_index, color="red", linestyle="--")
+    plt.show()

@@ -25,27 +25,28 @@ rng = np.random.default_rng(seed)
 ```
 
 ```python
-# Load the stream and derive the binary monitored signal.
+# Load the error stream: 1 = wrong prediction, 0 = correct prediction.
+# The error rate rises from about 10% to 50% at row 250 (real drift).
 st_drift_examples = ph.datasets.st_drift_examples()
-data = st_drift_examples["uv_virtual_drift"].copy()
-data["prediction"] = st_drift_examples["uv_virtual_drift"]["serie"] > 4
+data = st_drift_examples["uv_error_real_drift"].copy()
 ```
 
 ```python
 # Visualize the binary stream that EDDM will monitor.
 plt.figure(figsize=(8, 4))
-plt.scatter(np.arange(len(data)), data["prediction"], s=10, facecolors="none", edgecolors="black")
+plt.scatter(np.arange(len(data)), data["error"], s=10, facecolors="none", edgecolors="black")
 plt.show()
 ```
 
 ```python
-# Instantiate the EDDM detector.
-model = ph.DfrEddm()
+# Instantiate the EDDM detector. A stricter drift level (out_control_level=0.8)
+# ignores the natural fluctuation of the distance between errors.
+model = ph.DfrEddm(out_control_level=0.8)
 ```
 
 ```python
 # Process the stream sequentially and store each detected alarm.
-sim = ph.StreamDetection(model).fit(data["prediction"])
+sim = ph.StreamDetection(model).fit(data["error"])
 detection = sim.events
 ```
 
@@ -55,9 +56,10 @@ print(detection[detection["type"] == "drift"])
 ```
 
 ```python
-# Show those alarms on top of the original numeric series.
+# Show the detected drifts over the rolling error rate (window of 30 rows).
 plt.figure(figsize=(8, 4))
-plt.scatter(np.arange(len(data)), data["serie"], s=10, facecolors="none", edgecolors="black")
+plt.plot(np.arange(len(data)), data["error"].rolling(30).mean(), color="black")
+plt.ylabel("Rolling error rate")
 for drift_index in detection.loc[detection["type"] == "drift", "idx"]:
     plt.axvline(drift_index, color="red", linestyle="--")
 plt.show()

@@ -21,12 +21,16 @@ def test_version_and_datasets():
         "mv_real_drift",
         "mv_vct_real_drift",
         "mv_vdp_real_drift",
+        "uv_error_real_drift",
     }
     assert set(ex.keys()) == expected_keys
     for df in ex.values():
         assert len(df) == 500
     assert int(ex["uv_virtual_drift"]["event"].sum()) == 4
     assert int(ex["mv_real_drift"]["drift"].sum()) == 1
+    err = ex["uv_error_real_drift"]
+    assert set(err["error"].unique()) <= {0, 1}
+    assert err["error"].iloc[250:].mean() > err["error"].iloc[:250].mean() + 0.2
 
 
 def test_dummy_detectors_contract():
@@ -120,12 +124,12 @@ def test_memory_managers():
     assert int((u["y"]["target"] == True).sum()) == 20
 
 
-def test_multi_criteria_and_drift_step():
+def test_crisp_and_drift_step():
     rng = np.random.default_rng(1)
     series = np.concatenate([rng.normal(0.0, 1.0, 100), rng.normal(10.0, 1.0, 100)])
     df = pd.DataFrame({"serie": series})
 
-    mc = hd.DfrMultiCriteria(
+    mc = hd.DfrCrisp(
         drifter_list={
             "ph": hd.DfrPageHinkley(target_feat="serie"),
             "ph_fast": hd.DfrPageHinkley(target_feat="serie", threshold=10.0),
