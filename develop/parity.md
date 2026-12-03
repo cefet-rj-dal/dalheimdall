@@ -100,6 +100,7 @@ generator and a frozen CSV stream; the rest are the rollout (M-series, mirroring
 | Univariate window: `dfr_adwin`→`DfrAdwin`, `dfr_page_hinkley`→`DfrPageHinkley` | per-step statistic + drift decision | **exact** | `width`/`ph_statistic` ≤1e-9; drift adwin @127, page_hinkley @89 | `univariate.R` → `test_quality_univariate.py` |
 | Univariate: `dfr_lbdd`→`DfrLbdd` (Levene p), `dfr_mcdd`→`DfrMcdd` (Shapiro p) | statistic + drift decision | **backend (rollout)** | p-values from R vs `scipy` tests; compare the decision, loose tol on p | — |
 | Univariate: `dfr_kswin`→`DfrKswin`, `dfr_padd`→`DfrPadd` | statistic + drift decision | **stochastic (rollout)** | KSWIN draws a random window sample; compare under a seed / agreeing regime | — |
+| Multivariate: `dfr_kldist`→`DfrKldist` | per-step divergence + drift decision | **exact** | histogram KL `divergence` ≤1e-9; drift @31 on the frozen 2-feature stream | `multivariate.R` → `test_quality_multivariate.py` |
 | Sketch / online (IKS/onlinebcp/greedyks/qts) | statistic + indices | **(rollout)** | IKS==`ks_2samp`, `ks_sf`==`kstwo` already locked | — |
 | Multivariate (`dfr_dde`), Studentized (`dfr_studd`/`dfr_aedd`) | divergence/statistic + decision | **(rollout)** | — | — |
 | Adaptation (`DriftWorkflow`/`AdpRetrain`/`AdpRecurrent`) | adaptation event indices | **(rollout)** | — | — |
@@ -115,8 +116,10 @@ generator and a frozen CSV stream; the rest are the rollout (M-series, mirroring
   `univariate.R` + `univariate_ref.json`). Remaining: LBDD/MCDD (backend — Levene/Shapiro p from
   R vs scipy; compare the decision), KSWIN/PADD (stochastic — random window sample; seed/agreeing
   regime). Keep the `scipy` extra invariants from `test_quality_detectors.py`.
-- **M-E4:** sketch/online (IKS/greedyks/onlinebcp/qts — several are ✨ native, some already vs
-  scipy), multivariate (`dfr_kldist`/`dfr_aedd`), structural (`dfr_dde`/`dfr_llr2`), statistical
-  (`dfr_psi`/`dfr_cosine`/`dfr_eikmeans`/`dfr_mmqt`), studentized (`dfr_studd`), adaptation.
+- **M-E4 (partial):** multivariate `dfr_kldist`→`DfrKldist` committed (exact, `multivariate.R`
+  + `multivariate_ref.json`). Remaining: sketch/online (IKS/greedyks/onlinebcp/qts — several ✨
+  native, some already vs scipy), `dfr_aedd` (autoencoder — heavy/stochastic), structural
+  (`dfr_dde`/`dfr_llr2`), statistical (`dfr_psi`/`dfr_cosine`/`dfr_eikmeans`/`dfr_mmqt` — large
+  default windows / training batches), studentized (`dfr_studd` — teacher/student), adaptation.
 - **M-E5:** split `test_quality_detectors.py` into `test_quality_contract.py` (docstring/contract
   hygiene) + the per-family R-parity guards; build the authoritative matrix + `mapeamento.md`.

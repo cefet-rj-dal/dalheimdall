@@ -30,12 +30,14 @@ compares. The guards are **R-free at test time**; R is needed only to *regenerat
 | Univariate deterministic (ADWIN/PageHinkley) | `univariate.R` | `univariate_ref.json` | `test_quality_univariate.py` | committed (exact) |
 | Univariate LBDD/MCDD (Levene/Shapiro p) | — | — | — | rollout (backend) |
 | Univariate KSWIN/PADD (random sample) | — | — | — | rollout (stochastic) |
-| Sketch / multivariate / structural / statistical / adaptation | — | — | — | rollout (M-E4) |
+| Multivariate KL-distance (kldist) | `multivariate.R` | `multivariate_ref.json` | `test_quality_multivariate.py` | committed (exact) |
+| Sketch / structural / statistical / aedd / adaptation | — | — | — | rollout (M-E4) |
 
 Frozen inputs:
 - `error_stream.csv` — 160-point 0/1 error stream, low-error (p≈0.10) for 80 steps then an
   abrupt increase (p≈0.70), seeded once and committed.
 - `univariate_stream.csv` — 160-point numeric stream, N(0,1) for 80 steps then N(4,1), seeded.
+- `multivariate_stream.csv` — 120-row, 2-feature stream; both features shift at row 60, seeded.
 
 ## Regenerate the reference
 
