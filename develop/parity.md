@@ -100,8 +100,10 @@ generator and a frozen CSV stream; the rest are the rollout (M-series, mirroring
 | Error-based: `dfr_ddm`→`DfrDdm`, `dfr_eddm`→`DfrEddm`, `dfr_hddm`→`DfrHddm` | per-step numeric output + drift decision | **exact** 🐞 | `max\|Δ\|` ≤1e-9 on the statistic; drift vectors identical; first drift ddm@84 / eddm@112 / hddm@88 on the frozen stream; docstring fix §4.1 | `error_based.R` → `test_quality_error_based.py` |
 | Error-based: `dfr_ecdd`→`DfrEcdd`, `dfr_cusum`→`DfrCusum` | per-step numeric output + drift decision | **exact** | `Z`/`g` ≤1e-9; ecdd drift @83, cusum no drift on the frozen stream | `error_based.R` → `test_quality_error_based.py` |
 | Univariate window: `dfr_adwin`→`DfrAdwin`, `dfr_page_hinkley`→`DfrPageHinkley` | per-step statistic + drift decision | **exact** | `width`/`ph_statistic` ≤1e-9; drift adwin @127, page_hinkley @89 | `univariate.R` → `test_quality_univariate.py` |
-| Univariate: `dfr_lbdd`→`DfrLbdd` (Levene p), `dfr_mcdd`→`DfrMcdd` (Shapiro p) | statistic + drift decision | **backend (rollout)** | p-values from R vs `scipy` tests; compare the decision, loose tol on p | — |
-| Univariate: `dfr_kswin`→`DfrKswin`, `dfr_padd`→`DfrPadd` | statistic + drift decision | **stochastic (rollout)** | KSWIN draws a random window sample; compare under a seed / agreeing regime | — |
+| Univariate: `dfr_lbdd`→`DfrLbdd` (Levene p) | per-step `levene_p` + drift decision | **exact** | `levene_p` ≤1e-9 (~1.3e-15); drift @85 — R Levene == scipy Levene | `backend.R` → `test_quality_backend.py` |
+| Univariate: `dfr_mcdd`→`DfrMcdd` (Shapiro p) | Shapiro p-values + drift outcome | **backend** | `old/new_shapiro_p` agree ≤1e-9 on the overlap; `comparison_p` diverges (~2.4e-3) and the output-start step differs, flipping the exact drift index (py @91 / R @88) — both still detect drift | `backend.R` → `test_quality_backend.py` |
+| Univariate: `dfr_kswin`→`DfrKswin` | statistic + drift decision | **stochastic (deferred)** | draws a random window sample; R `sample` ≠ numpy RNG, so not reproducible cross-language even under a shared seed — needs an agreeing-regime/distributional check | — |
+| `dfr_padd`→`DfrPadd` | statistic + drift decision | **stochastic/heavy (deferred)** | neural detector (random init + sampling, `chunk_size=200`); belongs with the torch-backed detectors | — |
 | Multivariate: `dfr_kldist`→`DfrKldist` | per-step divergence + drift decision | **exact** | histogram KL `divergence` ≤1e-9; drift @31 on the frozen 2-feature stream | `multivariate.R` → `test_quality_multivariate.py` |
 | Sketch: `dfr_iks`→`DfrIks` (incremental KS) | per-step `D` statistic + drift decision | **exact (seeded)** | seeded LCG tie-break → with `seed=42` both sides, `max\|ΔD\|`=0.0 and drift identical (first @91); also `IKS`==`scipy.ks_2samp` in `test_quality_math.py` | `sketch.R` → `test_quality_sketch.py` |
 | Statistical: `dfr_onlinebcp`→`DfrOnlinebcp` (Bayesian online CP) | per-step `max_prob`+`location` + drift decision | **exact** | both columns ≤1e-9; drift @81 on the frozen numeric stream | `statistical.R` → `test_quality_statistical.py` |
@@ -126,7 +128,9 @@ generator and a frozen CSV stream; the rest are the rollout (M-series, mirroring
   exact; IKS exact-under-seed). Remaining: sketch/online (greedyks/qts — ✨ native, some already
   vs scipy), `dfr_aedd` (autoencoder — heavy/stochastic), `dfr_llr2` (n_baseline=4096), statistical
   (`dfr_psi`/`dfr_cosine`/`dfr_eikmeans`/`dfr_mmqt` — large default windows / training batches),
-  studentized (`dfr_studd` — teacher/student), adaptation.
+  studentized (`dfr_studd` — teacher/student), adaptation. Univariate `dfr_lbdd`→`DfrLbdd`
+  committed **exact** and `dfr_mcdd`→`DfrMcdd` committed **backend** (`backend.R`); KSWIN/PADD
+  deferred as stochastic (cross-language RNG / neural).
 - **M-E5 (done):** `test_quality_detectors.py` split into `test_quality_contract.py` (hygiene +
   fit/reset contract) and `test_quality_math.py` (scipy/brute-force invariants); the per-family
   R-parity guards are the `test_quality_<family>.py` files above. Remaining: a `mapeamento.md`

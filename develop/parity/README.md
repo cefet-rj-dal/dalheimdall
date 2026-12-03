@@ -28,8 +28,8 @@ compares. The guards are **R-free at test time**; R is needed only to *regenerat
 |---|---|---|---|---|
 | Error-based (DDM/EDDM/HDDM/ECDD/CUSUM) | `error_based.R` | `error_based_ref.json` | `test_quality_error_based.py` | committed (exact) |
 | Univariate deterministic (ADWIN/PageHinkley) | `univariate.R` | `univariate_ref.json` | `test_quality_univariate.py` | committed (exact) |
-| Univariate LBDD/MCDD (Levene/Shapiro p) | — | — | — | rollout (backend) |
-| Univariate KSWIN/PADD (random sample) | — | — | — | rollout (stochastic) |
+| Univariate LBDD (Levene) / MCDD (Shapiro) | `backend.R` | `backend_ref.json` | `test_quality_backend.py` | committed (lbdd exact, mcdd backend) |
+| Univariate KSWIN/PADD (random sample) | — | — | — | deferred (stochastic / neural) |
 | Multivariate KL-distance (kldist) | `multivariate.R` | `multivariate_ref.json` | `test_quality_multivariate.py` | committed (exact) |
 | Sketch IKS (incremental KS) | `sketch.R` | `sketch_ref.json` | `test_quality_sketch.py` | committed (exact, seeded) |
 | Statistical onlinebcp (Bayesian CP) | `statistical.R` | `statistical_ref.json` | `test_quality_statistical.py` | committed (exact) |
