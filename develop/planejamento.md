@@ -4,7 +4,7 @@ Somente o que vem a seguir. O que já foi feito vai para `historico.md`; a corre
 de classes e funções R↔Python está em `mapeamento.md`. Ao concluir um passo, mover o relato
 para `historico.md` e atualizar este arquivo e `nextprompt.md`.
 
-**Projeto:** port Python do pacote R **heimdall** (CEFET/RJ, lab DAL — *Drift Adaptable Models*),
+**Projeto:** port Python do pacote R **heimdall** (UFCIRJ, lab DAL — *Drift Adaptable Models*),
 preservando a **Experiment Line** sobre `pydaltoolbox` (`DalBase`/`DalTransform`/`DalLearner`) e o
 contrato uniforme de detecção (`fit`/`update_state`/`reset_state`/`drifter_input`, `drifted`
 sticky, `drifter_output` por observação) e de adaptação (`DriftWorkflow`, `AdpRetrain`,

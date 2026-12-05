@@ -4,7 +4,7 @@ Relato cronológico do trabalho concluído. Os próximos passos estão em `plane
 a correspondência de classes e funções em `mapeamento.md`. Ao concluir uma atividade,
 registramos aqui.
 
-Projeto: port Python do pacote R **heimdall** (CEFET/RJ, lab DAL — *Drift Adaptable Models*),
+Projeto: port Python do pacote R **heimdall** (UFCIRJ, lab DAL — *Drift Adaptable Models*),
 construído sobre **pydaltoolbox** e preservando a **Experiment Line** (`fit`/`update_state`/
 `reset_state`/`drifter_input`/`evaluate`).
 
