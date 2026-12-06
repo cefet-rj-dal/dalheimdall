@@ -1,86 +1,40 @@
 # Planejamento — dalheimdall (port Python do heimdall)
 
-Somente o que vem a seguir. O que já foi feito vai para `historico.md`; a correspondência
-de classes e funções R↔Python está em `mapeamento.md`. Ao concluir um passo, mover o relato
-para `historico.md` e atualizar este arquivo e `nextprompt.md`.
+Somente o que vem a seguir. O que já foi feito está em `historico.md`; a correspondência de
+classes e funções R↔Python em `mapeamento.md`; a metodologia e a matriz de paridade em
+`parity.md`. Ao concluir um passo, mover o relato para `historico.md` e atualizar este arquivo
+e `nextprompt.md`.
 
-**Projeto:** port Python do pacote R **heimdall** (CEFET/RJ, lab DAL — *Drift Adaptable Models*),
+**Projeto:** port Python do pacote R **heimdall** (UFCIRJ, lab DAL — *Drift Adaptable Models*),
 preservando a **Experiment Line** sobre `pydaltoolbox` (`DalBase`/`DalTransform`/`DalLearner`) e o
 contrato uniforme de detecção (`fit`/`update_state`/`reset_state`/`drifter_input`, `drifted`
 sticky, `drifter_output` por observação) e de adaptação (`DriftWorkflow`, `AdpRetrain`,
 `AdpRecurrent`).
 
-**Princípios (herdados do `pydaltoolbox`):**
-- Núcleo leve: `pydaltoolbox`, `numpy`, `pandas`, `scipy`, `scikit-learn` (zero dependências
-  pesadas obrigatórias; redes neurais leves e autodiff portados em `numpy` fielmente ao R).
-- **Quality-faithful:** parâmetros default, fórmulas, estatísticas e colunas de `drifter_output`
-  espelhando o R `heimdall` (versão de referência `1.5.0`).
-- **Docstrings obrigatórias:** Teoria + `References:` (paper/autor original) + `Porting:`
-  (`Mirrors <arquivo>.R. Fidelity: exact|approximate|adapted`).
-- **Bug em qualquer lado → corrigir nos dois** (pedir OK antes de editar o R).
-- **Produção (`1.0.707+`):** publicado no PyPI; novas releases exigem bump coordenado de versão
-  em `pyproject.toml` e `src/dalheimdall/__init__.py`.
+**Onde estamos:** port completo (Blocos A/B + Ciclos 1–5) e **1.0.0 alcançado** — hoje em
+**dalheimdall 1.0.727** (Production/Stable, numeração Boeing), com atualização institucional
+`CEFET/RJ → UFCIRJ` aplicada. Referência R: `heimdall 1.5.727`. Detalhe do caminho: `historico.md`.
 
 ---
 
-## Bloco A / v0.1.0 — Fundação + Núcleo + Detectores Clássicos (✅ CONCLUÍDO — ver `historico.md`)
-Scaffolding, núcleo/contrato, métricas, transforms, normalização, memória, `st_drift_examples` e
-12 detectores clássicos (error-based + univariados + multivariados). 18 testes verdes, ruff limpo.
+## O que falta — paridade R↔Python (Fase E)
 
----
+Este é o maior item de uniformização do ecossistema
+(`../../pydaltoolbox/develop/parity-uniformizacao.md`, **Fase E**): o `dalheimdall` validava contra
+`scipy`/invariantes matemáticas, não contra o R. O ritual de paridade committada contra o checkout
+do R `heimdall` (`pkgload::load_all("c:/Git/dal/heimdall")`) já está em marcha:
 
-## Bloco B / v0.2.0 — Workflows Adaptativos (`adp_retrain` e `adp_recurrent`) (✅ CONCLUÍDO — ver `historico.md`)
-`AdpRetrain`, `AdpRecurrent`, `Concept`/`ConceptPool`, trainers, políticas, seletores (`SlctPsi`,
-`SlctErrorMetrics`, `SlctPsiThenBest`, `SlctPsiThenError`, `SlctAe`), evictors (`EvtLeastUsed`,
-`EvtRedundant`), rankers e derivações `adapt_*`/`recurrent_*`. 23 testes verdes, ruff limpo.
+- ✅ Harness R↔Python de detecção de drift: error-based, ECDD/CUSUM, ADWIN/PageHinkley (exatos).
+- ✅ M-E4 — guardas exatas: `dfr_kldist`, IKS (sob seed), `onlinebcp`, DDE, LBDD, MCDD.
+- ✅ M-E5 — `test_quality_detectors.py` dividido em `test_quality_contract.py` (contrato Experiment
+  Line) e `test_quality_math.py` (invariantes scipy/brute-force, mantidas como **extra**, não como
+  paridade R↔Python).
+- ⬜ Concluir o rollout às famílias restantes (janelas grandes / famílias diferidas), conforme o
+  plano de finalização em `nextprompt.md` e `parity.md`.
 
----
-
-## Ciclo 1 / v0.3.0 — Detectores Estatísticos e de Sketch Recentes (✅ CONCLUÍDO — ver `historico.md`)
-`DfrPsi`, `DfrCosine`, `DfrEikmeans`, `DfrMmqt`, `DfrOnlinebcp`, `DfrFastlr`, `DfrGreedyks`,
-`DfrIks` + helpers (`psi`, `cosine_score`, `eikmeans*`, `mmqt*`, `online_bcp`, `fastlr_split`,
-`ks_sf`, `GreedyKS`, `iks_ca`, `IKS`).
-
----
-
-## Ciclo 2 / v0.4.0 — Detectores Multivariados Estruturais, Ensembles e Benchmarks (✅ CONCLUÍDO — ver `historico.md`)
-`DfrQts`, `DfrDde`, `DfrLlr2`, `DfrStudd`, `DfrProton`, `DfrFedd` (`ensemble_vote`) e
-módulo completo `benchmark.py` (`dsg_*`).
-
----
-
-## Ciclo 3 / v0.5.0 — Detectores Neurais / Change-Point Profundos (✅ CONCLUÍDO — ver `historico.md`)
-`DfrPadd`, `DfrMcd`, `DfrIndid` (`indid`, `indid_predict`), `DfrWwAggr` (`wwaggr`,
-`cpd_ensemble`, `cpd_ensemble_fit`, `cpd_calibrate`, `cpd_scores`, `tscp2`, `ts2vec`) em `numpy`.
-
----
-
-## Ciclo 4 / v0.6.0 — Exemplos 1:1 R↔Python + Documentação (✅ CONCLUÍDO — ver `historico.md`)
-Pipeline `notebooks/**/*.md` → `examples/**/*.md` via `notebooks/conversor.py` (8 arquivos
-gerados com links validados) e `README.md` completo.
-
----
-
-## Ciclo 5 / v0.7.0 — Guardas de Qualidade / Paridade + Auditoria de Docstrings (✅ CONCLUÍDO — ver `historico.md`)
-`tests/test_quality_detectors.py` (contrato Experiment Line, invariantes matemáticas, 0 frases
-proibidas e `References:`/`Porting:` em todos os detectores). 67 testes verdes, ruff limpo.
-
----
-
-## 1.0.707 — Estabilização & Produção (✅ CONCLUÍDO — ver `historico.md`)
-- API pública revisada (`__all__`), docstrings completas com `Parameters:`, `References:` (DOIs
-  conferidos com o R) e `Porting:`.
-- 63 exemplos 1:1 gerados e validados (`examples/1_detection/` + `examples/2_online_prediction/`).
-- `Development Status :: 5 - Production/Stable`, versão `1.0.707` em `pyproject.toml` e
-  `src/dalheimdall/__init__.py`, build (`sdist` + `wheel`), `twine check` e publicação no PyPI.
-
----
-
-## Próximos passos — Manutenção
-- **Publicação da `1.0.717` no PyPI:** build gerado e validado (`python -m build` +
-  `twine check dist/*`) com as URLs de `cefet-rj-dal/dalheimdall` e o link absoluto de
-  `examples/README.md`; falta apenas o upload (`twine upload dist/*`).
-- **Sincronização contínua** com futuras versões do R `heimdall` (`> 1.5.0`).
+## Manutenção
+- **Sincronização contínua** com futuras versões do R `heimdall` (`> 1.5.727`); releases com bump
+  coordenado nos dois arquivos de versão (`pyproject.toml` e `src/dalheimdall/__init__.py`).
 
 ---
 
