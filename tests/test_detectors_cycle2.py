@@ -137,6 +137,36 @@ def test_studd_seed_drives_teacher_and_student_fits():
     pd.testing.assert_frame_equal(out, run(1))
 
 
+def test_studd_runs_inside_adp_retrain_with_batch_labels():
+    # AdpRetrain passes only the features to its drifter; DfrStudd.drifter_input
+    # appends the batch labels so the teacher can be trained and retrained.
+    from pydaltoolbox import ClaKnn, ClaSvm, MinMax
+
+    from dalheimdall import AdpRetrain, NrmMemory, StreamPrediction
+
+    rng = np.random.default_rng(3)
+    n = 500
+    x1 = np.r_[rng.normal(0.0, 1.0, 250), rng.normal(15.0, 1.0, 250)]
+    x2 = rng.normal(0.0, 1.0, n)
+    y = np.where(x2 > 0, "True", "False")
+    df = pd.DataFrame({"x1": x1, "x2": x2, "target": y})
+    levels = ["False", "True"]
+    det = DfrStudd(
+        ClaSvm("target", levels),
+        student=ClaKnn("target", levels, k=5),
+        detector=DfrPageHinkley(min_instances=10, delta=0.001, threshold=4),
+        window_size=100,
+        seed=1,
+    )
+    ctx = {"features": df[["x1", "x2"]].head(3), "y": df[["target"]].head(3)}
+    assert list(det.drifter_input(ctx)["value"]["target"]) == list(y[:3])
+
+    wf = AdpRetrain(ClaDtree("target", levels, random_state=1), det, norm_class=NrmMemory(norm_class=MinMax()))
+    sim = StreamPrediction(wf, features=["x1", "x2"], target="target", batch_size=50).fit(df)
+    assert wf.drift_method.labels_used >= 100
+    assert sim.drifts and min(sim.drifts) >= 6
+
+
 def test_ensemble_vote_and_dfr_fedd():
     dets = np.zeros((100, 3), dtype=bool)
     dets[40, 0] = True

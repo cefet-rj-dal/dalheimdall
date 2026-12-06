@@ -232,6 +232,28 @@ class DfrStudd(MvDistBased):
             self.drifted = True
         return drift
 
+    def drifter_input(self, ctx: Mapping[str, Any]) -> dict[str, Any]:
+        """Pass the batch features plus the label column inside a workflow.
+
+        Inside :class:`~dalheimdall.adaptive.AdpRetrain`, the batch labels are
+        appended under the teacher's ``attribute``, so the teacher can be trained
+        on the initial window and retrained after each drift. The labels are
+        never used for monitoring itself.
+
+        Porting:
+            Python-only extension; R ``adp_retrain()`` passes only the features,
+            so ``dfr_studd()`` with ``fit_teacher = TRUE`` cannot run inside it.
+        """
+        features = ctx["features"]
+        df = features if isinstance(features, pd.DataFrame) else pd.DataFrame(features)
+        df = df.reset_index(drop=True)
+        y = ctx.get("y")
+        if self._fit_teacher and y is not None and self._attribute not in df.columns:
+            labels = y.iloc[:, 0] if isinstance(y, pd.DataFrame) else pd.Series(y)
+            values = [None if pd.isna(v) else str(v) for v in labels]
+            df = df.assign(**{self._attribute: values})
+        return {"value": df, "rows": list(range(len(df)))}
+
     def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> DfrStudd:
         return fit_row_stream(self, data)
 

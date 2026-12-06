@@ -89,7 +89,7 @@ def test_rendered_examples_1to1_exist_and_have_citations():
     adp_files = sorted(p for p in (root / "online-prediction").rglob("*.md") if p.name.casefold() != "readme.md")
     cm_files = sorted(p for p in (root / "concept-management").rglob("*.md") if p.name.casefold() != "readme.md")
     assert len(det_files) == 32
-    assert len(adp_files) == 28
+    assert len(adp_files) == 30
     assert len(cm_files) == 1
     for md in det_files + adp_files + cm_files:
         text = md.read_text(encoding="utf-8")

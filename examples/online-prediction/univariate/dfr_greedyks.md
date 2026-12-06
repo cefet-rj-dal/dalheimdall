@@ -1,21 +1,16 @@
 # GreedyKS Online Prediction Example
 
-`DfrGreedyks` monitors the univariate feature stream with an online one-sample Kolmogorov-Smirnov test backed by a constant-memory sketch. In this online prediction workflow, `DfrGreedyks` is plugged into `AdpRetrain` to monitor **virtual concept drift (univariate)** and retrain the classifier whenever a drift is reported.
+`DfrGreedyks` monitors the feature `serie1` with an online one-sample Kolmogorov-Smirnov test backed by a constant-memory sketch. In this online prediction workflow, `DfrGreedyks` is plugged into `AdpRetrain` to monitor **virtual concept drift (univariate)** and retrain the classifier whenever a drift is reported.
 
 **Reference:** Cardoso, D. O., and Galeno, R. (2023). *GreedyKS: Online Kolmogorov-Smirnov test with constant memory*. Journal of Computational Science, 71, 102057. <doi:10.1016/j.jocs.2023.102057>
 
 ## Learning goal
 
-This example shows how to plug `DfrGreedyks` into `AdpRetrain` for adaptive online classification:
-
-1. load the built-in stream `st_drift_examples()["uv_vct_real_drift"]`;
-2. split the stream into sequential batches;
-3. wrap a decision tree classifier and `DfrGreedyks` inside `AdpRetrain`;
-4. evaluate prequential classification metrics and visualize the batches where drift triggered retraining.
+This example is a compact template for online prediction with univariate distribution-based drift monitoring with dalheimdall. GreedyKS is applied to two bivariate streams whose distribution changes at observation 250: a mean shift (`mv_vct_real_drift`) and a variance shift (`mv_vdp_real_drift`). The detector monitors the feature `serie1`. With these settings, GreedyKS detects both shifts: the mean shift right after observation 250 and the variance shift two batches later.
 
 
 ```
-# Load pydaltoolbox and dalheimdall.
+# Load pydaltoolbox, dalheimdall and the built-in synthetic data streams.
 from datetime import datetime
 
 import matplotlib.pyplot as plt
@@ -27,89 +22,327 @@ import dalheimdall as ph
 
 
 ```
-# Fix the seed for reproducibility.
-rng = np.random.default_rng(1)
+# Fix the seed to make the example reproducible.
+seed = 1
+rng = np.random.default_rng(seed)
 ```
 
 
 ```
-# Load the built-in synthetic stream.
+# Load the synthetic streams and define the features, the target and the simulation parameters.
 st_drift_examples = ph.datasets.st_drift_examples()
-df = st_drift_examples["uv_vct_real_drift"].copy()
-features = ["serie"]
+features = ["serie1", "serie2"]
 target = "target"
+
+# Model threshold
+th = 0.5
+
+# Simulation parameters
+batch_size = 50
+warmup_size = batch_size * 2
+```
+
+## Mean shift (`mv_vct_real_drift`)
+
+Both features shift their mean by +15 at observation 250.
+
+
+```
+# Load the stream with a mean shift and force the target as a factor.
+df = st_drift_examples["mv_vct_real_drift"].copy()
 df[target] = df[target].astype(str)
 slevels = sorted(df[target].unique())
 ```
 
 
 ```
-# Partition the stream into sequential batches of 50 observations.
-batch_size = 50
+# Plot the features, coloured by the target.
+for feature in features:
+    plt.figure(figsize=(8, 4))
+    plt.scatter(np.arange(len(df)), df[feature], s=10, c=np.where(df[target] == "True", "red", "black"))
+    plt.ylabel(feature)
+    plt.show()
+```
 
+
+    
+![png](fig/dfr_greedyks/output_6_0.png)
+    
+
+
+
+    
+![png](fig/dfr_greedyks/output_6_1.png)
+    
+
+
+
+```
+# Instantiate the GreedyKS detector.
+drifter = ph.DfrGreedyks(cdf="norm", reference_size=100, m=50, alpha=0.05, target_feat="serie1")
+
+# Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=1),
-    drift_method=ph.DfrGreedyks(cdf="norm", reference_size=100, m=50, alpha=0.05, target_feat="serie"),
-    norm_class=ph.NrmMemory(norm_class=dal.MinMax()),
-    warmup_size=batch_size * 2,
-    incremental_memory=False,
-    class_balance="inactive",
-    target_uni_drifter=False,
-    active_warmup=False,
-    verbose=True,
+    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    drift_method=drifter,  # Using the GreedyKS detector
+    norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
+    warmup_size=warmup_size,  # Warmup size used to train models
+    incremental_memory=False,  # Do not force retrain in each batch
+    class_balance="inactive",  # No class balancing
+    target_uni_drifter=False,  # Uses each features individually
+    active_warmup=False,  # Only trains when warmup_size rows are available
+    verbose=True,  # Shows status messages
 )
 ```
 
 
 ```
-# Run the prequential batch loop (fit on previous batch, predict on current batch).
-th = 0.5
+# Simulation
 sim = ph.StreamPrediction(model, features=features, target=target, batch_size=batch_size, th=th).fit(df)
 results = sim.results.drop(columns=["elapsed"])
-print(results)
 ```
 
     AdpRetrain detected a drift, discarding old data
-       batch  tp  fp  tn  fn  drifted  accuracy  precision  recall        f1
-    0      1   0   0   0   0    False       NaN        NaN     NaN       NaN
-    1      2   0   0   0   0    False       NaN        NaN     NaN       NaN
-    2      3  28   0  22   0    False      1.00   1.000000     1.0  1.000000
-    3      4  24   0  26   0    False      1.00   1.000000     1.0  1.000000
-    4      5  32   0  18   0    False      1.00   1.000000     1.0  1.000000
-    5      6   0   0  27  23     True      0.54        NaN     0.0       NaN
-    6      7   0   0   0   0    False       NaN        NaN     NaN       NaN
-    7      8  27   2  21   0    False      0.96   0.931034     1.0  0.964286
-    8      9  28   0  22   0    False      1.00   1.000000     1.0  1.000000
-    9     10  32   1  17   0    False      0.98   0.969697     1.0  0.984615
 
 
 
 ```
-# Compute overall online classification metrics.
-s = sim.summary
-print(f"Precision={s['precision']:.3f} Recall={s['recall']:.3f} F1={s['f1']:.3f} Accuracy={s['accuracy']:.3f}")
+# Print the results of each batch and the batches where a drift was reported.
+print(results)
 ```
 
-    Precision=0.983 Recall=0.881 F1=0.929 Accuracy=0.926
+       batch  tp  fp  tn  fn  drifted  accuracy  precision    recall        f1
+    0      1   0   0   0   0    False       NaN        NaN       NaN       NaN
+    1      2   0   0   0   0    False       NaN        NaN       NaN       NaN
+    2      3  28   3  19   0    False      0.94   0.903226  1.000000  0.949153
+    3      4  27   3  20   0    False      0.94   0.900000  1.000000  0.947368
+    4      5  21   4  25   0    False      0.92   0.840000  1.000000  0.913043
+    5      6  25  25   0   0     True      0.50   0.500000  1.000000  0.666667
+    6      7   0   0   0   0    False       NaN        NaN       NaN       NaN
+    7      8  24   0  23   3    False      0.94   1.000000  0.888889  0.941176
+    8      9  21   0  23   6    False      0.88   1.000000  0.777778  0.875000
+    9     10  18   1  26   5    False      0.88   0.947368  0.782609  0.857143
 
 
 
 ```
-# Plot the stream and mark the batches where drift triggered retraining.
+# Calculate metrics
+print(f"Precision {sim.summary['precision']} Recall {sim.summary['recall']} F1 {sim.summary['f1']} Accuracy {sim.summary['accuracy']}")
+```
+
+    Precision 0.82 Recall 0.9213483146067416 F1 0.8677248677248677 Accuracy 0.8571428571428571
+
+
+
+```
+# Show the detected drifts over each feature.
+for feature in features:
+    plt.figure(figsize=(8, 4))
+    plt.scatter(np.arange(len(df)), df[feature], s=10, c=np.where(df[target] == "True", "red", "black"))
+    plt.ylabel(feature)
+    plt.axvline(250, color="blue", linestyle="--")
+    for drift_index in sim.drifts:
+        plt.axvline(drift_index * batch_size, color="red", linestyle=":")
+    plt.show()
+```
+
+
+    
+![png](fig/dfr_greedyks/output_11_0.png)
+    
+
+
+
+    
+![png](fig/dfr_greedyks/output_11_1.png)
+    
+
+
+
+```
+# Count the missing predictions: rows of each batch that the model could not classify
+# because it was not trained yet (initial warmup, or waiting for new data after a drift).
+missing = batch_size - results[["tp", "fp", "tn", "fn"]].sum(axis=1)
+total = len(results) * batch_size
+print(f"Missing predictions: {missing.sum()} of {total} ({missing.sum() / total:.0%})")
+```
+
+    Missing predictions: 150 of 500 (30%)
+
+
+
+```
+# Plot the classification performance over time (accuracy of each batch). Grey areas are
+# batches with missing predictions; dotted red lines mark the detected drifts (retraining).
 plt.figure(figsize=(8, 4))
-plt.scatter(np.arange(len(df)), df["serie"], s=10, c=np.where(df[target] == "True", "red", "black"))
+plt.plot(results["batch"] * batch_size, results["accuracy"], color="black", marker="o")
+for b in results.loc[missing > 0, "batch"]:
+    plt.axvspan((b - 1) * batch_size, b * batch_size, color="grey", alpha=0.3, linewidth=0)
+plt.title(f"Missing predictions: {missing.sum()} of {total} ({missing.sum() / total:.0%})")
 plt.xlabel("Observation")
-plt.ylabel("serie")
-plt.title("DfrGreedyks online prediction")
+plt.ylabel("Batch accuracy")
+plt.ylim(0, 1.05)
 plt.axvline(250, color="blue", linestyle="--")
-for b in sim.drifts:
-    plt.axvline(b * batch_size, color="red", linestyle="--")
+for drift_index in sim.drifts:
+    plt.axvline(drift_index * batch_size, color="red", linestyle=":")
 plt.show()
 ```
 
 
     
-![png](fig/dfr_greedyks/output_7_0.png)
+![png](fig/dfr_greedyks/output_13_0.png)
+    
+
+
+## Variance shift (`mv_vdp_real_drift`)
+
+The standard deviation of both features grows from 1 to 2 at observation 250.
+
+
+```
+# Load the stream with a variance shift and force the target as a factor.
+df = st_drift_examples["mv_vdp_real_drift"].copy()
+df[target] = df[target].astype(str)
+slevels = sorted(df[target].unique())
+```
+
+
+```
+# Plot the features, coloured by the target.
+for feature in features:
+    plt.figure(figsize=(8, 4))
+    plt.scatter(np.arange(len(df)), df[feature], s=10, c=np.where(df[target] == "True", "red", "black"))
+    plt.ylabel(feature)
+    plt.show()
+```
+
+
+    
+![png](fig/dfr_greedyks/output_16_0.png)
+    
+
+
+
+    
+![png](fig/dfr_greedyks/output_16_1.png)
+    
+
+
+
+```
+# Instantiate the GreedyKS detector.
+drifter = ph.DfrGreedyks(cdf="norm", reference_size=100, m=50, alpha=0.05, target_feat="serie1")
+
+# Define the AdpRetrain model
+model = ph.AdpRetrain(
+    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    drift_method=drifter,  # Using the GreedyKS detector
+    norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
+    warmup_size=warmup_size,  # Warmup size used to train models
+    incremental_memory=False,  # Do not force retrain in each batch
+    class_balance="inactive",  # No class balancing
+    target_uni_drifter=False,  # Uses each features individually
+    active_warmup=False,  # Only trains when warmup_size rows are available
+    verbose=True,  # Shows status messages
+)
+```
+
+
+```
+# Simulation
+sim = ph.StreamPrediction(model, features=features, target=target, batch_size=batch_size, th=th).fit(df)
+results = sim.results.drop(columns=["elapsed"])
+```
+
+    AdpRetrain detected a drift, discarding old data
+
+
+
+```
+# Print the results of each batch and the batches where a drift was reported.
+print(results)
+```
+
+       batch  tp  fp  tn  fn  drifted  accuracy  precision    recall        f1
+    0      1   0   0   0   0    False       NaN        NaN       NaN       NaN
+    1      2   0   0   0   0    False       NaN        NaN       NaN       NaN
+    2      3  28   3  19   0    False      0.94   0.903226  1.000000  0.949153
+    3      4  27   3  20   0    False      0.94   0.900000  1.000000  0.947368
+    4      5  21   4  25   0    False      0.92   0.840000  1.000000  0.913043
+    5      6  11  12  13  14    False      0.48   0.478261  0.440000  0.458333
+    6      7  10  18  17   5    False      0.54   0.357143  0.666667  0.465116
+    7      8  18  10  13   9     True      0.62   0.642857  0.666667  0.654545
+    8      9   0   0   0   0    False       NaN        NaN       NaN       NaN
+    9     10  17  12  15   6    False      0.64   0.586207  0.739130  0.653846
+
+
+
+```
+# Calculate metrics
+print(f"Precision {sim.summary['precision']} Recall {sim.summary['recall']} F1 {sim.summary['f1']} Accuracy {sim.summary['accuracy']}")
+```
+
+    Precision 0.6804123711340206 Recall 0.7951807228915663 F1 0.7333333333333334 Accuracy 0.7257142857142858
+
+
+
+```
+# Show the detected drifts over each feature.
+for feature in features:
+    plt.figure(figsize=(8, 4))
+    plt.scatter(np.arange(len(df)), df[feature], s=10, c=np.where(df[target] == "True", "red", "black"))
+    plt.ylabel(feature)
+    plt.axvline(250, color="blue", linestyle="--")
+    for drift_index in sim.drifts:
+        plt.axvline(drift_index * batch_size, color="red", linestyle=":")
+    plt.show()
+```
+
+
+    
+![png](fig/dfr_greedyks/output_21_0.png)
+    
+
+
+
+    
+![png](fig/dfr_greedyks/output_21_1.png)
+    
+
+
+
+```
+# Count the missing predictions: rows of each batch that the model could not classify
+# because it was not trained yet (initial warmup, or waiting for new data after a drift).
+missing = batch_size - results[["tp", "fp", "tn", "fn"]].sum(axis=1)
+total = len(results) * batch_size
+print(f"Missing predictions: {missing.sum()} of {total} ({missing.sum() / total:.0%})")
+```
+
+    Missing predictions: 150 of 500 (30%)
+
+
+
+```
+# Plot the classification performance over time (accuracy of each batch). Grey areas are
+# batches with missing predictions; dotted red lines mark the detected drifts (retraining).
+plt.figure(figsize=(8, 4))
+plt.plot(results["batch"] * batch_size, results["accuracy"], color="black", marker="o")
+for b in results.loc[missing > 0, "batch"]:
+    plt.axvspan((b - 1) * batch_size, b * batch_size, color="grey", alpha=0.3, linewidth=0)
+plt.title(f"Missing predictions: {missing.sum()} of {total} ({missing.sum() / total:.0%})")
+plt.xlabel("Observation")
+plt.ylabel("Batch accuracy")
+plt.ylim(0, 1.05)
+plt.axvline(250, color="blue", linestyle="--")
+for drift_index in sim.drifts:
+    plt.axvline(drift_index * batch_size, color="red", linestyle=":")
+plt.show()
+```
+
+
+    
+![png](fig/dfr_greedyks/output_23_0.png)
     
 
 
@@ -118,5 +351,5 @@ plt.show()
 print(f"Successfull run at {datetime.now()}")
 ```
 
-    Successfull run at 2026-12-03 18:16:09.910428
+    Successfull run at 2026-12-06 14:08:35.331989
 

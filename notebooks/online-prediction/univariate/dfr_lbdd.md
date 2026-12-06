@@ -1,17 +1,15 @@
-# LBDD Example
+# Levene-Based Drift Detection (LBDD) Online Prediction Example
 
-LBDD compares the variability of historical and recent windows using Levene's test. It is useful when the most relevant change is not the average level of the signal, but its dispersion.
-
-In this example, LBDD is used for **virtual concept drift** detection.
+`DfrLbdd` compares the variability of a historical and a recent window of the monitored feature (`serie1`) with Levene's test, so it targets changes in the spread of the signal rather than in its level. In this online prediction workflow, `DfrLbdd` is plugged into `AdpRetrain` to monitor **virtual concept drift (univariate)** and retrain the classifier whenever a drift is reported.
 
 **Reference:** Giusti, L., Carvalho, L., Gomes, A. T., Coutinho, R., Soares, J., and Ogasawara, E. (2021). *Analysing flight delay under concept drift*. Evolving Systems. <doi:10.1007/s12530-021-09415-z>
 
 ## Learning goal
 
-This example is a compact template for online prediction with distribution-based dispersion drift monitoring with dalheimdall.
+This example is a compact template for online prediction with univariate distribution-based drift monitoring with dalheimdall. LBDD is applied to two bivariate streams whose distribution changes at observation 250: a mean shift (`mv_vct_real_drift`) and a variance shift (`mv_vdp_real_drift`). The detector monitors the feature `serie1`. With these settings, LBDD detects both shifts right after observation 250.
 
 ```python
-# Load dalheimdall and the built-in synthetic data stream.
+# Load pydaltoolbox, dalheimdall and the built-in synthetic data streams.
 from datetime import datetime
 
 import matplotlib.pyplot as plt
@@ -28,26 +26,10 @@ rng = np.random.default_rng(seed)
 ```
 
 ```python
-# Load the univariate stream and derive the binary monitored signal.
+# Load the synthetic streams and define the features, the target and the simulation parameters.
 st_drift_examples = ph.datasets.st_drift_examples()
-df = st_drift_examples["uv_vdp_real_drift"].copy()
-```
-
-```python
-# Plot the binary stream monitored by ADWIN.
-plt.figure(figsize=(8, 4))
-plt.scatter(np.arange(len(df)), df["serie"], s=10, c=np.where(df["target"], "red", "black"))
-plt.show()
-```
-
-```python
-# Define features
-features = ["serie"]
-
-## Force Target as Factor
+features = ["serie1", "serie2"]
 target = "target"
-df[target] = df[target].astype(str)
-slevels = sorted(df[target].unique())
 
 # Model threshold
 th = 0.5
@@ -55,11 +37,37 @@ th = 0.5
 # Simulation parameters
 batch_size = 50
 warmup_size = batch_size * 2
+```
+
+## Mean shift (`mv_vct_real_drift`)
+
+Both features shift their mean by +15 at observation 250.
+
+```python
+# Load the stream with a mean shift and force the target as a factor.
+df = st_drift_examples["mv_vct_real_drift"].copy()
+df[target] = df[target].astype(str)
+slevels = sorted(df[target].unique())
+```
+
+```python
+# Plot the features, coloured by the target.
+for feature in features:
+    plt.figure(figsize=(8, 4))
+    plt.scatter(np.arange(len(df)), df[feature], s=10, c=np.where(df[target] == "True", "red", "black"))
+    plt.ylabel(feature)
+    plt.show()
+```
+
+```python
+# Instantiate the LBDD detector.
+drifter = ph.DfrLbdd(target_feat="serie1", alpha=0.01, window_size=200)
+
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
     model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
-    drift_method=ph.DfrLbdd(target_feat="serie", alpha=0.05, window_size=100),  # Using LBDD
-    norm_class=ph.NrmMemory(norm_class=dal.ZScore()),  # Normalization with Z-Score
+    drift_method=drifter,  # Using the LBDD detector
+    norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models
     incremental_memory=False,  # Do not force retrain in each batch
     class_balance="inactive",  # No class balancing
@@ -76,7 +84,7 @@ results = sim.results.drop(columns=["elapsed"])
 ```
 
 ```python
-# Print the positions where DDM detected drift.
+# Print the results of each batch and the batches where a drift was reported.
 print(results)
 ```
 
@@ -86,10 +94,133 @@ print(f"Precision {sim.summary['precision']} Recall {sim.summary['recall']} F1 {
 ```
 
 ```python
+# Show the detected drifts over each feature.
+for feature in features:
+    plt.figure(figsize=(8, 4))
+    plt.scatter(np.arange(len(df)), df[feature], s=10, c=np.where(df[target] == "True", "red", "black"))
+    plt.ylabel(feature)
+    plt.axvline(250, color="blue", linestyle="--")
+    for drift_index in sim.drifts:
+        plt.axvline(drift_index * batch_size, color="red", linestyle=":")
+    plt.show()
+```
+
+```python
+# Count the missing predictions: rows of each batch that the model could not classify
+# because it was not trained yet (initial warmup, or waiting for new data after a drift).
+missing = batch_size - results[["tp", "fp", "tn", "fn"]].sum(axis=1)
+total = len(results) * batch_size
+print(f"Missing predictions: {missing.sum()} of {total} ({missing.sum() / total:.0%})")
+```
+
+```python
+# Plot the classification performance over time (accuracy of each batch). Grey areas are
+# batches with missing predictions; dotted red lines mark the detected drifts (retraining).
 plt.figure(figsize=(8, 4))
-plt.scatter(np.arange(len(df)), df["serie"], s=10, c=np.where(df[target] == "True", "red", "black"))
+plt.plot(results["batch"] * batch_size, results["accuracy"], color="black", marker="o")
+for b in results.loc[missing > 0, "batch"]:
+    plt.axvspan((b - 1) * batch_size, b * batch_size, color="grey", alpha=0.3, linewidth=0)
+plt.title(f"Missing predictions: {missing.sum()} of {total} ({missing.sum() / total:.0%})")
+plt.xlabel("Observation")
+plt.ylabel("Batch accuracy")
+plt.ylim(0, 1.05)
 plt.axvline(250, color="blue", linestyle="--")
 for drift_index in sim.drifts:
-    plt.axvline(drift_index * batch_size, color="red", linestyle="--")
+    plt.axvline(drift_index * batch_size, color="red", linestyle=":")
 plt.show()
+```
+
+## Variance shift (`mv_vdp_real_drift`)
+
+The standard deviation of both features grows from 1 to 2 at observation 250.
+
+```python
+# Load the stream with a variance shift and force the target as a factor.
+df = st_drift_examples["mv_vdp_real_drift"].copy()
+df[target] = df[target].astype(str)
+slevels = sorted(df[target].unique())
+```
+
+```python
+# Plot the features, coloured by the target.
+for feature in features:
+    plt.figure(figsize=(8, 4))
+    plt.scatter(np.arange(len(df)), df[feature], s=10, c=np.where(df[target] == "True", "red", "black"))
+    plt.ylabel(feature)
+    plt.show()
+```
+
+```python
+# Instantiate the LBDD detector.
+drifter = ph.DfrLbdd(target_feat="serie1", alpha=0.01, window_size=200)
+
+# Define the AdpRetrain model
+model = ph.AdpRetrain(
+    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    drift_method=drifter,  # Using the LBDD detector
+    norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
+    warmup_size=warmup_size,  # Warmup size used to train models
+    incremental_memory=False,  # Do not force retrain in each batch
+    class_balance="inactive",  # No class balancing
+    target_uni_drifter=False,  # Uses each features individually
+    active_warmup=False,  # Only trains when warmup_size rows are available
+    verbose=True,  # Shows status messages
+)
+```
+
+```python
+# Simulation
+sim = ph.StreamPrediction(model, features=features, target=target, batch_size=batch_size, th=th).fit(df)
+results = sim.results.drop(columns=["elapsed"])
+```
+
+```python
+# Print the results of each batch and the batches where a drift was reported.
+print(results)
+```
+
+```python
+# Calculate metrics
+print(f"Precision {sim.summary['precision']} Recall {sim.summary['recall']} F1 {sim.summary['f1']} Accuracy {sim.summary['accuracy']}")
+```
+
+```python
+# Show the detected drifts over each feature.
+for feature in features:
+    plt.figure(figsize=(8, 4))
+    plt.scatter(np.arange(len(df)), df[feature], s=10, c=np.where(df[target] == "True", "red", "black"))
+    plt.ylabel(feature)
+    plt.axvline(250, color="blue", linestyle="--")
+    for drift_index in sim.drifts:
+        plt.axvline(drift_index * batch_size, color="red", linestyle=":")
+    plt.show()
+```
+
+```python
+# Count the missing predictions: rows of each batch that the model could not classify
+# because it was not trained yet (initial warmup, or waiting for new data after a drift).
+missing = batch_size - results[["tp", "fp", "tn", "fn"]].sum(axis=1)
+total = len(results) * batch_size
+print(f"Missing predictions: {missing.sum()} of {total} ({missing.sum() / total:.0%})")
+```
+
+```python
+# Plot the classification performance over time (accuracy of each batch). Grey areas are
+# batches with missing predictions; dotted red lines mark the detected drifts (retraining).
+plt.figure(figsize=(8, 4))
+plt.plot(results["batch"] * batch_size, results["accuracy"], color="black", marker="o")
+for b in results.loc[missing > 0, "batch"]:
+    plt.axvspan((b - 1) * batch_size, b * batch_size, color="grey", alpha=0.3, linewidth=0)
+plt.title(f"Missing predictions: {missing.sum()} of {total} ({missing.sum() / total:.0%})")
+plt.xlabel("Observation")
+plt.ylabel("Batch accuracy")
+plt.ylim(0, 1.05)
+plt.axvline(250, color="blue", linestyle="--")
+for drift_index in sim.drifts:
+    plt.axvline(drift_index * batch_size, color="red", linestyle=":")
+plt.show()
+```
+
+```python
+print(f"Successfull run at {datetime.now()}")
 ```
