@@ -26,7 +26,7 @@ for feature in features:
 
 # Instantiate the IKS detector.
 # Compare a reference sample with a sliding window of 100 rows.
-model = ph.DfrIks(window_size=100, seed=1)
+model = ph.dfr_iks(window_size=100, seed=1)
 
 # Process the stream sequentially and store the drift alarms.
 sim = ph.StreamDetection(model).fit(data[features])
@@ -56,7 +56,7 @@ for feature in features:
 
 # Instantiate the IKS detector.
 # Compare a reference sample with a sliding window of 100 rows.
-model = ph.DfrIks(window_size=100, seed=1)
+model = ph.dfr_iks(window_size=100, seed=1)
 
 # Process the stream sequentially and store the drift alarms.
 sim = ph.StreamDetection(model).fit(data[features])

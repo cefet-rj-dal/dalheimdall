@@ -29,10 +29,10 @@ for feature in features:
 # Instantiate the STUDD detector.
 # Train an SVM teacher and a k-NN student on the first 150 rows, and monitor their
 # disagreements with Page-Hinkley.
-model = ph.DfrStudd(
+model = ph.dfr_studd(
     dal.ClaSvm("target", ["no", "yes"]),
     student=dal.ClaKnn("target", ["no", "yes"], k=5),
-    detector=ph.DfrPageHinkley(min_instances=10, delta=0.001, threshold=4),
+    detector=ph.dfr_page_hinkley(min_instances=10, delta=0.001, threshold=4),
     window_size=150,
     seed=seed,
 )
@@ -67,10 +67,10 @@ for feature in features:
 # Instantiate the STUDD detector.
 # Train an SVM teacher and a k-NN student on the first 150 rows, and monitor their
 # disagreements with Page-Hinkley.
-model = ph.DfrStudd(
+model = ph.dfr_studd(
     dal.ClaSvm("target", ["no", "yes"]),
     student=dal.ClaKnn("target", ["no", "yes"], k=5),
-    detector=ph.DfrPageHinkley(min_instances=10, delta=0.001, threshold=4),
+    detector=ph.dfr_page_hinkley(min_instances=10, delta=0.001, threshold=4),
     window_size=150,
     seed=seed,
 )

@@ -1,6 +1,6 @@
 # Adaptive Windowing (ADWIN) Online Prediction Example
 
-`DfrAdwin` keeps a variable-length window over the monitored feature (`serie1`) and shrinks it whenever the means of an older and a recent sub-window become statistically different. In this online prediction workflow, `DfrAdwin` is plugged into `AdpRetrain` to monitor **virtual concept drift (univariate)** and retrain the classifier whenever a drift is reported.
+`dfr_adwin` keeps a variable-length window over the monitored feature (`serie1`) and shrinks it whenever the means of an older and a recent sub-window become statistically different. In this online prediction workflow, `dfr_adwin` is plugged into `AdpRetrain` to monitor **virtual concept drift (univariate)** and retrain the classifier whenever a drift is reported.
 
 **Reference:** Bifet, A., and Gavaldà, R. (2007). *Learning from time-changing data with adaptive windowing*. SIAM International Conference on Data Mining. <doi:10.1137/1.9781611972771.42>
 
@@ -61,11 +61,11 @@ for feature in features:
 
 ```python
 # Instantiate the ADWIN detector.
-drifter = ph.DfrAdwin(target_feat="serie1")
+drifter = ph.dfr_adwin(target_feat="serie1")
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the ADWIN detector
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models
@@ -152,11 +152,11 @@ for feature in features:
 
 ```python
 # Instantiate the ADWIN detector.
-drifter = ph.DfrAdwin(target_feat="serie1")
+drifter = ph.dfr_adwin(target_feat="serie1")
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the ADWIN detector
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models

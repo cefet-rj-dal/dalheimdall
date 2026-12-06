@@ -1,6 +1,6 @@
 # Inactive Baseline Example
 
-`DfrInactive` is a dummy detector that never reports a drift. Wrapped in `AdpRetrain`, it gives a model that is trained once, after the warmup, and never retrained.
+`dfr_inactive` is a dummy detector that never reports a drift. Wrapped in `AdpRetrain`, it gives a model that is trained once, after the warmup, and never retrained.
 
 **Reference:** Gama, J., Žliobaitė, I., Bifet, A., Pechenizkiy, M., and Bouchachia, A. (2014). *A survey on concept drift adaptation*. ACM Computing Surveys, 46(4), 1-37. <doi:10.1145/2523813>
 
@@ -62,11 +62,11 @@ for feature in features:
 ```python
 # Instantiate the inactive baseline.
 # It never reports a drift.
-drifter = ph.DfrInactive()
+drifter = ph.dfr_inactive()
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the inactive baseline
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models
@@ -156,11 +156,11 @@ for feature in features:
 ```python
 # Instantiate the inactive baseline.
 # It never reports a drift.
-drifter = ph.DfrInactive()
+drifter = ph.dfr_inactive()
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the inactive baseline
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models

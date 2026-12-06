@@ -1,6 +1,6 @@
 # Maximum Concept Discrepancy (MCD-DD) Example
 
-`DfrMcd` trains a contrastive set encoder over sample sets drawn from sub-windows and signals **virtual concept drift** when the Maximum Concept Discrepancy (MCD) between consecutive sub-window concepts exceeds a learned quantile threshold.
+`dfr_mcd` trains a contrastive set encoder over sample sets drawn from sub-windows and signals **virtual concept drift** when the Maximum Concept Discrepancy (MCD) between consecutive sub-window concepts exceeds a learned quantile threshold.
 
 **Reference:** Wan, K., Liang, Y., and Yoon, S. (2024). *Online drift detection with maximum concept discrepancy*. Proceedings of the 30th ACM SIGKDD Conference on Knowledge Discovery and Data Mining, 2924-2935. <doi:10.1145/3637528.3672016>
 
@@ -51,7 +51,7 @@ for feature in features:
 ```python
 # Instantiate the MCD detector.
 # Learn concepts from sub-windows of a 200-row window with a small set encoder.
-model = ph.DfrMcd(window_size=200, n_sub=10, m=10, k=6, hidden_size=16, output_size=16, seed=1)
+model = ph.dfr_mcd(window_size=200, n_sub=10, m=10, k=6, hidden_size=16, output_size=16, seed=1)
 ```
 
 ```python
@@ -97,7 +97,7 @@ for feature in features:
 ```python
 # Instantiate the MCD detector.
 # Learn concepts from sub-windows of a 200-row window with a small set encoder.
-model = ph.DfrMcd(window_size=200, n_sub=10, m=10, k=6, hidden_size=16, output_size=16, seed=1)
+model = ph.dfr_mcd(window_size=200, n_sub=10, m=10, k=6, hidden_size=16, output_size=16, seed=1)
 ```
 
 ```python

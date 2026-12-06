@@ -14,8 +14,8 @@ The examples are organized semantically into three thematic areas, mirroring the
 
 If you are new to `dalheimdall`, a practical reading order is:
 
-1. **Start with standalone detection:** open [Error-Based Detectors](detection/error-based/README.md) (`DfrDdm`) and [Univariate Detectors](detection/univariate/README.md) (`DfrAdwin`) to see real vs. virtual drift in action.
-2. **Compare against controls:** check [Baselines](online-prediction/baselines/README.md) (`DfrInactive` and `DfrPassive`) and then compare them with an active detector in [Online Prediction](online-prediction/README.md).
+1. **Start with standalone detection:** open [Error-Based Detectors](detection/error-based/README.md) (`dfr_ddm`) and [Univariate Detectors](detection/univariate/README.md) (`dfr_adwin`) to see real vs. virtual drift in action.
+2. **Compare against controls:** check [Baselines](online-prediction/baselines/README.md) (`dfr_inactive` and `dfr_passive`) and then compare them with an active detector in [Online Prediction](online-prediction/README.md).
 3. **Scale to richer streams:** explore [Multivariate](detection/multivariate/README.md) (including the neural detectors) and [Ensemble](detection/ensemble/README.md) detectors.
 4. **Handle recurring concepts:** finish with [Concept Management](concept-management/README.md) to reuse previously learned models instead of retraining from scratch.
 

@@ -1,6 +1,6 @@
 # Parallel Activations Drift Detector (PADD) Example
 
-`DfrPadd` passes incoming data chunks through a random, untrained neural network and applies repeated t-tests to compare the resulting output activations against those collected since the last drift. It detects **virtual concept drift** in multivariate streams without labels.
+`dfr_padd` passes incoming data chunks through a random, untrained neural network and applies repeated t-tests to compare the resulting output activations against those collected since the last drift. It detects **virtual concept drift** in multivariate streams without labels.
 
 **Reference:** Komorniczak, J., and Ksieniewicz, P. (2024). *PADD: Parallel Activations Drift Detector*. arXiv:2404.07776.
 
@@ -51,7 +51,7 @@ for feature in features:
 ```python
 # Instantiate the PADD detector.
 # Pass chunks of 50 rows through a random network and compare the activations.
-model = ph.DfrPadd(chunk_size=50, sample_size=50, threshold=0.5, seed=1)
+model = ph.dfr_padd(chunk_size=50, sample_size=50, threshold=0.5, seed=1)
 ```
 
 ```python
@@ -97,7 +97,7 @@ for feature in features:
 ```python
 # Instantiate the PADD detector.
 # Pass chunks of 50 rows through a random network and compare the activations.
-model = ph.DfrPadd(chunk_size=50, sample_size=50, threshold=0.5, seed=1)
+model = ph.dfr_padd(chunk_size=50, sample_size=50, threshold=0.5, seed=1)
 ```
 
 ```python

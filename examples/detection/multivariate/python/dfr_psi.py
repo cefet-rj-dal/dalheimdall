@@ -26,7 +26,7 @@ for feature in features:
 
 # Instantiate the PSI detector.
 # Use the first 200 rows as reference and windows of 50 rows.
-model = ph.DfrPsi(n_reference=200, window_size=50, threshold=0.5)
+model = ph.dfr_psi(n_reference=200, window_size=50, threshold=0.5)
 
 # Process the stream sequentially and store the drift alarms.
 sim = ph.StreamDetection(model).fit(data[features])
@@ -56,7 +56,7 @@ for feature in features:
 
 # Instantiate the PSI detector.
 # Use the first 200 rows as reference and windows of 50 rows.
-model = ph.DfrPsi(n_reference=200, window_size=50, threshold=0.5)
+model = ph.dfr_psi(n_reference=200, window_size=50, threshold=0.5)
 
 # Process the stream sequentially and store the drift alarms.
 sim = ph.StreamDetection(model).fit(data[features])

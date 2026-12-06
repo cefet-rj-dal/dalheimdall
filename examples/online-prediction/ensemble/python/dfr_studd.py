@@ -38,17 +38,17 @@ for feature in features:
 # Instantiate the STUDD detector.
 # Train an SVM teacher and a k-NN student on the first 100 monitored rows, and monitor
 # their disagreements with Page-Hinkley.
-drifter = ph.DfrStudd(
+drifter = ph.dfr_studd(
     dal.ClaSvm(target, slevels),
     student=dal.ClaKnn(target, slevels, k=5),
-    detector=ph.DfrPageHinkley(min_instances=10, delta=0.001, threshold=4),
+    detector=ph.dfr_page_hinkley(min_instances=10, delta=0.001, threshold=4),
     window_size=100,
     seed=seed,
 )
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using STUDD
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models
@@ -115,17 +115,17 @@ for feature in features:
 # Instantiate the STUDD detector.
 # Train an SVM teacher and a k-NN student on the first 100 monitored rows, and monitor
 # their disagreements with Page-Hinkley.
-drifter = ph.DfrStudd(
+drifter = ph.dfr_studd(
     dal.ClaSvm(target, slevels),
     student=dal.ClaKnn(target, slevels, k=5),
-    detector=ph.DfrPageHinkley(min_instances=10, delta=0.001, threshold=4),
+    detector=ph.dfr_page_hinkley(min_instances=10, delta=0.001, threshold=4),
     window_size=100,
     seed=seed,
 )
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using STUDD
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models

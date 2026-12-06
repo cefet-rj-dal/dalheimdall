@@ -25,11 +25,16 @@ def st_drift_examples(seed: int = 1) -> dict[str, pd.DataFrame]:
     * ``"uv_error_real_drift"``: 500-row binary stream of prediction errors (``error``:
       1 = wrong prediction, 0 = correct). The error rate rises from 10% to 50% at row
       250 (real drift), the input expected by error-based detectors such as DDM.
+    * ``"mv_recurrent_drift"``: 900-row bivariate stream (``x1``, ``x2``) with recurring
+      regimes A -> B -> A, three batches of 100 rows each (``regime``). Regime B shifts
+      ``x1`` by +0.8 and flips the decision boundary (``target``: ``x2 > 0.3`` in A,
+      ``x2 < -0.3`` in B), so a model trained for A does not fit B.
 
     Porting:
-        The first six series mirror ``data-gen/data_gen_st_examples.R`` and ``data.R``.
-        Fidelity: adapted (uses NumPy's PRNG with ``seed`` rather than R's
-        Mersenne-Twister ``rnorm``). ``uv_error_real_drift`` is a dalheimdall addition.
+        The series are generated here with NumPy's PRNG (``seed=1``) and exported to R
+        heimdall as CSV files (``data-gen/st_drift_examples/``), from which
+        ``data-gen/data_gen_st_examples.R`` builds ``data/st_drift_examples.RData``. Both
+        packages therefore ship identical data. Fidelity: exact.
     """
     examples: dict[str, pd.DataFrame] = {}
 
@@ -134,5 +139,15 @@ def st_drift_examples(seed: int = 1) -> dict[str, pd.DataFrame]:
     examples["uv_error_real_drift"] = pd.DataFrame(
         {"error": error, "i": idx, "drift": drift_col}
     )
+
+    # 8. mv_recurrent_drift: recurring regimes A -> B -> A, 3 batches of 100 rows each
+    rng = np.random.default_rng(seed)
+    parts = []
+    for regime in ["A"] * 3 + ["B"] * 3 + ["A"] * 3:
+        x1 = rng.uniform(-1, 1, 100) + (0.8 if regime == "B" else 0.0)
+        x2 = rng.uniform(-1, 1, 100)
+        positive = (x2 > 0.3) if regime == "A" else (x2 < -0.3)
+        parts.append(pd.DataFrame({"x1": x1, "x2": x2, "target": positive, "regime": regime}))
+    examples["mv_recurrent_drift"] = pd.concat(parts, ignore_index=True)
 
     return examples

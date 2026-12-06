@@ -58,7 +58,7 @@ plt.show()
 
 ```
 # Instantiate the mean-comparison detector.
-model = ph.DfrMcdd(target_feat="serie", window_size=80, alpha=0.01)
+model = ph.dfr_mcdd(target_feat="serie", window_size=80, alpha=0.01)
 ```
 
 

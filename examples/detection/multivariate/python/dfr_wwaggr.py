@@ -50,7 +50,7 @@ for feature in features:
 # Instantiate the WWAggr detector.
 # The first 30 rows after each reset form the reference used to standardize the stream,
 # the scores are compared over windows of 2 rows, and the members restart every 32 rows.
-model = ph.DfrWwAggr(ensemble, window_size=2, threshold=0.5, horizon=32, reference_size=30)
+model = ph.dfr_wwaggr(ensemble, window_size=2, threshold=0.5, horizon=32, reference_size=30)
 
 # Process the stream sequentially and store the drift alarms.
 sim = ph.StreamDetection(model).fit(data[features])
@@ -81,7 +81,7 @@ for feature in features:
 # Instantiate the WWAggr detector.
 # The first 30 rows after each reset form the reference used to standardize the stream,
 # the scores are compared over windows of 2 rows, and the members restart every 32 rows.
-model = ph.DfrWwAggr(ensemble, window_size=2, threshold=0.5, horizon=32, reference_size=30)
+model = ph.dfr_wwaggr(ensemble, window_size=2, threshold=0.5, horizon=32, reference_size=30)
 
 # Process the stream sequentially and store the drift alarms.
 sim = ph.StreamDetection(model).fit(data[features])

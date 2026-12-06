@@ -36,11 +36,11 @@ for feature in features:
     plt.show()
 
 # Instantiate the MCD-DD detector.
-drifter = ph.DfrMcd(window_size=100, n_sub=5, m=10, k=4, hidden_size=12, output_size=12, epochs=1, seed=1)
+drifter = ph.dfr_mcd(window_size=100, n_sub=5, m=10, k=4, hidden_size=12, output_size=12, epochs=1, seed=1)
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the MCD-DD detector
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models
@@ -105,11 +105,11 @@ for feature in features:
     plt.show()
 
 # Instantiate the MCD-DD detector.
-drifter = ph.DfrMcd(window_size=100, n_sub=5, m=10, k=4, hidden_size=12, output_size=12, epochs=1, seed=1)
+drifter = ph.dfr_mcd(window_size=100, n_sub=5, m=10, k=4, hidden_size=12, output_size=12, epochs=1, seed=1)
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the MCD-DD detector
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models

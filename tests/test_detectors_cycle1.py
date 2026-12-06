@@ -8,16 +8,16 @@ from scipy import stats as scipy_stats
 
 from dalheimdall.detectors import (
     IKS,
-    DfrCosine,
-    DfrEikmeans,
-    DfrFastlr,
-    DfrGreedyks,
-    DfrIks,
-    DfrMmqt,
-    DfrOnlinebcp,
-    DfrPsi,
     GreedyKS,
     cosine_score,
+    dfr_cosine,
+    dfr_eikmeans,
+    dfr_fastlr,
+    dfr_greedyks,
+    dfr_iks,
+    dfr_mmqt,
+    dfr_onlinebcp,
+    dfr_psi,
     eikmeans,
     eikmeans_test,
     fastlr_split,
@@ -39,7 +39,7 @@ def test_psi_and_dfr_psi():
     assert res["summary"]["level"].iloc[0] == "significant"
 
     stream = pd.DataFrame({"x": np.concatenate([base[:500], rng.normal(610.0, 50.0, 200), shifted[:200]])})
-    det = DfrPsi(n_reference=500, window_size=200, threshold=0.25)
+    det = dfr_psi(n_reference=500, window_size=200, threshold=0.25)
     det.fit(stream)
     assert det.drifted is True
     assert "psi_x" in det.drifter_output.columns
@@ -54,7 +54,7 @@ def test_cosine_score_and_dfr_cosine():
     assert float(np.mean(cosine_score(ref, far))) < -0.5
 
     stream = pd.DataFrame(np.vstack([near, far]))
-    det = DfrCosine(reference=ref, window_size=10, threshold=0.5)
+    det = dfr_cosine(reference=ref, window_size=10, threshold=0.5)
     det.fit(stream)
     assert det.drifted is True
     assert list(det.drifter_output.columns) == ["score", "window_score"]
@@ -70,7 +70,7 @@ def test_eikmeans_and_dfr_eikmeans():
     assert bool(eikmeans_test(model, moved)["drift"].iloc[0]) is True
 
     stream = pd.DataFrame(np.vstack([train, same, moved]), columns=["x1", "x2"])
-    det = DfrEikmeans(n_train=500, window_size=100, k=10, min_points=20)
+    det = dfr_eikmeans(n_train=500, window_size=100, k=10, min_points=20)
     det.fit(stream)
     assert det.drifted is True
 
@@ -86,7 +86,7 @@ def test_mmqt_and_dfr_mmqt():
     assert bool(res["drift"].iloc[1]) is True
 
     stream = pd.DataFrame(np.vstack([*batches_train, rng.normal(2.5, 1.0, (32, 2))]), columns=["a", "b"])
-    det = DfrMmqt(nu=32, n_train_batches=20, bins=8, n_modalities=2, n_sim=500, seed=1)
+    det = dfr_mmqt(nu=32, n_train_batches=20, bins=8, n_modalities=2, n_sim=500, seed=1)
     det.fit(stream)
     assert det.drifted is True
 
@@ -97,7 +97,7 @@ def test_online_bcp_and_dfr_onlinebcp():
     res = online_bcp(x, theta=0.95, threshold=0.7)
     assert len(res["changepoints"]) >= 1
 
-    det = DfrOnlinebcp(theta=0.95, threshold=0.7, max_run=80)
+    det = dfr_onlinebcp(theta=0.95, threshold=0.7, max_run=80)
     det.fit(x)
     assert det.drifted is True
     assert list(det.drifter_output.columns) == ["max_prob", "location"]
@@ -111,7 +111,7 @@ def test_fastlr_split_and_dfr_fastlr():
     assert approx["score"] >= 0.8 * exact["score"] - 1e-12
     assert 180 <= exact["index"] <= 220
 
-    det = DfrFastlr(tau=6.0, eps=0.1)
+    det = dfr_fastlr(tau=6.0, eps=0.1)
     det.fit(x)
     assert det.drifted is True
     assert list(det.drifter_output.columns) == ["score", "change_point"]
@@ -126,7 +126,7 @@ def test_greedyks_and_dfr_greedyks():
     assert ks_sf(exact_d, len(x)) == pytest.approx(scipy_stats.kstwo.sf(exact_d, len(x)))
 
     stream = np.concatenate([rng.normal(0.0, 1.0, 200), rng.normal(1.5, 1.0, 300)])
-    det = DfrGreedyks(cdf="norm", m=50, alpha=0.01, reference_size=150)
+    det = dfr_greedyks(cdf="norm", m=50, alpha=0.01, reference_size=150)
     det.fit(stream)
     assert det.drifted is True
     assert list(det.drifter_output.columns) == ["D", "p_value", "drift"]
@@ -146,7 +146,7 @@ def test_iks_and_dfr_iks():
     assert sk.test(ca=iks_ca(0.01)) is True
 
     df = pd.DataFrame({"a": np.concatenate([rng.normal(0.0, 1.0, 150), rng.normal(2.5, 1.0, 150)])})
-    det = DfrIks(window_size=60, alpha=0.001, seed=1)
+    det = dfr_iks(window_size=60, alpha=0.001, seed=1)
     det.fit(df)
     assert det.drifted is True
     assert "D_a" in det.drifter_output.columns

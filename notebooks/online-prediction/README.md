@@ -4,8 +4,8 @@ Adaptive classification examples using `AdpRetrain`, where a detector monitors t
 
 The subfolders mirror the exact same detector families used in [Drift Detection](../detection/README.md):
 
-- [Baselines](baselines/README.md) — static (`DfrInactive`) and always-retrain (`DfrPassive`) reference workflows.
+- [Baselines](baselines/README.md) — static (`dfr_inactive`) and always-retrain (`dfr_passive`) reference workflows.
 - [Error-Based Detectors](error-based/README.md) — reactive retraining driven by supervised error-rate monitors.
 - [Univariate Distribution Detectors](univariate/README.md) — reactive retraining driven by univariate feature shifts.
-- [Multivariate & Structural Detectors](multivariate/README.md) — reactive retraining driven by multivariate distribution tests and neural detectors (`DfrAedd`, `DfrPadd`, `DfrMcd`, `DfrIndid`, `DfrWwAggr`).
-- [Ensemble & Student-Teacher](ensemble/README.md) — reactive retraining driven by `DfrCrisp`, `DfrFedd`, and `DfrStudd`.
+- [Multivariate & Structural Detectors](multivariate/README.md) — reactive retraining driven by multivariate distribution tests and neural detectors (`dfr_aedd`, `dfr_padd`, `dfr_mcd`, `dfr_indid`, `dfr_wwaggr`).
+- [Ensemble & Student-Teacher](ensemble/README.md) — reactive retraining driven by `dfr_crisp`, `dfr_fedd`, and `dfr_studd`.

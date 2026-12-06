@@ -1,6 +1,6 @@
 # Incremental Kolmogorov-Smirnov (IKS) Online Prediction Example
 
-`DfrIks` runs an incremental two-sample KS test per feature using a treap structure. In this online prediction workflow, `DfrIks` is plugged into `AdpRetrain` to monitor **virtual concept drift (multivariate)** and retrain the classifier whenever a drift is reported.
+`dfr_iks` runs an incremental two-sample KS test per feature using a treap structure. In this online prediction workflow, `dfr_iks` is plugged into `AdpRetrain` to monitor **virtual concept drift (multivariate)** and retrain the classifier whenever a drift is reported.
 
 **Reference:** dos Reis, D. M., Flach, P., Matwin, S., and Batista, G. (2016). *Fast Unsupervised Online Drift Detection Using Incremental Kolmogorov-Smirnov Test*. ACM SIGKDD. <doi:10.1145/2939672.2939836>
 
@@ -61,11 +61,11 @@ for feature in features:
 
 ```python
 # Instantiate the IKS detector.
-drifter = ph.DfrIks(window_size=50, alpha=0.01, seed=1)
+drifter = ph.dfr_iks(window_size=50, alpha=0.01, seed=1)
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the IKS detector
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models
@@ -152,11 +152,11 @@ for feature in features:
 
 ```python
 # Instantiate the IKS detector.
-drifter = ph.DfrIks(window_size=50, alpha=0.01, seed=1)
+drifter = ph.dfr_iks(window_size=50, alpha=0.01, seed=1)
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the IKS detector
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models

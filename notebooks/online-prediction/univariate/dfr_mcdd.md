@@ -1,6 +1,6 @@
 # Mean Comparison Drift Detection (MCDD) Online Prediction Example
 
-`DfrMcdd` compares the central tendency of a historical and a recent window of the monitored feature (`serie1`) with statistical tests on their location. In this online prediction workflow, `DfrMcdd` is plugged into `AdpRetrain` to monitor **virtual concept drift (univariate)** and retrain the classifier whenever a drift is reported.
+`dfr_mcdd` compares the central tendency of a historical and a recent window of the monitored feature (`serie1`) with statistical tests on their location. In this online prediction workflow, `dfr_mcdd` is plugged into `AdpRetrain` to monitor **virtual concept drift (univariate)** and retrain the classifier whenever a drift is reported.
 
 **Reference:** Giusti, L., Carvalho, L., Gomes, A. T., Coutinho, R., Soares, J., and Ogasawara, E. (2021). *Analysing flight delay under concept drift*. Evolving Systems. <doi:10.1007/s12530-021-09415-z>
 
@@ -61,11 +61,11 @@ for feature in features:
 
 ```python
 # Instantiate the MCDD detector.
-drifter = ph.DfrMcdd(target_feat="serie1")
+drifter = ph.dfr_mcdd(target_feat="serie1")
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the MCDD detector
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models
@@ -152,11 +152,11 @@ for feature in features:
 
 ```python
 # Instantiate the MCDD detector.
-drifter = ph.DfrMcdd(target_feat="serie1")
+drifter = ph.dfr_mcdd(target_feat="serie1")
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the MCDD detector
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models

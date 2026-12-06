@@ -53,20 +53,20 @@ Contrato/higiene e invariantes-scipy separados em `test_quality_contract.py` /
 5. **Regenerar e rodar:** `Rscript develop/parity/<fam>.R` → `pytest -q tests/test_quality_<fam>.py`.
 
 ### Fila "janela grande" (M-E4 restante — determinísticos → meta exata ≤1e-9)
-- [ ] `dfr_greedyks` → `DfrGreedyks` (`reference_size`=1000, `cdf="norm"`) — começar por este
+- [ ] `dfr_greedyks` → `dfr_greedyks` (`reference_size`=1000, `cdf="norm"`) — começar por este
       (determinístico, já há `ks_sf`==`kstwo` locked em `test_quality_math.py`).
-- [ ] `dfr_qts` → `DfrQts` (`window_size`=500, `reference_size`=1500).
-- [ ] `dfr_psi` → `DfrPsi` (PSI; `n_reference`/`window_size` ~1000 → reduzir e/ou stream maior).
-- [ ] `dfr_cosine` → `DfrCosine` (similaridade cosseno; `n_reference`=1000).
-- [ ] `dfr_llr2` → `DfrLlr2` (`n_baseline`=4096 — exige stream grande).
-- [ ] `dfr_eikmeans` → `DfrEikmeans` (k-means incremental; `n_train`=2000 — **checar RNG**: se
+- [ ] `dfr_qts` → `dfr_qts` (`window_size`=500, `reference_size`=1500).
+- [ ] `dfr_psi` → `dfr_psi` (PSI; `n_reference`/`window_size` ~1000 → reduzir e/ou stream maior).
+- [ ] `dfr_cosine` → `dfr_cosine` (similaridade cosseno; `n_reference`=1000).
+- [ ] `dfr_llr2` → `dfr_llr2` (`n_baseline`=4096 — exige stream grande).
+- [ ] `dfr_eikmeans` → `dfr_eikmeans` (k-means incremental; `n_train`=2000 — **checar RNG**: se
       estocástico cross-language, tratar como seeded/agreeing-regime, não exato).
-- [ ] `dfr_mmqt` → `DfrMmqt` (quantis multi-manifold; `n_train_batches`=64 — idem RNG).
+- [ ] `dfr_mmqt` → `dfr_mmqt` (quantis multi-manifold; `n_train_batches`=64 — idem RNG).
 
 ### Deferidos (natureza diferente — tratar por último, com invariante próprio)
-- [ ] *Estocásticos cross-language*: `DfrKswin` (R `sample` ≠ numpy RNG), `DfrPadd` (rede neural)
+- [ ] *Estocásticos cross-language*: `dfr_kswin` (R `sample` ≠ numpy RNG), `dfr_padd` (rede neural)
       → veredito **agreeing-regime/distribucional**, não exato.
-- [ ] *Torch/pesados*: `dfr_aedd`→`DfrAedd` (autoencoder), `dfr_studd`→`DfrStudd`
+- [ ] *Torch/pesados*: `dfr_aedd`→`dfr_aedd` (autoencoder), `dfr_studd`→`dfr_studd`
       (teacher/student) → fixar seed torch + comparar decisão/regime.
 - [ ] *Adaptação*: `DriftWorkflow`/`AdpRetrain`/`AdpRecurrent` → invariante = **índices de evento**
       (retrain/recur) sobre stream congelado.

@@ -47,7 +47,7 @@ plt.show()
 
 ```python
 # Instantiate KSWIN with explicit window parameters.
-model = ph.DfrKswin(target_feat="serie", window_size=100, stat_size=20, alpha=1e-4)
+model = ph.dfr_kswin(target_feat="serie", window_size=100, stat_size=20, alpha=1e-4)
 ```
 
 ```python

@@ -42,7 +42,7 @@ for feature in features:
     plt.show()
 
 # Instantiate the AEDD detector.
-drifter = ph.DfrAedd(
+drifter = ph.dfr_aedd(
     encoding_size=1,
     ae_class=AutoencEd,
     ae_params={"random_state": seed},
@@ -52,7 +52,7 @@ drifter = ph.DfrAedd(
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the AEDD detector
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models
@@ -117,7 +117,7 @@ for feature in features:
     plt.show()
 
 # Instantiate the AEDD detector.
-drifter = ph.DfrAedd(
+drifter = ph.dfr_aedd(
     encoding_size=1,
     ae_class=AutoencEd,
     ae_params={"random_state": seed},
@@ -127,7 +127,7 @@ drifter = ph.DfrAedd(
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the AEDD detector
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models

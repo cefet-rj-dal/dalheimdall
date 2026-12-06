@@ -26,14 +26,14 @@ from ..utils import (
 )
 
 __all__ = [
-    "DfrIndid",
-    "DfrMcd",
-    "DfrPadd",
-    "DfrWwAggr",
     "cpd_calibrate",
     "cpd_ensemble",
     "cpd_ensemble_fit",
     "cpd_scores",
+    "dfr_indid",
+    "dfr_mcd",
+    "dfr_padd",
+    "dfr_wwaggr",
     "indid",
     "indid_predict",
     "ts2vec",
@@ -90,7 +90,7 @@ def _padd_ttest(a: np.ndarray, b: np.ndarray) -> np.ndarray:
     return 2.0 * scipy_stats.t.cdf(-np.abs(stat), df=2 * n - 2)
 
 
-class DfrPadd(MvDistBased):
+class dfr_padd(MvDistBased):
     """Parallel Activations Drift Detector (PADD) using an untrained random network.
 
     Processes the stream in fixed-size chunks of ``chunk_size`` observations,
@@ -176,7 +176,7 @@ class DfrPadd(MvDistBased):
         if state["features"] is None:
             state["features"] = cols
         elif cols != state["features"]:
-            raise ValueError("DfrPadd: monitored features changed during the stream")
+            raise ValueError("dfr_padd: monitored features changed during the stream")
         vals = [row[c] for c in cols]
         if any(math.isnan(v) for v in vals):
             return False
@@ -216,13 +216,13 @@ class DfrPadd(MvDistBased):
             self.drifted = True
         return drift
 
-    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> DfrPadd:
+    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> dfr_padd:
         if not isinstance(data, pd.DataFrame):
             arr = np.asarray(data)
             data = pd.DataFrame({"V1": arr.ravel()}) if arr.ndim == 1 else pd.DataFrame(arr)
         return fit_row_stream(self, data)
 
-    def reset_state(self) -> DfrPadd:
+    def reset_state(self) -> dfr_padd:
         self.drifted = False
         self.state = {"features": None, "buffer": [], "past": None}
         self.last_drifter_output = None
@@ -318,7 +318,7 @@ def _mcd_penalty(params: dict[str, np.ndarray], x: np.ndarray, cache: dict[str, 
     }
 
 
-class DfrMcd(MvDistBased):
+class dfr_mcd(MvDistBased):
     """Maximum Concept Discrepancy (MCD-DD) contrastive set-encoder drift detector.
 
     Splits a sliding window of ``window_size`` observations into ``n_sub``
@@ -398,11 +398,11 @@ class DfrMcd(MvDistBased):
         self._window_size = check_positive_integer(window_size, "window_size", min_value=2)
         self._n_sub = check_positive_integer(n_sub, "n_sub", min_value=2)
         if self._window_size % self._n_sub != 0:
-            raise ValueError("DfrMcd: window_size must be a multiple of n_sub")
+            raise ValueError("dfr_mcd: window_size must be a multiple of n_sub")
         self._m = check_positive_integer(m, "m", min_value=1)
         self._k = check_positive_integer(k, "k", min_value=2)
         if self._k % 2 != 0:
-            raise ValueError("DfrMcd: k must be even")
+            raise ValueError("dfr_mcd: k must be even")
         self._hidden = check_positive_integer(hidden_size, "hidden_size", min_value=1)
         self._output = check_positive_integer(output_size, "output_size", min_value=1)
         self._eps_small = check_number(eps_small, "eps_small", min_value=0.0)
@@ -510,7 +510,7 @@ class DfrMcd(MvDistBased):
         if state["features"] is None:
             state["features"] = cols
         elif cols != state["features"]:
-            raise ValueError("DfrMcd: monitored features changed during the stream")
+            raise ValueError("dfr_mcd: monitored features changed during the stream")
         state["n"] += 1
         vals = [row[c] for c in cols]
         if any(math.isnan(v) for v in vals):
@@ -540,13 +540,13 @@ class DfrMcd(MvDistBased):
             self.drifted = True
         return drift
 
-    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> DfrMcd:
+    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> dfr_mcd:
         if not isinstance(data, pd.DataFrame):
             arr = np.asarray(data)
             data = pd.DataFrame({"V1": arr.ravel()}) if arr.ndim == 1 else pd.DataFrame(arr)
         return fit_row_stream(self, data)
 
-    def reset_state(self) -> DfrMcd:
+    def reset_state(self) -> dfr_mcd:
         self.drifted = False
         self.net = None
         self.threshold = None
@@ -840,7 +840,7 @@ def _reference_standardize(state: dict[str, Any], arr: np.ndarray, reference_siz
     return (arr - mean) / std
 
 
-class DfrIndid(MvDistBased):
+class dfr_indid(MvDistBased):
     """InDiD online stream drift detector backed by a trained InDiD LSTM.
 
     Feeds stream observations one by one into a trained ``indid`` recurrent
@@ -910,7 +910,7 @@ class DfrIndid(MvDistBased):
         row = select_features(value, target_feat=self.target_feat)
         arr = np.array(list(row.values()), dtype=float)
         if arr.size != self.model["dim"]:
-            raise ValueError(f"DfrIndid: expected {self.model['dim']} feature(s), got {arr.size}")
+            raise ValueError(f"dfr_indid: expected {self.model['dim']} feature(s), got {arr.size}")
         self.last_drifter_output = math.nan
         if np.isnan(arr).any():
             return False
@@ -938,13 +938,13 @@ class DfrIndid(MvDistBased):
             self.drifted = True
         return drift
 
-    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> DfrIndid:
+    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> dfr_indid:
         if not isinstance(data, pd.DataFrame):
             arr = np.asarray(data)
             data = pd.DataFrame({"V1": arr.ravel()}) if arr.ndim == 1 else pd.DataFrame(arr)
         return fit_row_stream(self, data, output_names=["probability"])
 
-    def reset_state(self) -> DfrIndid:
+    def reset_state(self) -> dfr_indid:
         self.drifted = False
         self.state = {"h": None, "c": None, "fresh": True, "steps": 0, "reference": []}
         self.last_drifter_output = None
@@ -1242,7 +1242,7 @@ def cpd_ensemble(members: Sequence[dict[str, Any]]) -> dict[str, Any]:
 
     Validates that all member models share the same input feature dimension
     and packages them into a ``cpd_ensemble`` dictionary suitable for
-    ``cpd_scores``, ``cpd_calibrate``, ``wwaggr``, and ``DfrWwAggr``.
+    ``cpd_scores``, ``cpd_calibrate``, ``wwaggr``, and ``dfr_wwaggr``.
 
     Parameters:
         members: Non-empty sequence of trained (or calibrated) CPD model
@@ -1459,7 +1459,7 @@ def wwaggr(
     return out[0] if single else out
 
 
-class DfrWwAggr(MvDistBased):
+class dfr_wwaggr(MvDistBased):
     """WWAggr online ensemble change-point drift detector.
 
     Monitors a multivariate stream online using a ``cpd_ensemble`` (preferably
@@ -1539,7 +1539,7 @@ class DfrWwAggr(MvDistBased):
     ) -> None:
         super().__init__(target_feat=target_feat)
         if ensemble.get("type") != "cpd_ensemble":
-            raise TypeError("DfrWwAggr: ensemble must be a cpd_ensemble")
+            raise TypeError("dfr_wwaggr: ensemble must be a cpd_ensemble")
         self.ensemble = ensemble
         self._threshold = check_number(threshold, "threshold")
         self._method = method
@@ -1589,7 +1589,7 @@ class DfrWwAggr(MvDistBased):
         row = select_features(value, target_feat=self.target_feat)
         arr = np.array(list(row.values()), dtype=float)
         if arr.size != self.ensemble["dim"]:
-            raise ValueError(f"DfrWwAggr: expected {self.ensemble['dim']} feature(s), got {arr.size}")
+            raise ValueError(f"dfr_wwaggr: expected {self.ensemble['dim']} feature(s), got {arr.size}")
         self.last_drifter_output = {"score": math.nan, "drift": 0.0}
         if np.isnan(arr).any():
             return False
@@ -1637,13 +1637,13 @@ class DfrWwAggr(MvDistBased):
         self.last_drifter_output = {"score": score, "drift": 1.0 if drift else 0.0}
         return drift
 
-    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> DfrWwAggr:
+    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> dfr_wwaggr:
         if not isinstance(data, pd.DataFrame):
             arr = np.asarray(data)
             data = pd.DataFrame({"V1": arr.ravel()}) if arr.ndim == 1 else pd.DataFrame(arr)
         return fit_row_stream(self, data, output_names=["score", "drift"])
 
-    def reset_state(self) -> DfrWwAggr:
+    def reset_state(self) -> dfr_wwaggr:
         self.drifted = False
         self.state = {
             "members": [None] * len(self.ensemble["members"]),

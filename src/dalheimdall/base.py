@@ -22,15 +22,15 @@ from .utils import (
 )
 
 __all__ = [
-    "DfrInactive",
-    "DfrCrisp",
-    "DfrPassive",
     "DistBased",
     "DriftWorkflow",
     "Drifter",
     "Dummy",
     "ErrorBased",
     "MvDistBased",
+    "dfr_crisp",
+    "dfr_inactive",
+    "dfr_passive",
     "drift_step",
 ]
 
@@ -95,7 +95,7 @@ class Dummy(Drifter):
     """
 
 
-class DfrInactive(Dummy):
+class dfr_inactive(Dummy):
     """Inactive dummy detector that never reports a drift.
 
     Useful as a lower baseline when evaluating adaptation strategies.
@@ -108,19 +108,19 @@ class DfrInactive(Dummy):
         self.last_drifter_output = None
         return False
 
-    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> DfrInactive:
+    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> dfr_inactive:
         if isinstance(data, pd.DataFrame) or (isinstance(data, np.ndarray) and data.ndim == 2):
             return fit_row_stream(self, data)
         return fit_vector_stream(self, data)
 
-    def reset_state(self) -> DfrInactive:
+    def reset_state(self) -> dfr_inactive:
         self.drifted = False
         self.last_drifter_output = None
         self.drifter_output = None
         return self
 
 
-class DfrPassive(Dummy):
+class dfr_passive(Dummy):
     """Passive dummy detector that always reports a drift.
 
     Useful as an upper baseline that forces model retraining on every batch.
@@ -134,12 +134,12 @@ class DfrPassive(Dummy):
         self.drifted = True
         return True
 
-    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> DfrPassive:
+    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> dfr_passive:
         if isinstance(data, pd.DataFrame) or (isinstance(data, np.ndarray) and data.ndim == 2):
             return fit_row_stream(self, data)
         return fit_vector_stream(self, data)
 
-    def reset_state(self) -> DfrPassive:
+    def reset_state(self) -> dfr_passive:
         self.drifted = False
         self.last_drifter_output = None
         self.drifter_output = None
@@ -220,7 +220,7 @@ class MvDistBased(Drifter):
         self.target_feat: list[str] | None = check_target_feat(target_feat, multiple=True)
 
 
-class DfrCrisp(Drifter):
+class dfr_crisp(Drifter):
     """Combines multiple distribution-based detectors into a single decision.
 
     Supports three combination rules:
@@ -233,7 +233,7 @@ class DfrCrisp(Drifter):
       half the number of detectors.
 
     Porting:
-        Mirrors ``ac_drifter.R`` (``dfr_multi_criteria``, renamed ``DfrCrisp`` here). Fidelity: exact.
+        Mirrors ``ac_drifter.R`` (``dfr_crisp``). Fidelity: exact.
     """
 
     def __init__(
@@ -325,10 +325,10 @@ class DfrCrisp(Drifter):
 
         return has_drift
 
-    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> DfrCrisp:
+    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> dfr_crisp:
         return fit_row_stream(self, data, output_names=list(self.drifter_list.keys()))
 
-    def reset_state(self) -> DfrCrisp:
+    def reset_state(self) -> dfr_crisp:
         self._init_runtime_state()
         return self
 

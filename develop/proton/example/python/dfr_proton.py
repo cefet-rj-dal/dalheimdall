@@ -23,7 +23,7 @@ stream = pd.concat([
 ], ignore_index=True)
 
 # Fit PROTON over the embedding + probability stream.
-detector = ph.DfrProton(
+detector = ph.dfr_proton(
     embedding_cols=["e1", "e2", "e3"],
     prob_cols=["p1", "p2"],
 )
@@ -36,7 +36,7 @@ plt.figure(figsize=(8, 4))
 plt.plot(np.arange(len(out)), out["score"])
 plt.xlabel("Observation")
 plt.ylabel("PROTON OOD score")
-plt.title("DfrProton fused OOD score")
+plt.title("dfr_proton fused OOD score")
 plt.axvline(100, color="blue", linestyle="--")
 plt.show()
 

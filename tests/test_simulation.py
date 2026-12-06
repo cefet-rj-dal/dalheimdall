@@ -41,9 +41,9 @@ def _manual_detection(detector, stream):
 
 def test_stream_detection_matches_manual_univariate():
     serie = hd.datasets.st_drift_examples(seed=1)["uv_virtual_drift"]["serie"].to_numpy()
-    manual = _manual_detection(hd.DfrAdwin(target_feat="serie", delta=0.002), serie)
+    manual = _manual_detection(hd.dfr_adwin(target_feat="serie", delta=0.002), serie)
 
-    sim = hd.StreamDetection(hd.DfrAdwin(target_feat="serie", delta=0.002)).fit(serie)
+    sim = hd.StreamDetection(hd.dfr_adwin(target_feat="serie", delta=0.002)).fit(serie)
 
     assert sim.drifts == manual
     assert len(manual) > 0  # the fixture has known drift points
@@ -55,11 +55,11 @@ def test_stream_detection_matches_manual_error_based():
         [(rng.random(150) < 0.05).astype(int), (rng.random(150) < 0.40).astype(int)]
     )
     manual = _manual_detection(
-        hd.DfrDdm(min_instances=30, warning_level=2.0, out_control_level=3.0), errors
+        hd.dfr_ddm(min_instances=30, warning_level=2.0, out_control_level=3.0), errors
     )
 
     sim = hd.StreamDetection(
-        hd.DfrDdm(min_instances=30, warning_level=2.0, out_control_level=3.0)
+        hd.dfr_ddm(min_instances=30, warning_level=2.0, out_control_level=3.0)
     ).fit(errors)
 
     assert sim.drifts == manual
@@ -70,7 +70,7 @@ def test_stream_detection_events_frame():
     errors = np.concatenate(
         [(rng.random(150) < 0.05).astype(int), (rng.random(150) < 0.40).astype(int)]
     )
-    sim = hd.StreamDetection(hd.DfrDdm(min_instances=30)).fit(errors)
+    sim = hd.StreamDetection(hd.dfr_ddm(min_instances=30)).fit(errors)
 
     assert list(sim.events.columns) == ["idx", "event", "type"]
     assert len(sim.events) == len(errors)
@@ -83,8 +83,8 @@ def test_stream_detection_events_frame():
 
 def test_stream_detection_accepts_series():
     serie = hd.datasets.st_drift_examples(seed=1)["uv_virtual_drift"]["serie"]
-    from_series = hd.StreamDetection(hd.DfrAdwin(target_feat="serie")).fit(serie)
-    from_array = hd.StreamDetection(hd.DfrAdwin(target_feat="serie")).fit(serie.to_numpy())
+    from_series = hd.StreamDetection(hd.dfr_adwin(target_feat="serie")).fit(serie)
+    from_array = hd.StreamDetection(hd.dfr_adwin(target_feat="serie")).fit(serie.to_numpy())
     assert from_series.drifts == from_array.drifts
 
 
@@ -93,7 +93,7 @@ def test_stream_detection_reset_on_drift_false_is_sticky():
     errors = np.concatenate(
         [(rng.random(150) < 0.05).astype(int), (rng.random(150) < 0.40).astype(int)]
     )
-    sim = hd.StreamDetection(hd.DfrDdm(min_instances=30), reset_on_drift=False).fit(errors)
+    sim = hd.StreamDetection(hd.dfr_ddm(min_instances=30), reset_on_drift=False).fit(errors)
     # Without reset, the detector stays drifted after its first alarm.
     assert sim.detector.drifted is True
     assert len(sim.drifts) >= 1
@@ -101,7 +101,7 @@ def test_stream_detection_reset_on_drift_false_is_sticky():
 
 def test_stream_detection_empty_stream_raises():
     with pytest.raises(ValueError, match="at least one observation"):
-        hd.StreamDetection(hd.DfrAdwin(target_feat="x")).fit(np.array([]))
+        hd.StreamDetection(hd.dfr_adwin(target_feat="x")).fit(np.array([]))
 
 
 def test_stream_detection_multivariate_rows():
@@ -110,7 +110,7 @@ def test_stream_detection_multivariate_rows():
     part2 = pd.DataFrame(rng.normal([0.0, 2.0, 0.0], 0.2, size=(60, 3)), columns=["x1", "x2", "x3"])
     stream = pd.concat([part1, part2], ignore_index=True)
 
-    sim = hd.StreamDetection(hd.DfrCosine(n_reference=40, window_size=10, threshold=0.5)).fit(stream)
+    sim = hd.StreamDetection(hd.dfr_cosine(n_reference=40, window_size=10, threshold=0.5)).fit(stream)
 
     assert len(sim.events) == len(stream)
     assert isinstance(sim.drifts, list)
@@ -127,7 +127,7 @@ def test_stream_prediction_matches_manual_drift_sequence():
             out.append(int(wf.drifted))
         return out
 
-    for mk in (lambda: hd.DfrDdm(min_instances=20), hd.DfrPassive, hd.DfrInactive):
+    for mk in (lambda: hd.dfr_ddm(min_instances=20), hd.dfr_passive, hd.dfr_inactive):
         expected = manual(mk())
         sim = hd.StreamPrediction(
             _make_retrain(mk()), features=["x1", "x2"], target="y", batch_size=40
@@ -137,7 +137,7 @@ def test_stream_prediction_matches_manual_drift_sequence():
 
 def test_stream_prediction_summary_and_results():
     sim = hd.StreamPrediction(
-        _make_retrain(hd.DfrDdm(min_instances=20)),
+        _make_retrain(hd.dfr_ddm(min_instances=20)),
         features=["x1", "x2"],
         target="y",
         batch_size=40,
@@ -154,7 +154,7 @@ def test_stream_prediction_summary_and_results():
 
 def test_stream_prediction_metrics_false_skips_scoring():
     sim = hd.StreamPrediction(
-        _make_retrain(hd.DfrPassive()),
+        _make_retrain(hd.dfr_passive()),
         features=["x1", "x2"],
         target="y",
         batch_size=40,
@@ -169,7 +169,7 @@ def test_stream_prediction_metrics_false_skips_scoring():
 def test_stream_prediction_drops_trailing_partial_batch():
     df = _op_df().iloc[:230]  # 230 rows, batch_size 40 -> 5 full batches, 30 dropped
     sim = hd.StreamPrediction(
-        _make_retrain(hd.DfrInactive()), features=["x1", "x2"], target="y", batch_size=40
+        _make_retrain(hd.dfr_inactive()), features=["x1", "x2"], target="y", batch_size=40
     ).fit(df)
     assert len(sim.results) == 5
 
@@ -177,7 +177,7 @@ def test_stream_prediction_drops_trailing_partial_batch():
 def test_stream_prediction_too_few_rows_raises():
     with pytest.raises(ValueError, match="at least batch_size"):
         hd.StreamPrediction(
-            _make_retrain(hd.DfrInactive()), features=["x1", "x2"], target="y", batch_size=40
+            _make_retrain(hd.dfr_inactive()), features=["x1", "x2"], target="y", batch_size=40
         ).fit(_op_df().iloc[:10])
 
 
@@ -199,7 +199,7 @@ def test_stream_prediction_recurrent_pool_matches_manual():
             method=dal.ClaDtree("y", slevels=["0", "1"], random_state=42),
             train_size=40,
             numerical_cols=["x1", "x2"],
-            detector=hd.DfrAdwin(target_feat="x1", delta=0.002),
+            detector=hd.dfr_adwin(target_feat="x1", delta=0.002),
             memory=hd.MemoryBasic(),
             warmup_size=40,
         )

@@ -45,11 +45,11 @@ def _col(out, name, ref_vals):
 def test_lbdd_is_exact():
     ref = _load()["detectors"]["lbdd"]
     df = _frame()
-    out = ph.DfrLbdd(target_feat="x", window_size=30).fit(df).drifter_output
+    out = ph.dfr_lbdd(target_feat="x", window_size=30).fit(df).drifter_output
     got, exp = _col(out, "levene_p", ref["columns"]["levene_p"])
     np.testing.assert_allclose(got, exp, atol=1e-9, rtol=0, equal_nan=True,
                                err_msg="lbdd: levene_p differs from R")
-    det = ph.DfrLbdd(target_feat="x", window_size=30)
+    det = ph.dfr_lbdd(target_feat="x", window_size=30)
     drift = np.array([bool(det.update_state(df.iloc[[i]])) for i in range(len(df))])
     expected = np.asarray(ref["drift"], dtype=bool)
     assert np.array_equal(drift, expected), (
@@ -63,7 +63,7 @@ def test_lbdd_is_exact():
 def test_mcdd_is_backend():
     ref = _load()["detectors"]["mcdd"]
     df = _frame()
-    out = ph.DfrMcdd(target_feat="x", window_size=30).fit(df).drifter_output
+    out = ph.dfr_mcdd(target_feat="x", window_size=30).fit(df).drifter_output
     # Backend divergence: the window output begins at a slightly different step than R, so the
     # columns are compared only where BOTH sides produced a value (the overlap).
     # Where both compute it, the per-window Shapiro p-values agree to float precision ...
@@ -77,6 +77,6 @@ def test_mcdd_is_backend():
     m = ~(np.isnan(got) | np.isnan(exp))
     assert np.max(np.abs(got[m] - exp[m])) < 5e-3, "mcdd: comparison_p drifted beyond the benign bound"
     # the exact drift step is NOT asserted (backend divergence); both sides must still detect drift
-    det = ph.DfrMcdd(target_feat="x", window_size=30)
+    det = ph.dfr_mcdd(target_feat="x", window_size=30)
     drift = np.array([bool(det.update_state(df.iloc[[i]])) for i in range(len(df))])
     assert bool(drift.any()) is True and bool(ref["drifted"]) is True

@@ -1,6 +1,6 @@
 # Student-Teacher Unsupervised Drift Detection (STUDD) Example
 
-`DfrStudd` trains a teacher classifier on an initial labelled window and a student classifier that imitates the teacher's predictions. During monitoring, it uses no labels: each observation is classified by both models, and Page-Hinkley monitors the stream of disagreements between them. When the inputs move to a region where the two models disagree, an alarm is raised and the labels of the most recent window are requested to retrain both models. STUDD detects **virtual concept drift** that affects the models' decisions.
+`dfr_studd` trains a teacher classifier on an initial labelled window and a student classifier that imitates the teacher's predictions. During monitoring, it uses no labels: each observation is classified by both models, and Page-Hinkley monitors the stream of disagreements between them. When the inputs move to a region where the two models disagree, an alarm is raised and the labels of the most recent window are requested to retrain both models. STUDD detects **virtual concept drift** that affects the models' decisions.
 
 **Reference:** Cerqueira, V., Gomes, H. M., Bifet, A., and Torgo, L. (2023). *STUDD: A student-teacher method for unsupervised concept drift detection*. Machine Learning, 112, 4351-4378. <doi:10.1007/s10994-022-06188-7>
 
@@ -56,10 +56,10 @@ for feature in features:
 # Instantiate the STUDD detector.
 # Train an SVM teacher and a k-NN student on the first 150 rows, and monitor their
 # disagreements with Page-Hinkley.
-model = ph.DfrStudd(
+model = ph.dfr_studd(
     dal.ClaSvm("target", ["no", "yes"]),
     student=dal.ClaKnn("target", ["no", "yes"], k=5),
-    detector=ph.DfrPageHinkley(min_instances=10, delta=0.001, threshold=4),
+    detector=ph.dfr_page_hinkley(min_instances=10, delta=0.001, threshold=4),
     window_size=150,
     seed=seed,
 )
@@ -110,10 +110,10 @@ for feature in features:
 # Instantiate the STUDD detector.
 # Train an SVM teacher and a k-NN student on the first 150 rows, and monitor their
 # disagreements with Page-Hinkley.
-model = ph.DfrStudd(
+model = ph.dfr_studd(
     dal.ClaSvm("target", ["no", "yes"]),
     student=dal.ClaKnn("target", ["no", "yes"], k=5),
-    detector=ph.DfrPageHinkley(min_instances=10, delta=0.001, threshold=4),
+    detector=ph.dfr_page_hinkley(min_instances=10, delta=0.001, threshold=4),
     window_size=150,
     seed=seed,
 )

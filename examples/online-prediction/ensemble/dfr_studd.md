@@ -1,6 +1,6 @@
 # Student-Teacher Unsupervised Drift Detection (STUDD) Example
 
-`DfrStudd` trains a teacher classifier on an initial labelled window and a student classifier that imitates the teacher's predictions. During monitoring, it uses no labels: each observation is classified by both models, and Page-Hinkley monitors the stream of disagreements between them. When the inputs move to a region where the two models disagree, an alarm is raised and the labels of the most recent window are used to retrain both models. STUDD detects **virtual concept drift** that affects the models' decisions. Wrapped in `AdpRetrain`, each drift also discards the old training data and the classifier is retrained on the new concept.
+`dfr_studd` trains a teacher classifier on an initial labelled window and a student classifier that imitates the teacher's predictions. During monitoring, it uses no labels: each observation is classified by both models, and Page-Hinkley monitors the stream of disagreements between them. When the inputs move to a region where the two models disagree, an alarm is raised and the labels of the most recent window are used to retrain both models. STUDD detects **virtual concept drift** that affects the models' decisions. Wrapped in `AdpRetrain`, each drift also discards the old training data and the classifier is retrained on the new concept.
 
 **Reference:** Cerqueira, V., Gomes, H. M., Bifet, A., and Torgo, L. (2023). *STUDD: A student-teacher method for unsupervised concept drift detection*. Machine Learning, 112, 4351-4378. <doi:10.1007/s10994-022-06188-7>
 
@@ -83,17 +83,17 @@ for feature in features:
 # Instantiate the STUDD detector.
 # Train an SVM teacher and a k-NN student on the first 100 monitored rows, and monitor
 # their disagreements with Page-Hinkley.
-drifter = ph.DfrStudd(
+drifter = ph.dfr_studd(
     dal.ClaSvm(target, slevels),
     student=dal.ClaKnn(target, slevels, k=5),
-    detector=ph.DfrPageHinkley(min_instances=10, delta=0.001, threshold=4),
+    detector=ph.dfr_page_hinkley(min_instances=10, delta=0.001, threshold=4),
     window_size=100,
     seed=seed,
 )
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using STUDD
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models
@@ -124,14 +124,14 @@ print(results)
        batch  tp  fp  tn  fn  drifted  accuracy  precision    recall        f1
     0      1   0   0   0   0    False       NaN        NaN       NaN       NaN
     1      2   0   0   0   0    False       NaN        NaN       NaN       NaN
-    2      3  28   3  19   0    False      0.94   0.903226  1.000000  0.949153
-    3      4  27   3  20   0    False      0.94   0.900000  1.000000  0.947368
-    4      5  21   4  25   0    False      0.92   0.840000  1.000000  0.913043
+    2      3  25   3  19   3    False      0.88   0.892857  0.892857  0.892857
+    3      4  25   2  21   2    False      0.92   0.925926  0.925926  0.925926
+    4      5  21   3  26   0    False      0.94   0.875000  1.000000  0.933333
     5      6  25  25   0   0     True      0.50   0.500000  1.000000  0.666667
     6      7   0   0   0   0    False       NaN        NaN       NaN       NaN
-    7      8  24   0  23   3    False      0.94   1.000000  0.888889  0.941176
-    8      9  21   0  23   6    False      0.88   1.000000  0.777778  0.875000
-    9     10  18   1  26   5    False      0.88   0.947368  0.782609  0.857143
+    7      8  20   0  23   7    False      0.86   1.000000  0.740741  0.851064
+    8      9  26   2  21   1    False      0.94   0.928571  0.962963  0.945455
+    9     10  20   4  23   3    False      0.86   0.833333  0.869565  0.851064
 
 
 
@@ -140,7 +140,7 @@ print(results)
 print(f"Precision {sim.summary['precision']} Recall {sim.summary['recall']} F1 {sim.summary['f1']} Accuracy {sim.summary['accuracy']}")
 ```
 
-    Precision 0.82 Recall 0.9213483146067416 F1 0.8677248677248677 Accuracy 0.8571428571428571
+    Precision 0.8059701492537313 Recall 0.9101123595505618 F1 0.8548812664907652 Accuracy 0.8428571428571429
 
 
 
@@ -243,17 +243,17 @@ for feature in features:
 # Instantiate the STUDD detector.
 # Train an SVM teacher and a k-NN student on the first 100 monitored rows, and monitor
 # their disagreements with Page-Hinkley.
-drifter = ph.DfrStudd(
+drifter = ph.dfr_studd(
     dal.ClaSvm(target, slevels),
     student=dal.ClaKnn(target, slevels, k=5),
-    detector=ph.DfrPageHinkley(min_instances=10, delta=0.001, threshold=4),
+    detector=ph.dfr_page_hinkley(min_instances=10, delta=0.001, threshold=4),
     window_size=100,
     seed=seed,
 )
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using STUDD
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models
@@ -284,14 +284,14 @@ print(results)
        batch  tp  fp  tn  fn  drifted  accuracy  precision    recall        f1
     0      1   0   0   0   0    False       NaN        NaN       NaN       NaN
     1      2   0   0   0   0    False       NaN        NaN       NaN       NaN
-    2      3  28   3  19   0    False      0.94   0.903226  1.000000  0.949153
-    3      4  27   3  20   0    False      0.94   0.900000  1.000000  0.947368
-    4      5  21   4  25   0    False      0.92   0.840000  1.000000  0.913043
-    5      6  11  12  13  14    False      0.48   0.478261  0.440000  0.458333
-    6      7  10  18  17   5    False      0.54   0.357143  0.666667  0.465116
-    7      8  18  10  13   9     True      0.62   0.642857  0.666667  0.654545
+    2      3  25   3  19   3    False      0.88   0.892857  0.892857  0.892857
+    3      4  25   2  21   2    False      0.92   0.925926  0.925926  0.925926
+    4      5  21   3  26   0    False      0.94   0.875000  1.000000  0.933333
+    5      6  12  11  14  13    False      0.52   0.521739  0.480000  0.500000
+    6      7  10  20  15   5    False      0.50   0.333333  0.666667  0.444444
+    7      8  14  12  11  13     True      0.50   0.538462  0.518519  0.528302
     8      9   0   0   0   0    False       NaN        NaN       NaN       NaN
-    9     10  17  12  15   6    False      0.64   0.586207  0.739130  0.653846
+    9     10  13  17  10  10    False      0.46   0.433333  0.565217  0.490566
 
 
 
@@ -300,7 +300,7 @@ print(results)
 print(f"Precision {sim.summary['precision']} Recall {sim.summary['recall']} F1 {sim.summary['f1']} Accuracy {sim.summary['accuracy']}")
 ```
 
-    Precision 0.6804123711340206 Recall 0.7951807228915663 F1 0.7333333333333334 Accuracy 0.7257142857142858
+    Precision 0.6382978723404256 Recall 0.7228915662650602 F1 0.6779661016949153 Accuracy 0.6742857142857143
 
 
 
@@ -369,5 +369,5 @@ plt.show()
 print(f"Successfull run at {datetime.now()}")
 ```
 
-    Successfull run at 2026-12-04 07:49:58.955339
+    Successfull run at 2026-12-06 16:41:50.262276
 

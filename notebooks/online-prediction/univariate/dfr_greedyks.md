@@ -1,6 +1,6 @@
 # GreedyKS Online Prediction Example
 
-`DfrGreedyks` monitors the feature `serie1` with an online one-sample Kolmogorov-Smirnov test backed by a constant-memory sketch. In this online prediction workflow, `DfrGreedyks` is plugged into `AdpRetrain` to monitor **virtual concept drift (univariate)** and retrain the classifier whenever a drift is reported.
+`dfr_greedyks` monitors the feature `serie1` with an online one-sample Kolmogorov-Smirnov test backed by a constant-memory sketch. In this online prediction workflow, `dfr_greedyks` is plugged into `AdpRetrain` to monitor **virtual concept drift (univariate)** and retrain the classifier whenever a drift is reported.
 
 **Reference:** Cardoso, D. O., and Galeno, R. (2023). *GreedyKS: Online Kolmogorov-Smirnov test with constant memory*. Journal of Computational Science, 71, 102057. <doi:10.1016/j.jocs.2023.102057>
 
@@ -61,11 +61,11 @@ for feature in features:
 
 ```python
 # Instantiate the GreedyKS detector.
-drifter = ph.DfrGreedyks(cdf="norm", reference_size=100, m=50, alpha=0.05, target_feat="serie1")
+drifter = ph.dfr_greedyks(cdf="norm", reference_size=100, m=50, alpha=0.05, target_feat="serie1")
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the GreedyKS detector
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models
@@ -152,11 +152,11 @@ for feature in features:
 
 ```python
 # Instantiate the GreedyKS detector.
-drifter = ph.DfrGreedyks(cdf="norm", reference_size=100, m=50, alpha=0.05, target_feat="serie1")
+drifter = ph.dfr_greedyks(cdf="norm", reference_size=100, m=50, alpha=0.05, target_feat="serie1")
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the GreedyKS detector
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models

@@ -36,11 +36,11 @@ for feature in features:
     plt.show()
 
 # Instantiate the GreedyKS detector.
-drifter = ph.DfrGreedyks(cdf="norm", reference_size=100, m=50, alpha=0.05, target_feat="serie1")
+drifter = ph.dfr_greedyks(cdf="norm", reference_size=100, m=50, alpha=0.05, target_feat="serie1")
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the GreedyKS detector
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models
@@ -105,11 +105,11 @@ for feature in features:
     plt.show()
 
 # Instantiate the GreedyKS detector.
-drifter = ph.DfrGreedyks(cdf="norm", reference_size=100, m=50, alpha=0.05, target_feat="serie1")
+drifter = ph.dfr_greedyks(cdf="norm", reference_size=100, m=50, alpha=0.05, target_feat="serie1")
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the GreedyKS detector
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models

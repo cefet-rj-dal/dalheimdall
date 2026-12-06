@@ -1,6 +1,6 @@
 # Domino Drift Effect (DDE) Example
 
-`DfrDde` monitors a subset of features in a multivariate stream and uses a correlation-based domino curve to estimate the drift probability of the unmonitored features. Because it monitors input distributions, it targets **virtual concept drift**.
+`dfr_dde` monitors a subset of features in a multivariate stream and uses a correlation-based domino curve to estimate the drift probability of the unmonitored features. Because it monitors input distributions, it targets **virtual concept drift**.
 
 **Reference:** Szűcs, G., and Németh, M. (2025). *Domino drift effect approach for probability estimation of feature drift in high-dimensional data*. Knowledge and Information Systems, 67, 4597-4621. <doi:10.1007/s10115-025-02362-0>
 
@@ -69,7 +69,7 @@ for feature in features:
 ```
 # Instantiate the DDE detector.
 # Compare windows of 50 rows with the Kolmogorov-Smirnov test every 10 rows.
-model = ph.DfrDde(test="ks", window_size=50, monitoring_step=10, seed=1)
+model = ph.dfr_dde(test="ks", window_size=50, monitoring_step=10, seed=1)
 ```
 
 
@@ -149,7 +149,7 @@ for feature in features:
 ```
 # Instantiate the DDE detector.
 # Compare windows of 50 rows with the Kolmogorov-Smirnov test every 10 rows.
-model = ph.DfrDde(test="ks", window_size=50, monitoring_step=10, seed=1)
+model = ph.dfr_dde(test="ks", window_size=50, monitoring_step=10, seed=1)
 ```
 
 

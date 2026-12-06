@@ -41,7 +41,7 @@ plt.show()
 ```python
 # Instantiate the CUSUM detector. A lower threshold (lambda_=10) reacts sooner
 # to the persistent increase in errors.
-model = ph.DfrCusum(lambda_=10)
+model = ph.dfr_cusum(lambda_=10)
 ```
 
 ```python

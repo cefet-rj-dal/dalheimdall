@@ -1,6 +1,6 @@
 # Passive Baseline Example
 
-`DfrPassive` is a dummy detector that reports a drift on every observation. It does not monitor anything; it exists as an upper baseline for adaptation: a model wrapped with it is retrained on every batch, which is what a passive (blind) adaptation strategy does.
+`dfr_passive` is a dummy detector that reports a drift on every observation. It does not monitor anything; it exists as an upper baseline for adaptation: a model wrapped with it is retrained on every batch, which is what a passive (blind) adaptation strategy does.
 
 **Reference:** Gama, J., Žliobaitė, I., Bifet, A., Pechenizkiy, M., and Bouchachia, A. (2014). *A survey on concept drift adaptation*. ACM Computing Surveys, 46(4), 1-37. <doi:10.1145/2523813>
 
@@ -50,7 +50,7 @@ plt.show()
 
 ```
 # Instantiate the passive baseline.
-model = ph.DfrPassive()
+model = ph.dfr_passive()
 ```
 
 

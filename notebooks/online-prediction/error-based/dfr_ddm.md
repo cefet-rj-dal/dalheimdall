@@ -61,11 +61,11 @@ for feature in features:
 
 ```python
 # Instantiate the DDM detector.
-drifter = ph.DfrDdm(min_instances=batch_size, out_control_level=5)
+drifter = ph.dfr_ddm(min_instances=batch_size, out_control_level=5)
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the DDM detector
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models
@@ -152,11 +152,11 @@ for feature in features:
 
 ```python
 # Instantiate the DDM detector.
-drifter = ph.DfrDdm(min_instances=batch_size, out_control_level=5)
+drifter = ph.dfr_ddm(min_instances=batch_size, out_control_level=5)
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the DDM detector
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models

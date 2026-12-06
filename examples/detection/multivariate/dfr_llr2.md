@@ -1,6 +1,6 @@
 # LLR2 (Bayesian Network Log-Likelihood Ratio) Example
 
-`DfrLlr2` fits a semiparametric Bayesian network (`spbn()`) on an initial baseline and applies a chi-square test to the per-node log-likelihood ratio between a sliding window and a reference window. It detects **virtual concept drift** in multivariate streams, including changes in feature dependencies.
+`dfr_llr2` fits a semiparametric Bayesian network (`spbn()`) on an initial baseline and applies a chi-square test to the per-node log-likelihood ratio between a sliding window and a reference window. It detects **virtual concept drift** in multivariate streams, including changes in feature dependencies.
 
 **Reference:** Sojo, L., Bielza, C., and Larrañaga, P. (2027). *LLR2: Unsupervised concept drift detection with semiparametric Bayesian networks*. Expert Systems with Applications.
 
@@ -69,7 +69,7 @@ for feature in features:
 ```
 # Instantiate the LLR2 detector.
 # Fit the Bayesian network on the first 200 rows; test windows of 25 rows every 10 rows.
-model = ph.DfrLlr2(n_baseline=200, window_size=25, step=10)
+model = ph.dfr_llr2(n_baseline=200, window_size=25, step=10)
 ```
 
 
@@ -149,7 +149,7 @@ for feature in features:
 ```
 # Instantiate the LLR2 detector.
 # Fit the Bayesian network on the first 200 rows; test windows of 25 rows every 10 rows.
-model = ph.DfrLlr2(n_baseline=200, window_size=25, step=10)
+model = ph.dfr_llr2(n_baseline=200, window_size=25, step=10)
 ```
 
 

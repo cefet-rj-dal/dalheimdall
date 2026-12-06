@@ -48,7 +48,7 @@ print("Reference average direction:", mean_direction(original[:200]).round(2))
 plot_directions(original)
 
 # Cosine scores of the original stream: they stay near zero, before and after the drift.
-scores = ph.DfrCosine(n_reference=200, window_size=50, threshold=0.9).fit(original).drifter_output["score"]
+scores = ph.dfr_cosine(n_reference=200, window_size=50, threshold=0.9).fit(original).drifter_output["score"]
 plt.figure(figsize=(8, 4))
 plt.scatter(np.arange(len(scores)), scores, s=10, facecolors="none", edgecolors="black")
 plt.axhline(0.9, color="black", linestyle=":")
@@ -64,7 +64,7 @@ print("Reference average direction:", mean_direction(shifted[:200]).round(2))
 plot_directions(shifted)
 
 # Cosine scores of the shifted stream: close to 1 before the drift and lower after it.
-scores = ph.DfrCosine(n_reference=200, window_size=50, threshold=0.9).fit(shifted).drifter_output["score"]
+scores = ph.dfr_cosine(n_reference=200, window_size=50, threshold=0.9).fit(shifted).drifter_output["score"]
 plt.figure(figsize=(8, 4))
 plt.scatter(np.arange(len(scores)), scores, s=10, facecolors="none", edgecolors="black")
 plt.axhline(0.9, color="black", linestyle=":")
@@ -85,7 +85,7 @@ for feature in features:
 
 # Instantiate the Cosine detector.
 # Use the first 200 rows as reference and average the scores over windows of 50 rows.
-model = ph.DfrCosine(n_reference=200, window_size=50, threshold=0.9)
+model = ph.dfr_cosine(n_reference=200, window_size=50, threshold=0.9)
 
 # Process the stream sequentially and store the drift alarms.
 sim = ph.StreamDetection(model).fit(data[features])
@@ -116,7 +116,7 @@ for feature in features:
 
 # Instantiate the Cosine detector.
 # Use the first 200 rows as reference and average the scores over windows of 50 rows.
-model = ph.DfrCosine(n_reference=200, window_size=50, threshold=0.9)
+model = ph.dfr_cosine(n_reference=200, window_size=50, threshold=0.9)
 
 # Process the stream sequentially and store the drift alarms.
 sim = ph.StreamDetection(model).fit(data[features])

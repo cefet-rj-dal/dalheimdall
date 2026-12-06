@@ -155,3 +155,23 @@ construído sobre **pydaltoolbox** e preservando a **Experiment Line** (`fit`/`u
   `pyproject.toml`, `__init__.py`, teste de versão); R `1.5.707 → 1.5.717` (`DESCRIPTION`, `NEWS.md`).
 - **Nota de ambiente:** `Rscript` via Git Bash dá segfault (reticulate sob MSYS2); rodar R via
   PowerShell. Render de exemplos R em processos separados por arquivo (robusto).
+
+## Renomeação dos detectores para `dfr_<método>` (2026-12-06)
+- Todas as classes de detectores passam a ter o mesmo nome do R: `DfrDdm` → `dfr_ddm`,
+  `DfrPageHinkley` → `dfr_page_hinkley`, `DfrWwAggr` → `dfr_wwaggr`, `DfrCrisp` → `dfr_crisp`,
+  `DfrFedd` → `dfr_fedd`, etc. (33 classes). Sem aliases para os nomes antigos.
+- Propagado em `src/`, `tests/`, `notebooks/`, `examples/` (`.md` e `.py`), `README.md` e
+  `develop/`. No R, `dfr_multi_criteria()`/`dfr_ensemble()` viraram `dfr_crisp()`/`dfr_fedd()`;
+  notas de porting atualizadas. `dfr_studd.drifter_input` agora espelha
+  `drifter_input.dfr_studd` do R.
+
+## Dados e classificador idênticos entre R e Python (2026-12-06)
+- `st_drift_examples` ganhou `mv_recurrent_drift` (A→B→A, 900 linhas), antes gerado dentro do
+  exemplo de concept-management, que agora o carrega. Os 8 datasets foram exportados para o
+  heimdall (`data-gen/st_drift_examples/*.csv` → `data/st_drift_examples.RData`), então os dois
+  pacotes têm dados idênticos.
+- Exemplos de online-prediction trocam `ClaDtree` (sklearn vs `tree::tree`) por `ClaKnn(k=1)`, cujas
+  previsões são idênticas nos dois lados (o `cla_knn` do R ignora `k` e sempre usa 1-NN).
+- Comparação de saídas: 55 de 65 exemplos idênticos (antes 12). Os 10 restantes dependem de
+  componentes aleatórios (treino de STUDD, InDiD, MCD-DD, AEDD; simulação do MMQT; pesos do PADD)
+  e, no concept-management, do Naive Bayes.

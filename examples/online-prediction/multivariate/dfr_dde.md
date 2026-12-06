@@ -1,6 +1,6 @@
 # Domino Drift Effect (DDE) Online Prediction Example
 
-`DfrDde` monitors a subset of features and estimates drift probabilities on correlated unmonitored features. In this online prediction workflow, `DfrDde` is plugged into `AdpRetrain` to monitor **virtual concept drift (multivariate)** and retrain the classifier whenever a drift is reported.
+`dfr_dde` monitors a subset of features and estimates drift probabilities on correlated unmonitored features. In this online prediction workflow, `dfr_dde` is plugged into `AdpRetrain` to monitor **virtual concept drift (multivariate)** and retrain the classifier whenever a drift is reported.
 
 **Reference:** Szűcs, G., and Németh, M. (2025). *Domino drift effect approach for probability estimation of feature drift in high-dimensional data*. KAIS, 67, 4597-4621. <doi:10.1007/s10115-025-02362-0>
 
@@ -80,11 +80,11 @@ for feature in features:
 ```
 # Instantiate the DDE detector.
 # Monitor serie1 and estimate the drift probability of the correlated serie2.
-drifter = ph.DfrDde(monitored=["serie1"], test="ks", threshold=0.05, window_size=100, monitoring_step=25)
+drifter = ph.dfr_dde(monitored=["serie1"], test="ks", threshold=0.05, window_size=100, monitoring_step=25)
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the DDE detector
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models
@@ -115,14 +115,14 @@ print(results)
        batch  tp  fp  tn  fn  drifted  accuracy  precision    recall        f1
     0      1   0   0   0   0    False       NaN        NaN       NaN       NaN
     1      2   0   0   0   0    False       NaN        NaN       NaN       NaN
-    2      3  28   3  19   0    False      0.94   0.903226  1.000000  0.949153
-    3      4  27   3  20   0    False      0.94   0.900000  1.000000  0.947368
-    4      5  21   4  25   0    False      0.92   0.840000  1.000000  0.913043
+    2      3  25   3  19   3    False      0.88   0.892857  0.892857  0.892857
+    3      4  25   2  21   2    False      0.92   0.925926  0.925926  0.925926
+    4      5  21   3  26   0    False      0.94   0.875000  1.000000  0.933333
     5      6  25  25   0   0    False      0.50   0.500000  1.000000  0.666667
     6      7  15  35   0   0     True      0.30   0.300000  1.000000  0.461538
     7      8   0   0   0   0    False       NaN        NaN       NaN       NaN
-    8      9  25   2  21   2    False      0.92   0.925926  0.925926  0.925926
-    9     10  23   4  23   0    False      0.92   0.851852  1.000000  0.920000
+    8      9  25   3  20   2    False      0.90   0.892857  0.925926  0.909091
+    9     10  19   5  22   4    False      0.82   0.791667  0.826087  0.808511
 
 
 
@@ -131,7 +131,7 @@ print(results)
 print(f"Precision {sim.summary['precision']} Recall {sim.summary['recall']} F1 {sim.summary['f1']} Accuracy {sim.summary['accuracy']}")
 ```
 
-    Precision 0.6833333333333333 Recall 0.9879518072289156 F1 0.8078817733990148 Accuracy 0.7771428571428571
+    Precision 0.670995670995671 Recall 0.9337349397590361 F1 0.7808564231738034 Accuracy 0.7514285714285714
 
 
 
@@ -233,11 +233,11 @@ for feature in features:
 ```
 # Instantiate the DDE detector.
 # Monitor serie1 and estimate the drift probability of the correlated serie2.
-drifter = ph.DfrDde(monitored=["serie1"], test="ks", threshold=0.05, window_size=100, monitoring_step=25)
+drifter = ph.dfr_dde(monitored=["serie1"], test="ks", threshold=0.05, window_size=100, monitoring_step=25)
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the DDE detector
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models
@@ -268,14 +268,14 @@ print(results)
        batch  tp  fp  tn  fn  drifted  accuracy  precision    recall        f1
     0      1   0   0   0   0    False       NaN        NaN       NaN       NaN
     1      2   0   0   0   0    False       NaN        NaN       NaN       NaN
-    2      3  28   3  19   0    False      0.94   0.903226  1.000000  0.949153
-    3      4  27   3  20   0    False      0.94   0.900000  1.000000  0.947368
-    4      5  21   4  25   0    False      0.92   0.840000  1.000000  0.913043
-    5      6  11  12  13  14    False      0.48   0.478261  0.440000  0.458333
-    6      7  10  18  17   5     True      0.54   0.357143  0.666667  0.465116
+    2      3  25   3  19   3    False      0.88   0.892857  0.892857  0.892857
+    3      4  25   2  21   2    False      0.92   0.925926  0.925926  0.925926
+    4      5  21   3  26   0    False      0.94   0.875000  1.000000  0.933333
+    5      6  12  11  14  13    False      0.52   0.521739  0.480000  0.500000
+    6      7  10  20  15   5     True      0.50   0.333333  0.666667  0.444444
     7      8   0   0   0   0    False       NaN        NaN       NaN       NaN
-    8      9  12   8  15  15    False      0.54   0.600000  0.444444  0.510638
-    9     10   6  10  17  17    False      0.46   0.375000  0.260870  0.307692
+    8      9  11  17   6  16    False      0.34   0.392857  0.407407  0.400000
+    9     10  12  11  16  11    False      0.56   0.521739  0.521739  0.521739
 
 
 
@@ -284,7 +284,7 @@ print(results)
 print(f"Precision {sim.summary['precision']} Recall {sim.summary['recall']} F1 {sim.summary['f1']} Accuracy {sim.summary['accuracy']}")
 ```
 
-    Precision 0.6647398843930635 Recall 0.6927710843373494 F1 0.6784660766961652 Accuracy 0.6885714285714286
+    Precision 0.6338797814207651 Recall 0.6987951807228916 F1 0.664756446991404 Accuracy 0.6657142857142857
 
 
 
@@ -353,5 +353,5 @@ plt.show()
 print(f"Successfull run at {datetime.now()}")
 ```
 
-    Successfull run at 2026-12-04 07:50:12.508561
+    Successfull run at 2026-12-06 16:42:58.268758
 

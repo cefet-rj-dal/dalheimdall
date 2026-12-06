@@ -1,6 +1,6 @@
 # EI-kMeans Example
 
-`DfrEikmeans` partitions the feature space using equal-intensity k-means clusters learned on an initial training window and tests each subsequent window against the reference histogram with Pearson's chi-square test. It detects **virtual concept drift** in multivariate streams.
+`dfr_eikmeans` partitions the feature space using equal-intensity k-means clusters learned on an initial training window and tests each subsequent window against the reference histogram with Pearson's chi-square test. It detects **virtual concept drift** in multivariate streams.
 
 **Reference:** Liu, A., Lu, J., and Zhang, G. (2021). *Concept drift detection via equal intensity k-means space partitioning*. IEEE Transactions on Cybernetics, 51(6), 3198-3211. <doi:10.1109/TCYB.2020.2983962>
 
@@ -69,7 +69,7 @@ for feature in features:
 ```
 # Instantiate the EI-kMeans detector.
 # Learn 4 equal-intensity clusters on the first 200 rows; test windows of 25 rows.
-model = ph.DfrEikmeans(n_train=200, window_size=25, k=4, min_points=5)
+model = ph.dfr_eikmeans(n_train=200, window_size=25, k=4, min_points=5)
 ```
 
 
@@ -149,7 +149,7 @@ for feature in features:
 ```
 # Instantiate the EI-kMeans detector.
 # Learn 4 equal-intensity clusters on the first 200 rows; test windows of 25 rows.
-model = ph.DfrEikmeans(n_train=200, window_size=25, k=4, min_points=5)
+model = ph.dfr_eikmeans(n_train=200, window_size=25, k=4, min_points=5)
 ```
 
 

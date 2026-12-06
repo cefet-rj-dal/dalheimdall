@@ -40,7 +40,7 @@ plt.show()
 
 ```python
 # Instantiate the HDDM_A detector.
-model = ph.DfrHddm()
+model = ph.dfr_hddm()
 ```
 
 ```python

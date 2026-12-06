@@ -1,6 +1,6 @@
 # WWAggr (Window Wasserstein Aggregation) Online Prediction Example
 
-`DfrWwAggr` aggregates the calibrated change-point scores of an ensemble of deep change-point detectors (`cpd_ensemble_fit()` + `cpd_calibrate()`) using window Wasserstein distance (or MMD / summary statistics) and raises an alarm when the aggregated score exceeds `threshold`. In this online prediction workflow, `DfrWwAggr` is plugged into `AdpRetrain` to monitor **virtual concept drift (multivariate)** and retrain the classifier whenever a drift is reported.
+`dfr_wwaggr` aggregates the calibrated change-point scores of an ensemble of deep change-point detectors (`cpd_ensemble_fit()` + `cpd_calibrate()`) using window Wasserstein distance (or MMD / summary statistics) and raises an alarm when the aggregated score exceeds `threshold`. In this online prediction workflow, `dfr_wwaggr` is plugged into `AdpRetrain` to monitor **virtual concept drift (multivariate)** and retrain the classifier whenever a drift is reported.
 
 **Reference:** Stepikin, A., Romanenkova, E., and Zaytsev, A. (2025). *WWAggr: A window Wasserstein-based aggregation for ensemble change point detection*. 2025 IEEE International Conference on Data Mining (ICDM), 1535-1544. <doi:10.1109/ICDM65498.2025.00163>
 
@@ -114,11 +114,11 @@ for feature in features:
 # Instantiate the WWAggr detector.
 # The first 30 rows after each reset form the reference used to standardize the stream,
 # the scores are compared over windows of 2 rows, and the members restart every 32 rows.
-drifter = ph.DfrWwAggr(ensemble, window_size=2, threshold=0.5, horizon=32, reference_size=30)
+drifter = ph.dfr_wwaggr(ensemble, window_size=2, threshold=0.5, horizon=32, reference_size=30)
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the WWAggr detector
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models
@@ -149,14 +149,14 @@ print(results)
        batch  tp  fp  tn  fn  drifted  accuracy  precision    recall        f1
     0      1   0   0   0   0    False       NaN        NaN       NaN       NaN
     1      2   0   0   0   0    False       NaN        NaN       NaN       NaN
-    2      3  28   3  19   0    False      0.94   0.903226  1.000000  0.949153
-    3      4  27   3  20   0    False      0.94   0.900000  1.000000  0.947368
-    4      5  21   4  25   0    False      0.92   0.840000  1.000000  0.913043
+    2      3  25   3  19   3    False      0.88   0.892857  0.892857  0.892857
+    3      4  25   2  21   2    False      0.92   0.925926  0.925926  0.925926
+    4      5  21   3  26   0    False      0.94   0.875000  1.000000  0.933333
     5      6  25  25   0   0     True      0.50   0.500000  1.000000  0.666667
     6      7   0   0   0   0    False       NaN        NaN       NaN       NaN
-    7      8  24   0  23   3    False      0.94   1.000000  0.888889  0.941176
-    8      9  21   0  23   6    False      0.88   1.000000  0.777778  0.875000
-    9     10  18   1  26   5    False      0.88   0.947368  0.782609  0.857143
+    7      8  20   0  23   7    False      0.86   1.000000  0.740741  0.851064
+    8      9  26   2  21   1    False      0.94   0.928571  0.962963  0.945455
+    9     10  20   4  23   3    False      0.86   0.833333  0.869565  0.851064
 
 
 
@@ -165,7 +165,7 @@ print(results)
 print(f"Precision {sim.summary['precision']} Recall {sim.summary['recall']} F1 {sim.summary['f1']} Accuracy {sim.summary['accuracy']}")
 ```
 
-    Precision 0.82 Recall 0.9213483146067416 F1 0.8677248677248677 Accuracy 0.8571428571428571
+    Precision 0.8059701492537313 Recall 0.9101123595505618 F1 0.8548812664907652 Accuracy 0.8428571428571429
 
 
 
@@ -268,11 +268,11 @@ for feature in features:
 # Instantiate the WWAggr detector.
 # The first 30 rows after each reset form the reference used to standardize the stream,
 # the scores are compared over windows of 2 rows, and the members restart every 32 rows.
-drifter = ph.DfrWwAggr(ensemble, window_size=2, threshold=0.5, horizon=32, reference_size=30)
+drifter = ph.dfr_wwaggr(ensemble, window_size=2, threshold=0.5, horizon=32, reference_size=30)
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the WWAggr detector
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models
@@ -303,14 +303,14 @@ print(results)
        batch  tp  fp  tn  fn  drifted  accuracy  precision    recall        f1
     0      1   0   0   0   0    False       NaN        NaN       NaN       NaN
     1      2   0   0   0   0    False       NaN        NaN       NaN       NaN
-    2      3  28   3  19   0    False      0.94   0.903226  1.000000  0.949153
-    3      4  27   3  20   0    False      0.94   0.900000  1.000000  0.947368
-    4      5  21   4  25   0    False      0.92   0.840000  1.000000  0.913043
-    5      6  11  12  13  14     True      0.48   0.478261  0.440000  0.458333
+    2      3  25   3  19   3    False      0.88   0.892857  0.892857  0.892857
+    3      4  25   2  21   2    False      0.92   0.925926  0.925926  0.925926
+    4      5  21   3  26   0    False      0.94   0.875000  1.000000  0.933333
+    5      6  12  11  14  13     True      0.52   0.521739  0.480000  0.500000
     6      7   0   0   0   0    False       NaN        NaN       NaN       NaN
-    7      8  17  13  10  10    False      0.54   0.566667  0.629630  0.596491
-    8      9  17  11  12  10    False      0.58   0.607143  0.629630  0.618182
-    9     10  11  18   9  12    False      0.40   0.379310  0.478261  0.423077
+    7      8  17   9  14  10    False      0.62   0.653846  0.629630  0.641509
+    8      9  11  13  10  16    False      0.42   0.458333  0.407407  0.431373
+    9     10   9  16  11  14    False      0.40   0.360000  0.391304  0.375000
 
 
 
@@ -319,7 +319,7 @@ print(results)
 print(f"Precision {sim.summary['precision']} Recall {sim.summary['recall']} F1 {sim.summary['f1']} Accuracy {sim.summary['accuracy']}")
 ```
 
-    Precision 0.673469387755102 Recall 0.7415730337078652 F1 0.7058823529411764 Accuracy 0.6857142857142857
+    Precision 0.6779661016949152 Recall 0.6741573033707865 F1 0.676056338028169 Accuracy 0.6714285714285714
 
 
 
@@ -388,5 +388,5 @@ plt.show()
 print(f"Successfull run at {datetime.now()}")
 ```
 
-    Successfull run at 2026-12-04 20:13:50.229167
+    Successfull run at 2026-12-06 16:43:24.482364
 

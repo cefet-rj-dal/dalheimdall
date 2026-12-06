@@ -41,7 +41,7 @@ plt.show()
 ```python
 # Instantiate the DDM detector. A longer warm-up (min_instances=50) avoids
 # alarms while the error-rate estimate is still based on few observations.
-model = ph.DfrDdm(min_instances=50)
+model = ph.dfr_ddm(min_instances=50)
 ```
 
 ```python

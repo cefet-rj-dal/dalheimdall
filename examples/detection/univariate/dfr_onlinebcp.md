@@ -1,6 +1,6 @@
 # Online Bayesian Change Point (onlineBcp) Example
 
-`DfrOnlinebcp` maintains the online posterior distribution of the most recent change point under a normal model with a normal-inverse-gamma prior and geometric prior on segment lengths. It detects **virtual concept drift** in univariate numeric streams.
+`dfr_onlinebcp` maintains the online posterior distribution of the most recent change point under a normal model with a normal-inverse-gamma prior and geometric prior on segment lengths. It detects **virtual concept drift** in univariate numeric streams.
 
 **Reference:** Xu, J., Yigiter, A., and Chen, J. (2022). *onlineBcp: An R package for online Bayesian change point detection*. SoftwareX, 18, 101040. <doi:10.1016/j.softx.2022.101040>
 
@@ -57,7 +57,7 @@ plt.show()
 ```
 # Instantiate onlineBcp with the posterior threshold used to signal a change point
 # and a normal-inverse-gamma prior (alpha, beta) suited to the scale of the stream.
-model = ph.DfrOnlinebcp(target_feat="serie", theta=0.99, threshold=0.3, alpha=10.0, beta=10.0)
+model = ph.dfr_onlinebcp(target_feat="serie", theta=0.99, threshold=0.3, alpha=10.0, beta=10.0)
 ```
 
 

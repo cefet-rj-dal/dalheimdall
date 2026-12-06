@@ -26,7 +26,7 @@ for feature in features:
 
 # Instantiate the LLR2 detector.
 # Fit the Bayesian network on the first 200 rows; test windows of 25 rows every 10 rows.
-model = ph.DfrLlr2(n_baseline=200, window_size=25, step=10)
+model = ph.dfr_llr2(n_baseline=200, window_size=25, step=10)
 
 # Process the stream sequentially and store the drift alarms.
 sim = ph.StreamDetection(model).fit(data[features])
@@ -56,7 +56,7 @@ for feature in features:
 
 # Instantiate the LLR2 detector.
 # Fit the Bayesian network on the first 200 rows; test windows of 25 rows every 10 rows.
-model = ph.DfrLlr2(n_baseline=200, window_size=25, step=10)
+model = ph.dfr_llr2(n_baseline=200, window_size=25, step=10)
 
 # Process the stream sequentially and store the drift alarms.
 sim = ph.StreamDetection(model).fit(data[features])

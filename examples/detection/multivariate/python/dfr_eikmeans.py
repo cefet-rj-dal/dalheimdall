@@ -26,7 +26,7 @@ for feature in features:
 
 # Instantiate the EI-kMeans detector.
 # Learn 4 equal-intensity clusters on the first 200 rows; test windows of 25 rows.
-model = ph.DfrEikmeans(n_train=200, window_size=25, k=4, min_points=5)
+model = ph.dfr_eikmeans(n_train=200, window_size=25, k=4, min_points=5)
 
 # Process the stream sequentially and store the drift alarms.
 sim = ph.StreamDetection(model).fit(data[features])
@@ -56,7 +56,7 @@ for feature in features:
 
 # Instantiate the EI-kMeans detector.
 # Learn 4 equal-intensity clusters on the first 200 rows; test windows of 25 rows.
-model = ph.DfrEikmeans(n_train=200, window_size=25, k=4, min_points=5)
+model = ph.dfr_eikmeans(n_train=200, window_size=25, k=4, min_points=5)
 
 # Process the stream sequentially and store the drift alarms.
 sim = ph.StreamDetection(model).fit(data[features])

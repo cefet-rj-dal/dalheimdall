@@ -29,8 +29,8 @@ def _load():
 
 # detector name -> fresh Python builder (mirrors develop/parity/univariate.R)
 _BUILDERS = {
-    "adwin": lambda: ph.DfrAdwin(target_feat="x"),
-    "page_hinkley": lambda: ph.DfrPageHinkley(target_feat="x"),
+    "adwin": lambda: ph.dfr_adwin(target_feat="x"),
+    "page_hinkley": lambda: ph.dfr_page_hinkley(target_feat="x"),
 }
 
 

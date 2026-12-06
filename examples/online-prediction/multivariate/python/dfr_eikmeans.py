@@ -36,11 +36,11 @@ for feature in features:
     plt.show()
 
 # Instantiate the EI-kMeans detector.
-drifter = ph.DfrEikmeans(n_train=150, window_size=50, k=6, min_points=10)
+drifter = ph.dfr_eikmeans(n_train=150, window_size=50, k=6, min_points=10)
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the EI-kMeans detector
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models
@@ -105,11 +105,11 @@ for feature in features:
     plt.show()
 
 # Instantiate the EI-kMeans detector.
-drifter = ph.DfrEikmeans(n_train=150, window_size=50, k=6, min_points=10)
+drifter = ph.dfr_eikmeans(n_train=150, window_size=50, k=6, min_points=10)
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the EI-kMeans detector
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models

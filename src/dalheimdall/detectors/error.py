@@ -17,10 +17,10 @@ from ..utils import (
     fit_vector_stream,
 )
 
-__all__ = ["DfrCusum", "DfrDdm", "DfrEcdd", "DfrEddm", "DfrHddm"]
+__all__ = ["dfr_cusum", "dfr_ddm", "dfr_ecdd", "dfr_eddm", "dfr_hddm"]
 
 
-class DfrDdm(ErrorBased):
+class dfr_ddm(ErrorBased):
     """Drift Detection Method (DDM) for binary classification error streams.
 
     Monitors the online error rate ``p`` and its binomial standard deviation
@@ -142,10 +142,10 @@ class DfrDdm(ErrorBased):
         self.last_drifter_output = state["miss_prob"]
         return False
 
-    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> DfrDdm:
+    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> dfr_ddm:
         return fit_vector_stream(self, data, output_names=["miss_prob"])
 
-    def reset_state(self) -> DfrDdm:
+    def reset_state(self) -> dfr_ddm:
         self.drifted = False
         self.state = self._fresh_state()
         self.last_drifter_output = None
@@ -153,7 +153,7 @@ class DfrDdm(ErrorBased):
         return self
 
 
-class DfrEddm(ErrorBased):
+class dfr_eddm(ErrorBased):
     """Early Drift Detection Method (EDDM) monitoring inter-error distances.
 
     Extends DDM by tracking the running mean ``p'`` and standard deviation
@@ -293,10 +293,10 @@ class DfrEddm(ErrorBased):
         self.last_drifter_output = state["m_mean"]
         return False
 
-    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> DfrEddm:
+    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> dfr_eddm:
         return fit_vector_stream(self, data, output_names=["mean_distance"])
 
-    def reset_state(self) -> DfrEddm:
+    def reset_state(self) -> dfr_eddm:
         self.drifted = False
         self.state = self._fresh_state()
         self.last_drifter_output = None
@@ -304,7 +304,7 @@ class DfrEddm(ErrorBased):
         return self
 
 
-class DfrHddm(ErrorBased):
+class dfr_hddm(ErrorBased):
     """Hoeffding Drift Detection Method (HDDM_A) using Hoeffding's bounds.
 
     Nonparametric sequential detector based on Hoeffding's inequality that tests
@@ -466,10 +466,10 @@ class DfrHddm(ErrorBased):
         self.last_drifter_output = state["estimation"]
         return has_drift
 
-    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> DfrHddm:
+    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> dfr_hddm:
         return fit_vector_stream(self, data, output_names=["estimation"])
 
-    def reset_state(self) -> DfrHddm:
+    def reset_state(self) -> dfr_hddm:
         self.drifted = False
         self.state = self._fresh_state()
         self.last_drifter_output = None
@@ -477,7 +477,7 @@ class DfrHddm(ErrorBased):
         return self
 
 
-class DfrEcdd(ErrorBased):
+class dfr_ecdd(ErrorBased):
     """EWMA for Concept Drift Detection (ECDD) control chart on error streams.
 
     Applies an exponentially weighted moving average (EWMA) control chart to a
@@ -587,10 +587,10 @@ class DfrEcdd(ErrorBased):
         self.last_drifter_output = z_out
         return False
 
-    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> DfrEcdd:
+    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> dfr_ecdd:
         return fit_vector_stream(self, data, output_names=["Z"])
 
-    def reset_state(self) -> DfrEcdd:
+    def reset_state(self) -> dfr_ecdd:
         self.drifted = False
         self.state = self._fresh_state()
         self.last_drifter_output = None
@@ -598,7 +598,7 @@ class DfrEcdd(ErrorBased):
         return self
 
 
-class DfrCusum(ErrorBased):
+class dfr_cusum(ErrorBased):
     """Cumulative Sum (CUSUM) detector for binary classification error streams.
 
     Sequential change-detection procedure that accumulates positive deviations
@@ -681,10 +681,10 @@ class DfrCusum(ErrorBased):
         self.last_drifter_output = g_out
         return False
 
-    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> DfrCusum:
+    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> dfr_cusum:
         return fit_vector_stream(self, data, output_names=["g"])
 
-    def reset_state(self) -> DfrCusum:
+    def reset_state(self) -> dfr_cusum:
         self.drifted = False
         self.state = self._fresh_state()
         self.last_drifter_output = None

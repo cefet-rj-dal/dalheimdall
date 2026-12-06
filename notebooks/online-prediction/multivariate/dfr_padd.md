@@ -1,6 +1,6 @@
 # Parallel Activations Drift Detector (PADD) Online Prediction Example
 
-`DfrPadd` passes incoming chunks through a random neural network and tests activation shifts with repeated t-tests. In this online prediction workflow, `DfrPadd` is plugged into `AdpRetrain` to monitor **virtual concept drift (multivariate)** and retrain the classifier whenever a drift is reported.
+`dfr_padd` passes incoming chunks through a random neural network and tests activation shifts with repeated t-tests. In this online prediction workflow, `dfr_padd` is plugged into `AdpRetrain` to monitor **virtual concept drift (multivariate)** and retrain the classifier whenever a drift is reported.
 
 **Reference:** Komorniczak, J., and Ksieniewicz, P. (2024). *PADD: Parallel Activations Drift Detector*. arXiv:2404.07776.
 
@@ -61,11 +61,11 @@ for feature in features:
 
 ```python
 # Instantiate the PADD detector.
-drifter = ph.DfrPadd(chunk_size=50, sample_size=50, threshold=0.5, seed=1)
+drifter = ph.dfr_padd(chunk_size=50, sample_size=50, threshold=0.5, seed=1)
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the PADD detector
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models
@@ -152,11 +152,11 @@ for feature in features:
 
 ```python
 # Instantiate the PADD detector.
-drifter = ph.DfrPadd(chunk_size=50, sample_size=50, threshold=0.5, seed=1)
+drifter = ph.dfr_padd(chunk_size=50, sample_size=50, threshold=0.5, seed=1)
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the PADD detector
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models

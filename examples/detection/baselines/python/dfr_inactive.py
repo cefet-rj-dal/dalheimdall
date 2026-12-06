@@ -20,7 +20,7 @@ plt.scatter(np.arange(len(serie)), serie["serie"], s=10, facecolors="none", edge
 plt.show()
 
 # Instantiate the inactive baseline.
-model = ph.DfrInactive()
+model = ph.dfr_inactive()
 
 # Run the usual streaming loop.
 sim = ph.StreamDetection(model).fit(serie["serie"])

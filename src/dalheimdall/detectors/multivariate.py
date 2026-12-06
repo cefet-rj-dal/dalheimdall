@@ -26,7 +26,7 @@ from ..utils import (
     trim_window,
 )
 
-__all__ = ["DfrAedd", "DfrKldist"]
+__all__ = ["dfr_aedd", "dfr_kldist"]
 
 
 def _kldist_divergence(history: pd.DataFrame, recent: pd.DataFrame, breaks: int) -> float:
@@ -71,7 +71,7 @@ def _kldist_divergence(history: pd.DataFrame, recent: pd.DataFrame, breaks: int)
     return divergence / breaks / len(features)
 
 
-class DfrKldist(MvDistBased):
+class dfr_kldist(MvDistBased):
     """Symmetrised Kullback-Leibler (Jeffreys) divergence drift detector.
 
     Multivariate window-based detector that compares the reference (oldest) and
@@ -212,13 +212,13 @@ class DfrKldist(MvDistBased):
 
         return False
 
-    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> DfrKldist:
+    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> dfr_kldist:
         if not isinstance(data, pd.DataFrame):
             arr = np.asarray(data)
             data = pd.DataFrame({"V1": arr.ravel()}) if arr.ndim == 1 else pd.DataFrame(arr)
         return fit_row_stream(self, data, output_names=["divergence"])
 
-    def reset_state(self) -> DfrKldist:
+    def reset_state(self) -> dfr_kldist:
         self.drifted = False
         self.state = self._fresh_state()
         self.last_drifter_output = None
@@ -233,12 +233,12 @@ def _default_autoencoder() -> Callable[..., Any]:
         return AutoencEd
     except ImportError as exc:
         raise ImportError(
-            "DfrAedd(): the default autoencoder needs 'pydaltoolboxdp'. "
+            "dfr_aedd(): the default autoencoder needs 'pydaltoolboxdp'. "
             "Install it or pass an explicit 'ae_class'."
         ) from exc
 
 
-class DfrAedd(MvDistBased):
+class dfr_aedd(MvDistBased):
     """Autoencoder-Based Drift Detection (AEDD) for multivariate streams.
 
     Unsupervised multivariate detector that trains an autoencoder on the
@@ -436,7 +436,7 @@ class DfrAedd(MvDistBased):
         if np.any(~np.isnan(arr) & ((arr > 1.0) | (arr < 0.0))):
             if not self._warned_clipping:
                 warnings.warn(
-                    "DfrAedd: values outside [0, 1] were clipped. Normalize the data "
+                    "dfr_aedd: values outside [0, 1] were clipped. Normalize the data "
                     "(e.g., with pydaltoolbox.MinMax()) before feeding the detector.",
                     RuntimeWarning,
                     stacklevel=2,
@@ -448,7 +448,7 @@ class DfrAedd(MvDistBased):
             missing_in_hist = [c for c in row_df.columns if c not in state["data"].columns]
             if missing_in_hist:
                 warnings.warn(
-                    "DfrAedd: Some categories present in most recent data are not on the "
+                    "dfr_aedd: Some categories present in most recent data are not on the "
                     "history dataset. Creating zero columns.",
                     RuntimeWarning,
                     stacklevel=2,
@@ -507,7 +507,7 @@ class DfrAedd(MvDistBased):
             self.last_drifter_output = rec_marker.iloc[[-1]].reset_index(drop=True)
         else:
             raise TypeError(
-                "DfrAedd(): unsupported autoencoder class. Expected a subclass of "
+                "dfr_aedd(): unsupported autoencoder class. Expected a subclass of "
                 "pydaltoolbox.AutoencBaseEd or pydaltoolbox.AutoencBaseE."
             )
 
@@ -544,20 +544,20 @@ class DfrAedd(MvDistBased):
             state["is_fitted"] = False
         return bool(has_drift)
 
-    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> DfrAedd:
+    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> dfr_aedd:
         df = data if isinstance(data, pd.DataFrame) else pd.DataFrame(data)
         if self.state["data"] is not None and len(self.state["data"]) > 0:
             missing_in_rec = [c for c in self.state["data"].columns if c not in df.columns]
             if missing_in_rec:
                 warnings.warn(
-                    "DfrAedd: Some categories present in history data are not on the "
+                    "dfr_aedd: Some categories present in history data are not on the "
                     "most recent dataset. Creating zero columns.",
                     RuntimeWarning,
                     stacklevel=2,
                 )
         return fit_row_stream(self, df)
 
-    def reset_state(self) -> DfrAedd:
+    def reset_state(self) -> dfr_aedd:
         self.drifted = False
         self.state = self._fresh_state()
         self.last_drifter_output = None

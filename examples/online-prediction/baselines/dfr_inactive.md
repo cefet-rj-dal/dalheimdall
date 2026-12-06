@@ -1,6 +1,6 @@
 # Inactive Baseline Example
 
-`DfrInactive` is a dummy detector that never reports a drift. Wrapped in `AdpRetrain`, it gives a model that is trained once, after the warmup, and never retrained.
+`dfr_inactive` is a dummy detector that never reports a drift. Wrapped in `AdpRetrain`, it gives a model that is trained once, after the warmup, and never retrained.
 
 **Reference:** Gama, J., Žliobaitė, I., Bifet, A., Pechenizkiy, M., and Bouchachia, A. (2014). *A survey on concept drift adaptation*. ACM Computing Surveys, 46(4), 1-37. <doi:10.1145/2523813>
 
@@ -80,11 +80,11 @@ for feature in features:
 ```
 # Instantiate the inactive baseline.
 # It never reports a drift.
-drifter = ph.DfrInactive()
+drifter = ph.dfr_inactive()
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the inactive baseline
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models
@@ -109,17 +109,17 @@ results = sim.results.drop(columns=["elapsed"])
 print(results)
 ```
 
-       batch  tp  fp  tn  fn  drifted  accuracy  precision  recall        f1
-    0      1   0   0   0   0    False       NaN        NaN     NaN       NaN
-    1      2   0   0   0   0    False       NaN        NaN     NaN       NaN
-    2      3  28   3  19   0    False      0.94   0.903226     1.0  0.949153
-    3      4  27   3  20   0    False      0.94   0.900000     1.0  0.947368
-    4      5  21   4  25   0    False      0.92   0.840000     1.0  0.913043
-    5      6  25  25   0   0    False      0.50   0.500000     1.0  0.666667
-    6      7  15  35   0   0    False      0.30   0.300000     1.0  0.461538
-    7      8  27  23   0   0    False      0.54   0.540000     1.0  0.701299
-    8      9  27  23   0   0    False      0.54   0.540000     1.0  0.701299
-    9     10  23  27   0   0    False      0.46   0.460000     1.0  0.630137
+       batch  tp  fp  tn  fn  drifted  accuracy  precision    recall        f1
+    0      1   0   0   0   0    False       NaN        NaN       NaN       NaN
+    1      2   0   0   0   0    False       NaN        NaN       NaN       NaN
+    2      3  25   3  19   3    False      0.88   0.892857  0.892857  0.892857
+    3      4  25   2  21   2    False      0.92   0.925926  0.925926  0.925926
+    4      5  21   3  26   0    False      0.94   0.875000  1.000000  0.933333
+    5      6  25  25   0   0    False      0.50   0.500000  1.000000  0.666667
+    6      7  15  35   0   0    False      0.30   0.300000  1.000000  0.461538
+    7      8  27  23   0   0    False      0.54   0.540000  1.000000  0.701299
+    8      9  27  23   0   0    False      0.54   0.540000  1.000000  0.701299
+    9     10  23  27   0   0    False      0.46   0.460000  1.000000  0.630137
 
 
 
@@ -128,7 +128,7 @@ print(results)
 print(f"Precision {sim.summary['precision']} Recall {sim.summary['recall']} F1 {sim.summary['f1']} Accuracy {sim.summary['accuracy']}")
 ```
 
-    Precision 0.5744047619047619 Recall 1.0 F1 0.7296786389413988 Accuracy 0.6425
+    Precision 0.5714285714285714 Recall 0.9740932642487047 F1 0.7203065134099617 Accuracy 0.635
 
 
 
@@ -232,11 +232,11 @@ for feature in features:
 ```
 # Instantiate the inactive baseline.
 # It never reports a drift.
-drifter = ph.DfrInactive()
+drifter = ph.dfr_inactive()
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the inactive baseline
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models
@@ -264,14 +264,14 @@ print(results)
        batch  tp  fp  tn  fn  drifted  accuracy  precision    recall        f1
     0      1   0   0   0   0    False       NaN        NaN       NaN       NaN
     1      2   0   0   0   0    False       NaN        NaN       NaN       NaN
-    2      3  28   3  19   0    False      0.94   0.903226  1.000000  0.949153
-    3      4  27   3  20   0    False      0.94   0.900000  1.000000  0.947368
-    4      5  21   4  25   0    False      0.92   0.840000  1.000000  0.913043
-    5      6  11  12  13  14    False      0.48   0.478261  0.440000  0.458333
-    6      7  10  18  17   5    False      0.54   0.357143  0.666667  0.465116
-    7      8  18  10  13   9    False      0.62   0.642857  0.666667  0.654545
-    8      9  19  15   8   8    False      0.54   0.558824  0.703704  0.622951
-    9     10  17   8  19   6    False      0.72   0.680000  0.739130  0.708333
+    2      3  25   3  19   3    False      0.88   0.892857  0.892857  0.892857
+    3      4  25   2  21   2    False      0.92   0.925926  0.925926  0.925926
+    4      5  21   3  26   0    False      0.94   0.875000  1.000000  0.933333
+    5      6  12  11  14  13    False      0.52   0.521739  0.480000  0.500000
+    6      7  10  20  15   5    False      0.50   0.333333  0.666667  0.444444
+    7      8  14  12  11  13    False      0.50   0.538462  0.518519  0.528302
+    8      9  17  14   9  10    False      0.52   0.548387  0.629630  0.586207
+    9     10  18   8  19   5    False      0.74   0.692308  0.782609  0.734694
 
 
 
@@ -280,7 +280,7 @@ print(results)
 print(f"Precision {sim.summary['precision']} Recall {sim.summary['recall']} F1 {sim.summary['f1']} Accuracy {sim.summary['accuracy']}")
 ```
 
-    Precision 0.6741071428571429 Recall 0.7823834196891192 F1 0.7242206235011991 Accuracy 0.7125
+    Precision 0.6604651162790698 Recall 0.7357512953367875 F1 0.696078431372549 Accuracy 0.69
 
 
 
@@ -351,5 +351,5 @@ plt.show()
 print(f"Successfull run at {datetime.now()}")
 ```
 
-    Successfull run at 2026-12-04 07:49:48.760773
+    Successfull run at 2026-12-06 16:41:41.385062
 

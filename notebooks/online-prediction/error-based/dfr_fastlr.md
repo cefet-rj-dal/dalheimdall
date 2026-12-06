@@ -1,6 +1,6 @@
 # FastLR Online Prediction Example
 
-`DfrFastlr` monitors the binary error stream of the classifier using the best two-segment Bernoulli likelihood-ratio split over border indices. In this online prediction workflow, `DfrFastlr` is plugged into `AdpRetrain` to monitor **real concept drift (error-based)** and retrain the classifier whenever a drift is reported.
+`dfr_fastlr` monitors the binary error stream of the classifier using the best two-segment Bernoulli likelihood-ratio split over border indices. In this online prediction workflow, `dfr_fastlr` is plugged into `AdpRetrain` to monitor **real concept drift (error-based)** and retrain the classifier whenever a drift is reported.
 
 **Reference:** Tatti, N. (2019). *Fast Algorithm for Finding the Best Change Point in Binary Streams*. ECML PKDD. <doi:10.1007/978-3-030-10925-7_38>
 
@@ -61,11 +61,11 @@ for feature in features:
 
 ```python
 # Instantiate the FastLR detector.
-drifter = ph.DfrFastlr(tau=4, eps=0.1)
+drifter = ph.dfr_fastlr(tau=4, eps=0.1)
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the FastLR detector
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models
@@ -152,11 +152,11 @@ for feature in features:
 
 ```python
 # Instantiate the FastLR detector.
-drifter = ph.DfrFastlr(tau=4, eps=0.1)
+drifter = ph.dfr_fastlr(tau=4, eps=0.1)
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the FastLR detector
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models

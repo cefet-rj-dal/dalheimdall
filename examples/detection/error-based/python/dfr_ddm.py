@@ -22,7 +22,7 @@ plt.show()
 
 # Instantiate the DDM detector. A longer warm-up (min_instances=50) avoids
 # alarms while the error-rate estimate is still based on few observations.
-model = ph.DfrDdm(min_instances=50)
+model = ph.dfr_ddm(min_instances=50)
 
 # Process the stream sequentially and store the drift alarms.
 sim = ph.StreamDetection(model).fit(data["error"])

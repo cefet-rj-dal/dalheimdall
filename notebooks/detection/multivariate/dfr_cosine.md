@@ -1,6 +1,6 @@
 # Cosine Similarity Embedding Drift Example
 
-`DfrCosine` monitors high-dimensional embedding vectors by computing the average cosine similarity of each incoming embedding against a baseline reference set, averaged over a window. When the window score drops below `threshold`, a **virtual concept drift** is reported.
+`dfr_cosine` monitors high-dimensional embedding vectors by computing the average cosine similarity of each incoming embedding against a baseline reference set, averaged over a window. When the window score drops below `threshold`, a **virtual concept drift** is reported.
 
 **Reference:** Nigenda, D., Karnin, Z., Zafar, M. B., Ramesha, R., Tan, A., Donini, M., and Kenthapadi, K. (2022). *Amazon SageMaker Model Monitor: A System for Real-Time Insights into Deployed Machine Learning Models*. Proceedings of the 28th ACM SIGKDD Conference on Knowledge Discovery and Data Mining, 3671-3681. <doi:10.1145/3534678.3539145>
 
@@ -75,7 +75,7 @@ plot_directions(original)
 
 ```python
 # Cosine scores of the original stream: they stay near zero, before and after the drift.
-scores = ph.DfrCosine(n_reference=200, window_size=50, threshold=0.9).fit(original).drifter_output["score"]
+scores = ph.dfr_cosine(n_reference=200, window_size=50, threshold=0.9).fit(original).drifter_output["score"]
 plt.figure(figsize=(8, 4))
 plt.scatter(np.arange(len(scores)), scores, s=10, facecolors="none", edgecolors="black")
 plt.axhline(0.9, color="black", linestyle=":")
@@ -99,7 +99,7 @@ plot_directions(shifted)
 
 ```python
 # Cosine scores of the shifted stream: close to 1 before the drift and lower after it.
-scores = ph.DfrCosine(n_reference=200, window_size=50, threshold=0.9).fit(shifted).drifter_output["score"]
+scores = ph.dfr_cosine(n_reference=200, window_size=50, threshold=0.9).fit(shifted).drifter_output["score"]
 plt.figure(figsize=(8, 4))
 plt.scatter(np.arange(len(scores)), scores, s=10, facecolors="none", edgecolors="black")
 plt.axhline(0.9, color="black", linestyle=":")
@@ -132,7 +132,7 @@ for feature in features:
 ```python
 # Instantiate the Cosine detector.
 # Use the first 200 rows as reference and average the scores over windows of 50 rows.
-model = ph.DfrCosine(n_reference=200, window_size=50, threshold=0.9)
+model = ph.dfr_cosine(n_reference=200, window_size=50, threshold=0.9)
 ```
 
 ```python
@@ -179,7 +179,7 @@ for feature in features:
 ```python
 # Instantiate the Cosine detector.
 # Use the first 200 rows as reference and average the scores over windows of 50 rows.
-model = ph.DfrCosine(n_reference=200, window_size=50, threshold=0.9)
+model = ph.dfr_cosine(n_reference=200, window_size=50, threshold=0.9)
 ```
 
 ```python

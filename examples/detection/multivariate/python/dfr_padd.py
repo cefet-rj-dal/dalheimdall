@@ -26,7 +26,7 @@ for feature in features:
 
 # Instantiate the PADD detector.
 # Pass chunks of 50 rows through a random network and compare the activations.
-model = ph.DfrPadd(chunk_size=50, sample_size=50, threshold=0.5, seed=1)
+model = ph.dfr_padd(chunk_size=50, sample_size=50, threshold=0.5, seed=1)
 
 # Process the stream sequentially and store the drift alarms.
 sim = ph.StreamDetection(model).fit(data[features])
@@ -56,7 +56,7 @@ for feature in features:
 
 # Instantiate the PADD detector.
 # Pass chunks of 50 rows through a random network and compare the activations.
-model = ph.DfrPadd(chunk_size=50, sample_size=50, threshold=0.5, seed=1)
+model = ph.dfr_padd(chunk_size=50, sample_size=50, threshold=0.5, seed=1)
 
 # Process the stream sequentially and store the drift alarms.
 sim = ph.StreamDetection(model).fit(data[features])

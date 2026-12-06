@@ -1,6 +1,6 @@
 # Autoencoder Drift Detection (AEDD) Online Prediction Example
 
-`DfrAedd` trains an autoencoder on a reference window and signals drift when the reconstruction error of recent data departs from the historical one. In this online prediction workflow, `DfrAedd` is plugged into `AdpRetrain` to monitor **virtual concept drift (multivariate)** and retrain the classifier whenever a drift is reported.
+`dfr_aedd` trains an autoencoder on a reference window and signals drift when the reconstruction error of recent data departs from the historical one. In this online prediction workflow, `dfr_aedd` is plugged into `AdpRetrain` to monitor **virtual concept drift (multivariate)** and retrain the classifier whenever a drift is reported.
 
 **Reference:** Kaminskyi, D., Li, B., and Muller, E. (2022). *Reconstruction-based unsupervised drift detection over multivariate streaming data*. IEEE ICDMW. <doi:10.1109/ICDMW58026.2022.00109>
 
@@ -67,7 +67,7 @@ for feature in features:
 
 ```python
 # Instantiate the AEDD detector.
-drifter = ph.DfrAedd(
+drifter = ph.dfr_aedd(
     encoding_size=1,
     ae_class=AutoencEd,
     ae_params={"random_state": seed},
@@ -77,7 +77,7 @@ drifter = ph.DfrAedd(
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the AEDD detector
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models
@@ -164,7 +164,7 @@ for feature in features:
 
 ```python
 # Instantiate the AEDD detector.
-drifter = ph.DfrAedd(
+drifter = ph.dfr_aedd(
     encoding_size=1,
     ae_class=AutoencEd,
     ae_params={"random_state": seed},
@@ -174,7 +174,7 @@ drifter = ph.DfrAedd(
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the AEDD detector
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models

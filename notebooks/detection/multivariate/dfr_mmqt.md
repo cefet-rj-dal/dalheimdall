@@ -1,6 +1,6 @@
 # Multimodal QuantTree (MMQT) Example
 
-`DfrMmqt` fits one QuantTree histogram per modality discovered via k-means on initial training batches, then tests each incoming batch against its closest modality. It targets **virtual concept drift** in multimodal batch streams.
+`dfr_mmqt` fits one QuantTree histogram per modality discovered via k-means on initial training batches, then tests each incoming batch against its closest modality. It targets **virtual concept drift** in multimodal batch streams.
 
 **Reference:** Stucchi, D., Carrera, D., and Boracchi, G. (2023). *Kernel-Based and QuantTree Multimodal Change Detection in Data Streams*. IEEE Transactions on Neural Networks and Learning Systems. <doi:10.1109/TNNLS.2022.3176731>
 
@@ -51,7 +51,7 @@ for feature in features:
 ```python
 # Instantiate the MMQT detector.
 # Train on the first 9 batches of 25 rows and test each following batch.
-model = ph.DfrMmqt(nu=25, n_train_batches=9, bins=4, n_repeats=2, n_sim=500, seed=1)
+model = ph.dfr_mmqt(nu=25, n_train_batches=9, bins=4, n_repeats=2, n_sim=500, seed=1)
 ```
 
 ```python
@@ -97,7 +97,7 @@ for feature in features:
 ```python
 # Instantiate the MMQT detector.
 # Train on the first 9 batches of 25 rows and test each following batch.
-model = ph.DfrMmqt(nu=25, n_train_batches=9, bins=4, n_repeats=2, n_sim=500, seed=1)
+model = ph.dfr_mmqt(nu=25, n_train_batches=9, bins=4, n_repeats=2, n_sim=500, seed=1)
 ```
 
 ```python

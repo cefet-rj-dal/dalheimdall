@@ -1,6 +1,6 @@
 # Cosine Similarity Online Prediction Example
 
-`DfrCosine` monitors multivariate feature vectors by comparing the window cosine similarity against a baseline reference. In this online prediction workflow, `DfrCosine` is plugged into `AdpRetrain` to monitor **virtual concept drift (multivariate)** and retrain the classifier whenever a drift is reported.
+`dfr_cosine` monitors multivariate feature vectors by comparing the window cosine similarity against a baseline reference. In this online prediction workflow, `dfr_cosine` is plugged into `AdpRetrain` to monitor **virtual concept drift (multivariate)** and retrain the classifier whenever a drift is reported.
 
 **Reference:** Nigenda, D., et al. (2022). *Amazon SageMaker Model Monitor*. ACM SIGKDD. <doi:10.1145/3534678.3539145>
 
@@ -79,11 +79,11 @@ for feature in features:
 
 ```
 # Instantiate the Cosine detector.
-drifter = ph.DfrCosine(n_reference=100, window_size=25, threshold=0.8)
+drifter = ph.dfr_cosine(n_reference=100, window_size=25, threshold=0.8)
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the Cosine detector
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models
@@ -108,17 +108,17 @@ results = sim.results.drop(columns=["elapsed"])
 print(results)
 ```
 
-       batch  tp  fp  tn  fn  drifted  accuracy  precision  recall        f1
-    0      1   0   0   0   0    False       NaN        NaN     NaN       NaN
-    1      2   0   0   0   0    False       NaN        NaN     NaN       NaN
-    2      3  28   3  19   0    False      0.94   0.903226     1.0  0.949153
-    3      4  27   3  20   0    False      0.94   0.900000     1.0  0.947368
-    4      5  21   4  25   0    False      0.92   0.840000     1.0  0.913043
-    5      6  25  25   0   0    False      0.50   0.500000     1.0  0.666667
-    6      7  15  35   0   0    False      0.30   0.300000     1.0  0.461538
-    7      8  27  23   0   0    False      0.54   0.540000     1.0  0.701299
-    8      9  27  23   0   0    False      0.54   0.540000     1.0  0.701299
-    9     10  23  27   0   0    False      0.46   0.460000     1.0  0.630137
+       batch  tp  fp  tn  fn  drifted  accuracy  precision    recall        f1
+    0      1   0   0   0   0    False       NaN        NaN       NaN       NaN
+    1      2   0   0   0   0    False       NaN        NaN       NaN       NaN
+    2      3  25   3  19   3    False      0.88   0.892857  0.892857  0.892857
+    3      4  25   2  21   2    False      0.92   0.925926  0.925926  0.925926
+    4      5  21   3  26   0    False      0.94   0.875000  1.000000  0.933333
+    5      6  25  25   0   0    False      0.50   0.500000  1.000000  0.666667
+    6      7  15  35   0   0    False      0.30   0.300000  1.000000  0.461538
+    7      8  27  23   0   0    False      0.54   0.540000  1.000000  0.701299
+    8      9  27  23   0   0    False      0.54   0.540000  1.000000  0.701299
+    9     10  23  27   0   0    False      0.46   0.460000  1.000000  0.630137
 
 
 
@@ -127,7 +127,7 @@ print(results)
 print(f"Precision {sim.summary['precision']} Recall {sim.summary['recall']} F1 {sim.summary['f1']} Accuracy {sim.summary['accuracy']}")
 ```
 
-    Precision 0.5744047619047619 Recall 1.0 F1 0.7296786389413988 Accuracy 0.6425
+    Precision 0.5714285714285714 Recall 0.9740932642487047 F1 0.7203065134099617 Accuracy 0.635
 
 
 
@@ -228,11 +228,11 @@ for feature in features:
 
 ```
 # Instantiate the Cosine detector.
-drifter = ph.DfrCosine(n_reference=100, window_size=25, threshold=0.8)
+drifter = ph.dfr_cosine(n_reference=100, window_size=25, threshold=0.8)
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the Cosine detector
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models
@@ -263,14 +263,14 @@ print(results)
        batch  tp  fp  tn  fn  drifted  accuracy  precision    recall        f1
     0      1   0   0   0   0    False       NaN        NaN       NaN       NaN
     1      2   0   0   0   0    False       NaN        NaN       NaN       NaN
-    2      3  28   3  19   0    False      0.94   0.903226  1.000000  0.949153
-    3      4  27   3  20   0    False      0.94   0.900000  1.000000  0.947368
-    4      5  21   4  25   0    False      0.92   0.840000  1.000000  0.913043
-    5      6  11  12  13  14     True      0.48   0.478261  0.440000  0.458333
+    2      3  25   3  19   3    False      0.88   0.892857  0.892857  0.892857
+    3      4  25   2  21   2    False      0.92   0.925926  0.925926  0.925926
+    4      5  21   3  26   0    False      0.94   0.875000  1.000000  0.933333
+    5      6  12  11  14  13     True      0.52   0.521739  0.480000  0.500000
     6      7   0   0   0   0    False       NaN        NaN       NaN       NaN
-    7      8  17  13  10  10    False      0.54   0.566667  0.629630  0.596491
-    8      9  17  11  12  10    False      0.58   0.607143  0.629630  0.618182
-    9     10  11  18   9  12    False      0.40   0.379310  0.478261  0.423077
+    7      8  17   9  14  10    False      0.62   0.653846  0.629630  0.641509
+    8      9  11  13  10  16    False      0.42   0.458333  0.407407  0.431373
+    9     10   9  16  11  14    False      0.40   0.360000  0.391304  0.375000
 
 
 
@@ -279,7 +279,7 @@ print(results)
 print(f"Precision {sim.summary['precision']} Recall {sim.summary['recall']} F1 {sim.summary['f1']} Accuracy {sim.summary['accuracy']}")
 ```
 
-    Precision 0.673469387755102 Recall 0.7415730337078652 F1 0.7058823529411764 Accuracy 0.6857142857142857
+    Precision 0.6779661016949152 Recall 0.6741573033707865 F1 0.676056338028169 Accuracy 0.6714285714285714
 
 
 
@@ -348,5 +348,5 @@ plt.show()
 print(f"Successfull run at {datetime.now()}")
 ```
 
-    Successfull run at 2026-12-04 07:50:10.610811
+    Successfull run at 2026-12-06 16:42:56.616714
 

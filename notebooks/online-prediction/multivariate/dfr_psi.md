@@ -1,6 +1,6 @@
 # Population Stability Index (PSI) Online Prediction Example
 
-`DfrPsi` monitors the Population Stability Index per feature over quantile bins of a baseline reference window. In this online prediction workflow, `DfrPsi` is plugged into `AdpRetrain` to monitor **virtual concept drift (multivariate)** and retrain the classifier whenever a drift is reported.
+`dfr_psi` monitors the Population Stability Index per feature over quantile bins of a baseline reference window. In this online prediction workflow, `dfr_psi` is plugged into `AdpRetrain` to monitor **virtual concept drift (multivariate)** and retrain the classifier whenever a drift is reported.
 
 **Reference:** Kurian, F., and Allali, J. (2024). *Population Stability Index for monitoring model inputs*. Journal of Data, Information and Management.
 
@@ -61,11 +61,11 @@ for feature in features:
 
 ```python
 # Instantiate the PSI detector.
-drifter = ph.DfrPsi(n_reference=100, window_size=50, threshold=0.5)
+drifter = ph.dfr_psi(n_reference=100, window_size=50, threshold=0.5)
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the PSI detector
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models
@@ -152,11 +152,11 @@ for feature in features:
 
 ```python
 # Instantiate the PSI detector.
-drifter = ph.DfrPsi(n_reference=100, window_size=50, threshold=0.5)
+drifter = ph.dfr_psi(n_reference=100, window_size=50, threshold=0.5)
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the PSI detector
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models

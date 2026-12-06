@@ -1,6 +1,6 @@
 # Multimodal QuantTree (MMQT) Online Prediction Example
 
-`DfrMmqt` fits QuantTree histograms per modality and tests incoming batches against the closest modality. In this online prediction workflow, `DfrMmqt` is plugged into `AdpRetrain` to monitor **virtual concept drift (multivariate)** and retrain the classifier whenever a drift is reported.
+`dfr_mmqt` fits QuantTree histograms per modality and tests incoming batches against the closest modality. In this online prediction workflow, `dfr_mmqt` is plugged into `AdpRetrain` to monitor **virtual concept drift (multivariate)** and retrain the classifier whenever a drift is reported.
 
 **Reference:** Stucchi, D., Carrera, D., and Boracchi, G. (2023). *Kernel-Based and QuantTree Multimodal Change Detection in Data Streams*. IEEE TNNLS. <doi:10.1109/TNNLS.2022.3176731>
 
@@ -61,11 +61,11 @@ for feature in features:
 
 ```python
 # Instantiate the MMQT detector.
-drifter = ph.DfrMmqt(nu=25, n_train_batches=4, bins=4, n_repeats=2, n_sim=500, seed=1)
+drifter = ph.dfr_mmqt(nu=25, n_train_batches=4, bins=4, n_repeats=2, n_sim=500, seed=1)
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the MMQT detector
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models
@@ -152,11 +152,11 @@ for feature in features:
 
 ```python
 # Instantiate the MMQT detector.
-drifter = ph.DfrMmqt(nu=25, n_train_batches=4, bins=4, n_repeats=2, n_sim=500, seed=1)
+drifter = ph.dfr_mmqt(nu=25, n_train_batches=4, bins=4, n_repeats=2, n_sim=500, seed=1)
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the MMQT detector
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models

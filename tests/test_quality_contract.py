@@ -89,7 +89,7 @@ def test_rendered_examples_1to1_exist_and_have_citations():
     adp_files = sorted(p for p in (root / "online-prediction").rglob("*.md") if p.name.casefold() != "readme.md")
     cm_files = sorted(p for p in (root / "concept-management").rglob("*.md") if p.name.casefold() != "readme.md")
     assert len(det_files) == 32
-    assert len(adp_files) == 30
+    assert len(adp_files) == 32
     assert len(cm_files) == 1
     for md in det_files + adp_files + cm_files:
         text = md.read_text(encoding="utf-8")
@@ -99,12 +99,12 @@ def test_rendered_examples_1to1_exist_and_have_citations():
 @pytest.mark.parametrize(
     "factory",
     [
-        lambda: ph.DfrDdm(min_instances=15),
-        lambda: ph.DfrEddm(min_instances=15),
-        lambda: ph.DfrHddm(),
-        lambda: ph.DfrEcdd(),
-        lambda: ph.DfrCusum(lambda_=5.0),
-        lambda: ph.DfrFastlr(tau=5.0),
+        lambda: ph.dfr_ddm(min_instances=15),
+        lambda: ph.dfr_eddm(min_instances=15),
+        lambda: ph.dfr_hddm(),
+        lambda: ph.dfr_ecdd(),
+        lambda: ph.dfr_cusum(lambda_=5.0),
+        lambda: ph.dfr_fastlr(tau=5.0),
     ],
 )
 def test_error_based_contract_and_reset(factory):
@@ -124,16 +124,16 @@ def test_error_based_contract_and_reset(factory):
 @pytest.mark.parametrize(
     "factory",
     [
-        lambda: ph.DfrAdwin(target_feat="x"),
-        lambda: ph.DfrPageHinkley(target_feat="x"),
-        lambda: ph.DfrKswin(target_feat="x", window_size=40, stat_size=15),
-        lambda: ph.DfrLbdd(target_feat="x", window_size=30),
-        lambda: ph.DfrMcdd(target_feat="x", window_size=30),
-        lambda: ph.DfrPsi(target_feat="x", window_size=30),
-        lambda: ph.DfrOnlinebcp(target_feat="x"),
-        lambda: ph.DfrGreedyks(target_feat="x"),
-        lambda: ph.DfrIks(target_feat="x", window_size=40),
-        lambda: ph.DfrQts(target_feat="x", window_size=30),
+        lambda: ph.dfr_adwin(target_feat="x"),
+        lambda: ph.dfr_page_hinkley(target_feat="x"),
+        lambda: ph.dfr_kswin(target_feat="x", window_size=40, stat_size=15),
+        lambda: ph.dfr_lbdd(target_feat="x", window_size=30),
+        lambda: ph.dfr_mcdd(target_feat="x", window_size=30),
+        lambda: ph.dfr_psi(target_feat="x", window_size=30),
+        lambda: ph.dfr_onlinebcp(target_feat="x"),
+        lambda: ph.dfr_greedyks(target_feat="x"),
+        lambda: ph.dfr_iks(target_feat="x", window_size=40),
+        lambda: ph.dfr_qts(target_feat="x", window_size=30),
     ],
 )
 def test_univariate_contract_and_reset(factory):

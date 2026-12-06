@@ -1,6 +1,6 @@
 # Fuzzy Ensemble Drift Detector (FEDD) Example
 
-`DfrFedd` runs several distribution-based detectors in parallel and combines their alarms by voting. With `tolerance > 1`, each alarm gives a triangular fuzzy vote that decays over `tolerance` observations (FEDD), so members that fire at nearby, but not identical, positions can reinforce each other. With `tolerance <= 1`, only simultaneous alarms count (crisp voting, CEDD). The voting rule can be `"majority"`, `"efer"` or `"threshold"`. Because the members are unsupervised distribution-based detectors, the ensemble detects **virtual concept drift**. Wrapped in `AdpRetrain`, each drift discards the old training data and the classifier is retrained on the new concept.
+`dfr_fedd` runs several distribution-based detectors in parallel and combines their alarms by voting. With `tolerance > 1`, each alarm gives a triangular fuzzy vote that decays over `tolerance` observations (FEDD), so members that fire at nearby, but not identical, positions can reinforce each other. With `tolerance <= 1`, only simultaneous alarms count (crisp voting, CEDD). The voting rule can be `"majority"`, `"efer"` or `"threshold"`. Because the members are unsupervised distribution-based detectors, the ensemble detects **virtual concept drift**. Wrapped in `AdpRetrain`, each drift discards the old training data and the classifier is retrained on the new concept.
 
 **Reference:** Giusti Tavares, L., Lima, J., Melo, M., Chen, C., Garibaldi, J., Scatena, G. S., Costa, A. H. R., Gomi, E. S., Salles, R., Pacitti, E., Santos, I., Siqueira, I. G., Carvalho, D., Coutinho, R., Porto, F., and Ogasawara, E. (2025). *Fuzzy-based ensemble method for robust concept drift detection in multivariate time series*. International Joint Conference on Neural Networks (IJCNN). <doi:10.1109/IJCNN64981.2025.11228919>
 
@@ -63,11 +63,11 @@ for feature in features:
 # Instantiate the FEDD detector.
 # Combine an LBDD on each feature with a multivariate KLDIST. A drift is reported when the
 # fuzzy votes of a majority of the members, spread over 30 observations, agree.
-drifter = ph.DfrFedd(
+drifter = ph.dfr_fedd(
     {
-        "lbdd_serie1": ph.DfrLbdd(target_feat="serie1", window_size=40, alpha=0.01),
-        "lbdd_serie2": ph.DfrLbdd(target_feat="serie2", window_size=40, alpha=0.01),
-        "kldist": ph.DfrKldist(window_size=100, threshold=0.1, breaks=10),
+        "lbdd_serie1": ph.dfr_lbdd(target_feat="serie1", window_size=40, alpha=0.01),
+        "lbdd_serie2": ph.dfr_lbdd(target_feat="serie2", window_size=40, alpha=0.01),
+        "kldist": ph.dfr_kldist(window_size=100, threshold=0.1, breaks=10),
     },
     voting="majority",
     tolerance=30,
@@ -75,7 +75,7 @@ drifter = ph.DfrFedd(
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using FEDD
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models
@@ -164,11 +164,11 @@ for feature in features:
 # Instantiate the FEDD detector.
 # Combine an LBDD on each feature with a multivariate KLDIST. A drift is reported when the
 # fuzzy votes of a majority of the members, spread over 30 observations, agree.
-drifter = ph.DfrFedd(
+drifter = ph.dfr_fedd(
     {
-        "lbdd_serie1": ph.DfrLbdd(target_feat="serie1", window_size=40, alpha=0.01),
-        "lbdd_serie2": ph.DfrLbdd(target_feat="serie2", window_size=40, alpha=0.01),
-        "kldist": ph.DfrKldist(window_size=100, threshold=0.1, breaks=10),
+        "lbdd_serie1": ph.dfr_lbdd(target_feat="serie1", window_size=40, alpha=0.01),
+        "lbdd_serie2": ph.dfr_lbdd(target_feat="serie2", window_size=40, alpha=0.01),
+        "kldist": ph.dfr_kldist(window_size=100, threshold=0.1, breaks=10),
     },
     voting="majority",
     tolerance=30,
@@ -176,7 +176,7 @@ drifter = ph.DfrFedd(
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using FEDD
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models

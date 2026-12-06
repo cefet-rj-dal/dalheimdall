@@ -1,6 +1,6 @@
 # WWAggr (Window Wasserstein Aggregation) Online Prediction Example
 
-`DfrWwAggr` aggregates the calibrated change-point scores of an ensemble of deep change-point detectors (`cpd_ensemble_fit()` + `cpd_calibrate()`) using window Wasserstein distance (or MMD / summary statistics) and raises an alarm when the aggregated score exceeds `threshold`. In this online prediction workflow, `DfrWwAggr` is plugged into `AdpRetrain` to monitor **virtual concept drift (multivariate)** and retrain the classifier whenever a drift is reported.
+`dfr_wwaggr` aggregates the calibrated change-point scores of an ensemble of deep change-point detectors (`cpd_ensemble_fit()` + `cpd_calibrate()`) using window Wasserstein distance (or MMD / summary statistics) and raises an alarm when the aggregated score exceeds `threshold`. In this online prediction workflow, `dfr_wwaggr` is plugged into `AdpRetrain` to monitor **virtual concept drift (multivariate)** and retrain the classifier whenever a drift is reported.
 
 **Reference:** Stepikin, A., Romanenkova, E., and Zaytsev, A. (2025). *WWAggr: A window Wasserstein-based aggregation for ensemble change point detection*. 2025 IEEE International Conference on Data Mining (ICDM), 1535-1544. <doi:10.1109/ICDM65498.2025.00163>
 
@@ -94,11 +94,11 @@ for feature in features:
 # Instantiate the WWAggr detector.
 # The first 30 rows after each reset form the reference used to standardize the stream,
 # the scores are compared over windows of 2 rows, and the members restart every 32 rows.
-drifter = ph.DfrWwAggr(ensemble, window_size=2, threshold=0.5, horizon=32, reference_size=30)
+drifter = ph.dfr_wwaggr(ensemble, window_size=2, threshold=0.5, horizon=32, reference_size=30)
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the WWAggr detector
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models
@@ -187,11 +187,11 @@ for feature in features:
 # Instantiate the WWAggr detector.
 # The first 30 rows after each reset form the reference used to standardize the stream,
 # the scores are compared over windows of 2 rows, and the members restart every 32 rows.
-drifter = ph.DfrWwAggr(ensemble, window_size=2, threshold=0.5, horizon=32, reference_size=30)
+drifter = ph.dfr_wwaggr(ensemble, window_size=2, threshold=0.5, horizon=32, reference_size=30)
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the WWAggr detector
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models

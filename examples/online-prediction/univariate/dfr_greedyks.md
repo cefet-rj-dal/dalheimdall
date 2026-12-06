@@ -1,6 +1,6 @@
 # GreedyKS Online Prediction Example
 
-`DfrGreedyks` monitors the feature `serie1` with an online one-sample Kolmogorov-Smirnov test backed by a constant-memory sketch. In this online prediction workflow, `DfrGreedyks` is plugged into `AdpRetrain` to monitor **virtual concept drift (univariate)** and retrain the classifier whenever a drift is reported.
+`dfr_greedyks` monitors the feature `serie1` with an online one-sample Kolmogorov-Smirnov test backed by a constant-memory sketch. In this online prediction workflow, `dfr_greedyks` is plugged into `AdpRetrain` to monitor **virtual concept drift (univariate)** and retrain the classifier whenever a drift is reported.
 
 **Reference:** Cardoso, D. O., and Galeno, R. (2023). *GreedyKS: Online Kolmogorov-Smirnov test with constant memory*. Journal of Computational Science, 71, 102057. <doi:10.1016/j.jocs.2023.102057>
 
@@ -79,11 +79,11 @@ for feature in features:
 
 ```
 # Instantiate the GreedyKS detector.
-drifter = ph.DfrGreedyks(cdf="norm", reference_size=100, m=50, alpha=0.05, target_feat="serie1")
+drifter = ph.dfr_greedyks(cdf="norm", reference_size=100, m=50, alpha=0.05, target_feat="serie1")
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the GreedyKS detector
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models
@@ -114,14 +114,14 @@ print(results)
        batch  tp  fp  tn  fn  drifted  accuracy  precision    recall        f1
     0      1   0   0   0   0    False       NaN        NaN       NaN       NaN
     1      2   0   0   0   0    False       NaN        NaN       NaN       NaN
-    2      3  28   3  19   0    False      0.94   0.903226  1.000000  0.949153
-    3      4  27   3  20   0    False      0.94   0.900000  1.000000  0.947368
-    4      5  21   4  25   0    False      0.92   0.840000  1.000000  0.913043
+    2      3  25   3  19   3    False      0.88   0.892857  0.892857  0.892857
+    3      4  25   2  21   2    False      0.92   0.925926  0.925926  0.925926
+    4      5  21   3  26   0    False      0.94   0.875000  1.000000  0.933333
     5      6  25  25   0   0     True      0.50   0.500000  1.000000  0.666667
     6      7   0   0   0   0    False       NaN        NaN       NaN       NaN
-    7      8  24   0  23   3    False      0.94   1.000000  0.888889  0.941176
-    8      9  21   0  23   6    False      0.88   1.000000  0.777778  0.875000
-    9     10  18   1  26   5    False      0.88   0.947368  0.782609  0.857143
+    7      8  20   0  23   7    False      0.86   1.000000  0.740741  0.851064
+    8      9  26   2  21   1    False      0.94   0.928571  0.962963  0.945455
+    9     10  20   4  23   3    False      0.86   0.833333  0.869565  0.851064
 
 
 
@@ -130,7 +130,7 @@ print(results)
 print(f"Precision {sim.summary['precision']} Recall {sim.summary['recall']} F1 {sim.summary['f1']} Accuracy {sim.summary['accuracy']}")
 ```
 
-    Precision 0.82 Recall 0.9213483146067416 F1 0.8677248677248677 Accuracy 0.8571428571428571
+    Precision 0.8059701492537313 Recall 0.9101123595505618 F1 0.8548812664907652 Accuracy 0.8428571428571429
 
 
 
@@ -231,11 +231,11 @@ for feature in features:
 
 ```
 # Instantiate the GreedyKS detector.
-drifter = ph.DfrGreedyks(cdf="norm", reference_size=100, m=50, alpha=0.05, target_feat="serie1")
+drifter = ph.dfr_greedyks(cdf="norm", reference_size=100, m=50, alpha=0.05, target_feat="serie1")
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the GreedyKS detector
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models
@@ -266,14 +266,14 @@ print(results)
        batch  tp  fp  tn  fn  drifted  accuracy  precision    recall        f1
     0      1   0   0   0   0    False       NaN        NaN       NaN       NaN
     1      2   0   0   0   0    False       NaN        NaN       NaN       NaN
-    2      3  28   3  19   0    False      0.94   0.903226  1.000000  0.949153
-    3      4  27   3  20   0    False      0.94   0.900000  1.000000  0.947368
-    4      5  21   4  25   0    False      0.92   0.840000  1.000000  0.913043
-    5      6  11  12  13  14    False      0.48   0.478261  0.440000  0.458333
-    6      7  10  18  17   5    False      0.54   0.357143  0.666667  0.465116
-    7      8  18  10  13   9     True      0.62   0.642857  0.666667  0.654545
+    2      3  25   3  19   3    False      0.88   0.892857  0.892857  0.892857
+    3      4  25   2  21   2    False      0.92   0.925926  0.925926  0.925926
+    4      5  21   3  26   0    False      0.94   0.875000  1.000000  0.933333
+    5      6  12  11  14  13    False      0.52   0.521739  0.480000  0.500000
+    6      7  10  20  15   5    False      0.50   0.333333  0.666667  0.444444
+    7      8  14  12  11  13     True      0.50   0.538462  0.518519  0.528302
     8      9   0   0   0   0    False       NaN        NaN       NaN       NaN
-    9     10  17  12  15   6    False      0.64   0.586207  0.739130  0.653846
+    9     10  13  17  10  10    False      0.46   0.433333  0.565217  0.490566
 
 
 
@@ -282,7 +282,7 @@ print(results)
 print(f"Precision {sim.summary['precision']} Recall {sim.summary['recall']} F1 {sim.summary['f1']} Accuracy {sim.summary['accuracy']}")
 ```
 
-    Precision 0.6804123711340206 Recall 0.7951807228915663 F1 0.7333333333333334 Accuracy 0.7257142857142858
+    Precision 0.6382978723404256 Recall 0.7228915662650602 F1 0.6779661016949153 Accuracy 0.6742857142857143
 
 
 
@@ -351,5 +351,5 @@ plt.show()
 print(f"Successfull run at {datetime.now()}")
 ```
 
-    Successfull run at 2026-12-06 14:08:35.331989
+    Successfull run at 2026-12-06 16:43:27.575112
 

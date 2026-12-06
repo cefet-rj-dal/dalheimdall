@@ -37,11 +37,11 @@ for feature in features:
 
 # Instantiate the DDE detector.
 # Monitor serie1 and estimate the drift probability of the correlated serie2.
-drifter = ph.DfrDde(monitored=["serie1"], test="ks", threshold=0.05, window_size=100, monitoring_step=25)
+drifter = ph.dfr_dde(monitored=["serie1"], test="ks", threshold=0.05, window_size=100, monitoring_step=25)
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the DDE detector
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models
@@ -107,11 +107,11 @@ for feature in features:
 
 # Instantiate the DDE detector.
 # Monitor serie1 and estimate the drift probability of the correlated serie2.
-drifter = ph.DfrDde(monitored=["serie1"], test="ks", threshold=0.05, window_size=100, monitoring_step=25)
+drifter = ph.dfr_dde(monitored=["serie1"], test="ks", threshold=0.05, window_size=100, monitoring_step=25)
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the DDE detector
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models

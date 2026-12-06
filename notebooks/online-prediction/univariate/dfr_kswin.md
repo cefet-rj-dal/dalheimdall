@@ -1,6 +1,6 @@
 # Kolmogorov-Smirnov Windowing (KSWIN) Online Prediction Example
 
-`DfrKswin` applies a two-sample Kolmogorov-Smirnov test between the most recent observations of the monitored feature (`serie1`) and a sample of older observations from a sliding window. In this online prediction workflow, `DfrKswin` is plugged into `AdpRetrain` to monitor **virtual concept drift (univariate)** and retrain the classifier whenever a drift is reported.
+`dfr_kswin` applies a two-sample Kolmogorov-Smirnov test between the most recent observations of the monitored feature (`serie1`) and a sample of older observations from a sliding window. In this online prediction workflow, `dfr_kswin` is plugged into `AdpRetrain` to monitor **virtual concept drift (univariate)** and retrain the classifier whenever a drift is reported.
 
 **Reference:** Raab, C., Heusinger, M., and Schleif, F.-M. (2020). *Reactive soft prototype computing for concept drift streams*. Neurocomputing, 416, 340-351. <doi:10.1016/j.neucom.2019.11.111>
 
@@ -61,11 +61,11 @@ for feature in features:
 
 ```python
 # Instantiate the KSWIN detector.
-drifter = ph.DfrKswin(target_feat="serie1", window_size=200, stat_size=50, alpha=0.0001)
+drifter = ph.dfr_kswin(target_feat="serie1", window_size=200, stat_size=50, alpha=0.0001)
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the KSWIN detector
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models
@@ -152,11 +152,11 @@ for feature in features:
 
 ```python
 # Instantiate the KSWIN detector.
-drifter = ph.DfrKswin(target_feat="serie1", window_size=200, stat_size=50, alpha=0.0001)
+drifter = ph.dfr_kswin(target_feat="serie1", window_size=200, stat_size=50, alpha=0.0001)
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the KSWIN detector
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models

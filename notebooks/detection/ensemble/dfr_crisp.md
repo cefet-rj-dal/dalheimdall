@@ -1,6 +1,6 @@
 # Crisp Combination Drift Detector Example
 
-`DfrCrisp` combines several distribution-based detectors into a single decision. Each member keeps monitoring the stream on its own, and a combination rule decides when their alarms amount to a drift. With `"or"`, a drift is reported as soon as any member raises an alarm. With `"and"`, every member must have raised one within the last `fuzzy_window` observations. With `"fuzzy"`, the weights of the recent alarms decay over `fuzzy_window` observations, and a drift is reported when their sum exceeds half the number of members. Because the members are unsupervised distribution-based detectors, the combination detects **virtual concept drift**.
+`dfr_crisp` combines several distribution-based detectors into a single decision. Each member keeps monitoring the stream on its own, and a combination rule decides when their alarms amount to a drift. With `"or"`, a drift is reported as soon as any member raises an alarm. With `"and"`, every member must have raised one within the last `fuzzy_window` observations. With `"fuzzy"`, the weights of the recent alarms decay over `fuzzy_window` observations, and a drift is reported when their sum exceeds half the number of members. Because the members are unsupervised distribution-based detectors, the combination detects **virtual concept drift**.
 
 **Reference:** Gama, J., Žliobaitė, I., Bifet, A., Pechenizkiy, M., and Bouchachia, A. (2014). *A survey on concept drift adaptation*. ACM Computing Surveys, 46(4), 1-37. <doi:10.1145/2523813>
 
@@ -52,11 +52,11 @@ for feature in features:
 # Instantiate the Crisp detector.
 # Combine an LBDD on each feature with a multivariate KLDIST. A drift is reported when
 # all members have raised an alarm within the last 50 observations.
-model = ph.DfrCrisp(
+model = ph.dfr_crisp(
     {
-        "lbdd_serie1": ph.DfrLbdd(target_feat="serie1", window_size=40, alpha=0.01),
-        "lbdd_serie2": ph.DfrLbdd(target_feat="serie2", window_size=40, alpha=0.01),
-        "kldist": ph.DfrKldist(window_size=100, threshold=0.1, breaks=10),
+        "lbdd_serie1": ph.dfr_lbdd(target_feat="serie1", window_size=40, alpha=0.01),
+        "lbdd_serie2": ph.dfr_lbdd(target_feat="serie2", window_size=40, alpha=0.01),
+        "kldist": ph.dfr_kldist(window_size=100, threshold=0.1, breaks=10),
     },
     combination="and",
     fuzzy_window=50,
@@ -107,11 +107,11 @@ for feature in features:
 # Instantiate the Crisp detector.
 # Combine an LBDD on each feature with a multivariate KLDIST. A drift is reported when
 # all members have raised an alarm within the last 50 observations.
-model = ph.DfrCrisp(
+model = ph.dfr_crisp(
     {
-        "lbdd_serie1": ph.DfrLbdd(target_feat="serie1", window_size=40, alpha=0.01),
-        "lbdd_serie2": ph.DfrLbdd(target_feat="serie2", window_size=40, alpha=0.01),
-        "kldist": ph.DfrKldist(window_size=100, threshold=0.1, breaks=10),
+        "lbdd_serie1": ph.dfr_lbdd(target_feat="serie1", window_size=40, alpha=0.01),
+        "lbdd_serie2": ph.dfr_lbdd(target_feat="serie2", window_size=40, alpha=0.01),
+        "kldist": ph.dfr_kldist(window_size=100, threshold=0.1, breaks=10),
     },
     combination="and",
     fuzzy_window=50,

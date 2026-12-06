@@ -1,6 +1,6 @@
 # Passive Baseline Example
 
-`DfrPassive` is a dummy detector that reports a drift on every observation. Wrapped in `AdpRetrain`, it gives a model that discards its data and is retrained on every batch, which is a passive (blind) adaptation strategy.
+`dfr_passive` is a dummy detector that reports a drift on every observation. Wrapped in `AdpRetrain`, it gives a model that discards its data and is retrained on every batch, which is a passive (blind) adaptation strategy.
 
 **Reference:** Gama, J., Žliobaitė, I., Bifet, A., Pechenizkiy, M., and Bouchachia, A. (2014). *A survey on concept drift adaptation*. ACM Computing Surveys, 46(4), 1-37. <doi:10.1145/2523813>
 
@@ -80,11 +80,11 @@ for feature in features:
 ```
 # Instantiate the passive baseline.
 # It reports a drift on every batch.
-drifter = ph.DfrPassive()
+drifter = ph.dfr_passive()
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the passive baseline
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models
@@ -118,13 +118,13 @@ print(results)
        batch  tp  fp  tn  fn  drifted  accuracy  precision    recall        f1
     0      1   0   0   0   0    False       NaN        NaN       NaN       NaN
     1      2   0   0   0   0    False       NaN        NaN       NaN       NaN
-    2      3  28   3  19   0     True      0.94   0.903226  1.000000  0.949153
+    2      3  25   3  19   3     True      0.88   0.892857  0.892857  0.892857
     3      4   0   0   0   0    False       NaN        NaN       NaN       NaN
-    4      5  21   6  23   0     True      0.88   0.777778  1.000000  0.875000
+    4      5  20   2  27   1     True      0.94   0.909091  0.952381  0.930233
     5      6   0   0   0   0    False       NaN        NaN       NaN       NaN
-    6      7  14   8  27   1     True      0.82   0.636364  0.933333  0.756757
+    6      7  14   5  30   1     True      0.88   0.736842  0.933333  0.823529
     7      8   0   0   0   0    False       NaN        NaN       NaN       NaN
-    8      9  25   2  21   2     True      0.92   0.925926  0.925926  0.925926
+    8      9  25   3  20   2     True      0.90   0.892857  0.925926  0.909091
     9     10   0   0   0   0    False       NaN        NaN       NaN       NaN
 
 
@@ -134,7 +134,7 @@ print(results)
 print(f"Precision {sim.summary['precision']} Recall {sim.summary['recall']} F1 {sim.summary['f1']} Accuracy {sim.summary['accuracy']}")
 ```
 
-    Precision 0.822429906542056 Recall 0.967032967032967 F1 0.888888888888889 Accuracy 0.89
+    Precision 0.865979381443299 Recall 0.9230769230769231 F1 0.8936170212765957 Accuracy 0.9
 
 
 
@@ -236,11 +236,11 @@ for feature in features:
 ```
 # Instantiate the passive baseline.
 # It reports a drift on every batch.
-drifter = ph.DfrPassive()
+drifter = ph.dfr_passive()
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the passive baseline
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models
@@ -274,13 +274,13 @@ print(results)
        batch  tp  fp  tn  fn  drifted  accuracy  precision    recall        f1
     0      1   0   0   0   0    False       NaN        NaN       NaN       NaN
     1      2   0   0   0   0    False       NaN        NaN       NaN       NaN
-    2      3  28   3  19   0     True      0.94   0.903226  1.000000  0.949153
+    2      3  25   3  19   3     True      0.88   0.892857  0.892857  0.892857
     3      4   0   0   0   0    False       NaN        NaN       NaN       NaN
-    4      5  21   6  23   0     True      0.88   0.777778  1.000000  0.875000
+    4      5  20   2  27   1     True      0.94   0.909091  0.952381  0.930233
     5      6   0   0   0   0    False       NaN        NaN       NaN       NaN
-    6      7   8  19  16   7     True      0.48   0.296296  0.533333  0.380952
+    6      7   9  22  13   6     True      0.44   0.290323  0.600000  0.391304
     7      8   0   0   0   0    False       NaN        NaN       NaN       NaN
-    8      9  12   8  15  15     True      0.54   0.600000  0.444444  0.510638
+    8      9  11  17   6  16     True      0.34   0.392857  0.407407  0.400000
     9     10   0   0   0   0    False       NaN        NaN       NaN       NaN
 
 
@@ -290,7 +290,7 @@ print(results)
 print(f"Precision {sim.summary['precision']} Recall {sim.summary['recall']} F1 {sim.summary['f1']} Accuracy {sim.summary['accuracy']}")
 ```
 
-    Precision 0.6571428571428571 Recall 0.7582417582417582 F1 0.7040816326530612 Accuracy 0.71
+    Precision 0.5963302752293578 Recall 0.7142857142857143 F1 0.65 Accuracy 0.65
 
 
 
@@ -359,5 +359,5 @@ plt.show()
 print(f"Successfull run at {datetime.now()}")
 ```
 
-    Successfull run at 2026-12-04 07:49:50.162434
+    Successfull run at 2026-12-06 16:41:42.818693
 

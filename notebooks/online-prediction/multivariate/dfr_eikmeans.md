@@ -1,6 +1,6 @@
 # EI-kMeans Online Prediction Example
 
-`DfrEikmeans` partitions the feature space with equal-intensity k-means clusters and applies a chi-square test to incoming windows. In this online prediction workflow, `DfrEikmeans` is plugged into `AdpRetrain` to monitor **virtual concept drift (multivariate)** and retrain the classifier whenever a drift is reported.
+`dfr_eikmeans` partitions the feature space with equal-intensity k-means clusters and applies a chi-square test to incoming windows. In this online prediction workflow, `dfr_eikmeans` is plugged into `AdpRetrain` to monitor **virtual concept drift (multivariate)** and retrain the classifier whenever a drift is reported.
 
 **Reference:** Liu, A., Lu, J., and Zhang, G. (2021). *Concept drift detection via equal intensity k-means space partitioning*. IEEE Trans. Cybernetics, 51(6), 3198-3211. <doi:10.1109/TCYB.2020.2983962>
 
@@ -61,11 +61,11 @@ for feature in features:
 
 ```python
 # Instantiate the EI-kMeans detector.
-drifter = ph.DfrEikmeans(n_train=150, window_size=50, k=6, min_points=10)
+drifter = ph.dfr_eikmeans(n_train=150, window_size=50, k=6, min_points=10)
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the EI-kMeans detector
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models
@@ -152,11 +152,11 @@ for feature in features:
 
 ```python
 # Instantiate the EI-kMeans detector.
-drifter = ph.DfrEikmeans(n_train=150, window_size=50, k=6, min_points=10)
+drifter = ph.dfr_eikmeans(n_train=150, window_size=50, k=6, min_points=10)
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the EI-kMeans detector
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models

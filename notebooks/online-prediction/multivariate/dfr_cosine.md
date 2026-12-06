@@ -1,6 +1,6 @@
 # Cosine Similarity Online Prediction Example
 
-`DfrCosine` monitors multivariate feature vectors by comparing the window cosine similarity against a baseline reference. In this online prediction workflow, `DfrCosine` is plugged into `AdpRetrain` to monitor **virtual concept drift (multivariate)** and retrain the classifier whenever a drift is reported.
+`dfr_cosine` monitors multivariate feature vectors by comparing the window cosine similarity against a baseline reference. In this online prediction workflow, `dfr_cosine` is plugged into `AdpRetrain` to monitor **virtual concept drift (multivariate)** and retrain the classifier whenever a drift is reported.
 
 **Reference:** Nigenda, D., et al. (2022). *Amazon SageMaker Model Monitor*. ACM SIGKDD. <doi:10.1145/3534678.3539145>
 
@@ -61,11 +61,11 @@ for feature in features:
 
 ```python
 # Instantiate the Cosine detector.
-drifter = ph.DfrCosine(n_reference=100, window_size=25, threshold=0.8)
+drifter = ph.dfr_cosine(n_reference=100, window_size=25, threshold=0.8)
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the Cosine detector
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models
@@ -152,11 +152,11 @@ for feature in features:
 
 ```python
 # Instantiate the Cosine detector.
-drifter = ph.DfrCosine(n_reference=100, window_size=25, threshold=0.8)
+drifter = ph.dfr_cosine(n_reference=100, window_size=25, threshold=0.8)
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the Cosine detector
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models

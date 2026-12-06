@@ -53,7 +53,7 @@ for feature in features:
 ```python
 # Instantiate the KLDIST detector.
 # Compare windows of 100 rows using histograms with 10 bins.
-model = ph.DfrKldist(window_size=100, threshold=0.1, breaks=10)
+model = ph.dfr_kldist(window_size=100, threshold=0.1, breaks=10)
 ```
 
 ```python
@@ -99,7 +99,7 @@ for feature in features:
 ```python
 # Instantiate the KLDIST detector.
 # Compare windows of 100 rows using histograms with 10 bins.
-model = ph.DfrKldist(window_size=100, threshold=0.1, breaks=10)
+model = ph.dfr_kldist(window_size=100, threshold=0.1, breaks=10)
 ```
 
 ```python

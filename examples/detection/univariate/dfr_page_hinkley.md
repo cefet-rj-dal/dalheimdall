@@ -58,7 +58,7 @@ plt.show()
 
 ```
 # Instantiate the Page-Hinkley detector, watching for both increases and decreases of the mean.
-model = ph.DfrPageHinkley(target_feat="serie", min_instances=10, delta=2.0, threshold=15, direction="both")
+model = ph.dfr_page_hinkley(target_feat="serie", min_instances=10, delta=2.0, threshold=15, direction="both")
 ```
 
 

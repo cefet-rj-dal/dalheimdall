@@ -60,11 +60,11 @@ for feature in features:
 # Instantiate the InDiD detector.
 # The first 50 rows after each reset form the reference used to standardize the stream,
 # and the LSTM state restarts every 32 rows, the length of the training sequences.
-drifter = ph.DfrIndid(indid_model, threshold=0.8, horizon=32, reference_size=50)
+drifter = ph.dfr_indid(indid_model, threshold=0.8, horizon=32, reference_size=50)
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the InDiD detector
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models
@@ -131,11 +131,11 @@ for feature in features:
 # Instantiate the InDiD detector.
 # The first 50 rows after each reset form the reference used to standardize the stream,
 # and the LSTM state restarts every 32 rows, the length of the training sequences.
-drifter = ph.DfrIndid(indid_model, threshold=0.8, horizon=32, reference_size=50)
+drifter = ph.dfr_indid(indid_model, threshold=0.8, horizon=32, reference_size=50)
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the InDiD detector
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models

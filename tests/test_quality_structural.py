@@ -1,6 +1,6 @@
 """R-vs-Python parity guard for the structural DDE feature-drift detector (dfr_dde, js test).
 
-``DfrDde`` with the Jensen-Shannon test is deterministic, so on the frozen multivariate stream
+``dfr_dde`` with the Jensen-Shannon test is deterministic, so on the frozen multivariate stream
 the per-step ``drifting`` count matches R ``heimdall`` VALUE-WISE (<= 1e-9) and the per-step
 drift decision matches EXACTLY. Reference develop/parity/structural_ref.json is produced by
 develop/parity/structural.R. See develop/parity.md.
@@ -30,7 +30,7 @@ def _frame():
 
 
 def _builder():
-    return ph.DfrDde(target_feat=["a", "b"], window_size=30, seed=int(_load()["seed"]))
+    return ph.dfr_dde(target_feat=["a", "b"], window_size=30, seed=int(_load()["seed"]))
 
 
 @pytest.mark.skipif(not _REF.exists(), reason="run develop/parity/structural.R")

@@ -58,7 +58,7 @@ plt.show()
 
 ```
 # Instantiate the Levene-based detector.
-model = ph.DfrLbdd(target_feat="serie", window_size=40, alpha=0.01)
+model = ph.dfr_lbdd(target_feat="serie", window_size=40, alpha=0.01)
 ```
 
 

@@ -1,6 +1,6 @@
 # InDiD (Instant Disorder Detection) Online Prediction Example
 
-`DfrIndid` wraps a sequence-to-sequence LSTM model trained with the InDiD (or BCE) loss (`indid()`) to output the probability of a change point at every step of the incoming stream. In this online prediction workflow, `DfrIndid` is plugged into `AdpRetrain` to monitor **virtual concept drift (multivariate)** and retrain the classifier whenever a drift is reported.
+`dfr_indid` wraps a sequence-to-sequence LSTM model trained with the InDiD (or BCE) loss (`indid()`) to output the probability of a change point at every step of the incoming stream. In this online prediction workflow, `dfr_indid` is plugged into `AdpRetrain` to monitor **virtual concept drift (multivariate)** and retrain the classifier whenever a drift is reported.
 
 **Reference:** Romanenkova, E., Stepikin, A., Morozov, M., and Zaytsev, A. (2022). *InDiD: Instant disorder detection via a principled neural network*. Proceedings of the 30th ACM International Conference on Multimedia, 3152-3162. <doi:10.1145/3503161.3548182>
 
@@ -113,11 +113,11 @@ for feature in features:
 # Instantiate the InDiD detector.
 # The first 50 rows after each reset form the reference used to standardize the stream,
 # and the LSTM state restarts every 32 rows, the length of the training sequences.
-drifter = ph.DfrIndid(indid_model, threshold=0.8, horizon=32, reference_size=50)
+drifter = ph.dfr_indid(indid_model, threshold=0.8, horizon=32, reference_size=50)
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the InDiD detector
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models
@@ -148,14 +148,14 @@ print(results)
        batch  tp  fp  tn  fn  drifted  accuracy  precision    recall        f1
     0      1   0   0   0   0    False       NaN        NaN       NaN       NaN
     1      2   0   0   0   0    False       NaN        NaN       NaN       NaN
-    2      3  28   3  19   0    False      0.94   0.903226  1.000000  0.949153
-    3      4  27   3  20   0    False      0.94   0.900000  1.000000  0.947368
-    4      5  21   4  25   0    False      0.92   0.840000  1.000000  0.913043
+    2      3  25   3  19   3    False      0.88   0.892857  0.892857  0.892857
+    3      4  25   2  21   2    False      0.92   0.925926  0.925926  0.925926
+    4      5  21   3  26   0    False      0.94   0.875000  1.000000  0.933333
     5      6  25  25   0   0     True      0.50   0.500000  1.000000  0.666667
     6      7   0   0   0   0    False       NaN        NaN       NaN       NaN
-    7      8  24   0  23   3    False      0.94   1.000000  0.888889  0.941176
-    8      9  21   0  23   6    False      0.88   1.000000  0.777778  0.875000
-    9     10  18   1  26   5    False      0.88   0.947368  0.782609  0.857143
+    7      8  20   0  23   7    False      0.86   1.000000  0.740741  0.851064
+    8      9  26   2  21   1    False      0.94   0.928571  0.962963  0.945455
+    9     10  20   4  23   3    False      0.86   0.833333  0.869565  0.851064
 
 
 
@@ -164,7 +164,7 @@ print(results)
 print(f"Precision {sim.summary['precision']} Recall {sim.summary['recall']} F1 {sim.summary['f1']} Accuracy {sim.summary['accuracy']}")
 ```
 
-    Precision 0.82 Recall 0.9213483146067416 F1 0.8677248677248677 Accuracy 0.8571428571428571
+    Precision 0.8059701492537313 Recall 0.9101123595505618 F1 0.8548812664907652 Accuracy 0.8428571428571429
 
 
 
@@ -267,11 +267,11 @@ for feature in features:
 # Instantiate the InDiD detector.
 # The first 50 rows after each reset form the reference used to standardize the stream,
 # and the LSTM state restarts every 32 rows, the length of the training sequences.
-drifter = ph.DfrIndid(indid_model, threshold=0.8, horizon=32, reference_size=50)
+drifter = ph.dfr_indid(indid_model, threshold=0.8, horizon=32, reference_size=50)
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the InDiD detector
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models
@@ -302,14 +302,14 @@ print(results)
        batch  tp  fp  tn  fn  drifted  accuracy  precision    recall        f1
     0      1   0   0   0   0    False       NaN        NaN       NaN       NaN
     1      2   0   0   0   0    False       NaN        NaN       NaN       NaN
-    2      3  28   3  19   0    False      0.94   0.903226  1.000000  0.949153
-    3      4  27   3  20   0    False      0.94   0.900000  1.000000  0.947368
-    4      5  21   4  25   0    False      0.92   0.840000  1.000000  0.913043
-    5      6  11  12  13  14     True      0.48   0.478261  0.440000  0.458333
+    2      3  25   3  19   3    False      0.88   0.892857  0.892857  0.892857
+    3      4  25   2  21   2    False      0.92   0.925926  0.925926  0.925926
+    4      5  21   3  26   0    False      0.94   0.875000  1.000000  0.933333
+    5      6  12  11  14  13     True      0.52   0.521739  0.480000  0.500000
     6      7   0   0   0   0    False       NaN        NaN       NaN       NaN
-    7      8  17  13  10  10    False      0.54   0.566667  0.629630  0.596491
-    8      9  17  11  12  10    False      0.58   0.607143  0.629630  0.618182
-    9     10  11  18   9  12    False      0.40   0.379310  0.478261  0.423077
+    7      8  17   9  14  10    False      0.62   0.653846  0.629630  0.641509
+    8      9  11  13  10  16    False      0.42   0.458333  0.407407  0.431373
+    9     10   9  16  11  14    False      0.40   0.360000  0.391304  0.375000
 
 
 
@@ -318,7 +318,7 @@ print(results)
 print(f"Precision {sim.summary['precision']} Recall {sim.summary['recall']} F1 {sim.summary['f1']} Accuracy {sim.summary['accuracy']}")
 ```
 
-    Precision 0.673469387755102 Recall 0.7415730337078652 F1 0.7058823529411764 Accuracy 0.6857142857142857
+    Precision 0.6779661016949152 Recall 0.6741573033707865 F1 0.676056338028169 Accuracy 0.6714285714285714
 
 
 
@@ -387,5 +387,5 @@ plt.show()
 print(f"Successfull run at {datetime.now()}")
 ```
 
-    Successfull run at 2026-12-04 20:18:11.727154
+    Successfull run at 2026-12-06 16:43:08.834173
 

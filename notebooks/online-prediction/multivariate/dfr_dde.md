@@ -1,6 +1,6 @@
 # Domino Drift Effect (DDE) Online Prediction Example
 
-`DfrDde` monitors a subset of features and estimates drift probabilities on correlated unmonitored features. In this online prediction workflow, `DfrDde` is plugged into `AdpRetrain` to monitor **virtual concept drift (multivariate)** and retrain the classifier whenever a drift is reported.
+`dfr_dde` monitors a subset of features and estimates drift probabilities on correlated unmonitored features. In this online prediction workflow, `dfr_dde` is plugged into `AdpRetrain` to monitor **virtual concept drift (multivariate)** and retrain the classifier whenever a drift is reported.
 
 **Reference:** Szűcs, G., and Németh, M. (2025). *Domino drift effect approach for probability estimation of feature drift in high-dimensional data*. KAIS, 67, 4597-4621. <doi:10.1007/s10115-025-02362-0>
 
@@ -62,11 +62,11 @@ for feature in features:
 ```python
 # Instantiate the DDE detector.
 # Monitor serie1 and estimate the drift probability of the correlated serie2.
-drifter = ph.DfrDde(monitored=["serie1"], test="ks", threshold=0.05, window_size=100, monitoring_step=25)
+drifter = ph.dfr_dde(monitored=["serie1"], test="ks", threshold=0.05, window_size=100, monitoring_step=25)
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the DDE detector
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models
@@ -154,11 +154,11 @@ for feature in features:
 ```python
 # Instantiate the DDE detector.
 # Monitor serie1 and estimate the drift probability of the correlated serie2.
-drifter = ph.DfrDde(monitored=["serie1"], test="ks", threshold=0.05, window_size=100, monitoring_step=25)
+drifter = ph.dfr_dde(monitored=["serie1"], test="ks", threshold=0.05, window_size=100, monitoring_step=25)
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the DDE detector
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models

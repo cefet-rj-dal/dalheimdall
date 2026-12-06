@@ -1,6 +1,6 @@
 # Maximum Concept Discrepancy (MCD-DD) Online Prediction Example
 
-`DfrMcd` trains a contrastive set encoder on sub-windows and signals drift when concept discrepancy exceeds a learned quantile. In this online prediction workflow, `DfrMcd` is plugged into `AdpRetrain` to monitor **virtual concept drift (multivariate)** and retrain the classifier whenever a drift is reported.
+`dfr_mcd` trains a contrastive set encoder on sub-windows and signals drift when concept discrepancy exceeds a learned quantile. In this online prediction workflow, `dfr_mcd` is plugged into `AdpRetrain` to monitor **virtual concept drift (multivariate)** and retrain the classifier whenever a drift is reported.
 
 **Reference:** Wan, K., Liang, Y., and Yoon, S. (2024). *Online drift detection with maximum concept discrepancy*. ACM SIGKDD. <doi:10.1145/3637528.3672016>
 
@@ -61,11 +61,11 @@ for feature in features:
 
 ```python
 # Instantiate the MCD-DD detector.
-drifter = ph.DfrMcd(window_size=100, n_sub=5, m=10, k=4, hidden_size=12, output_size=12, epochs=1, seed=1)
+drifter = ph.dfr_mcd(window_size=100, n_sub=5, m=10, k=4, hidden_size=12, output_size=12, epochs=1, seed=1)
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the MCD-DD detector
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models
@@ -152,11 +152,11 @@ for feature in features:
 
 ```python
 # Instantiate the MCD-DD detector.
-drifter = ph.DfrMcd(window_size=100, n_sub=5, m=10, k=4, hidden_size=12, output_size=12, epochs=1, seed=1)
+drifter = ph.dfr_mcd(window_size=100, n_sub=5, m=10, k=4, hidden_size=12, output_size=12, epochs=1, seed=1)
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the MCD-DD detector
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models

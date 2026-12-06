@@ -1,6 +1,6 @@
 # Population Stability Index (PSI) Example
 
-`DfrPsi` computes the Population Stability Index per feature over quantile bins of a baseline reference window and flags **virtual concept drift** when any feature's PSI exceeds `threshold` (commonly `0.1` for moderate drift and `0.25` for major drift).
+`dfr_psi` computes the Population Stability Index per feature over quantile bins of a baseline reference window and flags **virtual concept drift** when any feature's PSI exceeds `threshold` (commonly `0.1` for moderate drift and `0.25` for major drift).
 
 **Reference:** Kurian, F., and Allali, J. (2024). *Population Stability Index for monitoring model inputs*. Journal of Data, Information and Management.
 
@@ -69,7 +69,7 @@ for feature in features:
 ```
 # Instantiate the PSI detector.
 # Use the first 200 rows as reference and windows of 50 rows.
-model = ph.DfrPsi(n_reference=200, window_size=50, threshold=0.5)
+model = ph.dfr_psi(n_reference=200, window_size=50, threshold=0.5)
 ```
 
 
@@ -149,7 +149,7 @@ for feature in features:
 ```
 # Instantiate the PSI detector.
 # Use the first 200 rows as reference and windows of 50 rows.
-model = ph.DfrPsi(n_reference=200, window_size=50, threshold=0.5)
+model = ph.dfr_psi(n_reference=200, window_size=50, threshold=0.5)
 ```
 
 

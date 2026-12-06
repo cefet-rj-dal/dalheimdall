@@ -1,6 +1,6 @@
 # Levene-Based Drift Detection (LBDD) Online Prediction Example
 
-`DfrLbdd` compares the variability of a historical and a recent window of the monitored feature (`serie1`) with Levene's test, so it targets changes in the spread of the signal rather than in its level. In this online prediction workflow, `DfrLbdd` is plugged into `AdpRetrain` to monitor **virtual concept drift (univariate)** and retrain the classifier whenever a drift is reported.
+`dfr_lbdd` compares the variability of a historical and a recent window of the monitored feature (`serie1`) with Levene's test, so it targets changes in the spread of the signal rather than in its level. In this online prediction workflow, `dfr_lbdd` is plugged into `AdpRetrain` to monitor **virtual concept drift (univariate)** and retrain the classifier whenever a drift is reported.
 
 **Reference:** Giusti, L., Carvalho, L., Gomes, A. T., Coutinho, R., Soares, J., and Ogasawara, E. (2021). *Analysing flight delay under concept drift*. Evolving Systems. <doi:10.1007/s12530-021-09415-z>
 
@@ -61,11 +61,11 @@ for feature in features:
 
 ```python
 # Instantiate the LBDD detector.
-drifter = ph.DfrLbdd(target_feat="serie1", alpha=0.01, window_size=200)
+drifter = ph.dfr_lbdd(target_feat="serie1", alpha=0.01, window_size=200)
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the LBDD detector
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models
@@ -152,11 +152,11 @@ for feature in features:
 
 ```python
 # Instantiate the LBDD detector.
-drifter = ph.DfrLbdd(target_feat="serie1", alpha=0.01, window_size=200)
+drifter = ph.dfr_lbdd(target_feat="serie1", alpha=0.01, window_size=200)
 
 # Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=seed),  # Decision Tree Classifier
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
     drift_method=drifter,  # Using the LBDD detector
     norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
     warmup_size=warmup_size,  # Warmup size used to train models

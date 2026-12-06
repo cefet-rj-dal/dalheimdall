@@ -24,10 +24,10 @@ from ..utils import (
     trim_window,
 )
 
-__all__ = ["DfrAdwin", "DfrKswin", "DfrLbdd", "DfrMcdd", "DfrPageHinkley"]
+__all__ = ["dfr_adwin", "dfr_kswin", "dfr_lbdd", "dfr_mcdd", "dfr_page_hinkley"]
 
 
-class DfrAdwin(DistBased):
+class dfr_adwin(DistBased):
     """ADWIN (Adaptive Windowing) sequential change detector.
 
     Maintains a variable-length window compressed into an exponential histogram
@@ -214,10 +214,10 @@ class DfrAdwin(DistBased):
             self.drifted = True
         return has_drift
 
-    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> DfrAdwin:
+    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> dfr_adwin:
         return fit_vector_stream(self, data, output_names=["width"])
 
-    def reset_state(self) -> DfrAdwin:
+    def reset_state(self) -> dfr_adwin:
         self.drifted = False
         self.state = self._fresh_state()
         self.last_drifter_output = None
@@ -225,7 +225,7 @@ class DfrAdwin(DistBased):
         return self
 
 
-class DfrPageHinkley(DistBased):
+class dfr_page_hinkley(DistBased):
     """Page-Hinkley sequential change-point detector.
 
     Monitors the exponentially weighted cumulative deviation of a univariate
@@ -347,10 +347,10 @@ class DfrPageHinkley(DistBased):
 
         return False
 
-    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> DfrPageHinkley:
+    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> dfr_page_hinkley:
         return fit_vector_stream(self, data, output_names=["ph_statistic"])
 
-    def reset_state(self) -> DfrPageHinkley:
+    def reset_state(self) -> dfr_page_hinkley:
         self.drifted = False
         self.state = self._fresh_state()
         self.last_drifter_output = None
@@ -358,7 +358,7 @@ class DfrPageHinkley(DistBased):
         return self
 
 
-class DfrKswin(DistBased):
+class dfr_kswin(DistBased):
     """Kolmogorov-Smirnov Windowing (KSWIN) drift detector.
 
     Nonparametric window-based detector that compares the most recent
@@ -494,10 +494,10 @@ class DfrKswin(DistBased):
 
         return False
 
-    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> DfrKswin:
+    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> dfr_kswin:
         return fit_vector_stream(self, data, output_names=["D", "p"])
 
-    def reset_state(self) -> DfrKswin:
+    def reset_state(self) -> dfr_kswin:
         self.drifted = False
         current_window = list(self.state["window"])
         self.state = {
@@ -516,7 +516,7 @@ class DfrKswin(DistBased):
         return self
 
 
-class DfrLbdd(DistBased):
+class dfr_lbdd(DistBased):
     """Levene-Based Drift Detection (LBDD) for changes in dispersion/spread.
 
     Window-based detector that compares the variability of the reference
@@ -526,7 +526,7 @@ class DfrLbdd(DistBased):
     drift**.
 
     LBDD reacts only to changes in spread/variance; shifts in location with
-    unchanged dispersion are not detected (combine with :class:`DfrMcdd` when
+    unchanged dispersion are not detected (combine with :class:`dfr_mcdd` when
     both location and spread matter). When ``levene_p < alpha``, a drift is
     signalled and the window is trimmed to its most recent half. Missing
     (``NaN``) observations are skipped.
@@ -626,10 +626,10 @@ class DfrLbdd(DistBased):
 
         return False
 
-    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> DfrLbdd:
+    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> dfr_lbdd:
         return fit_vector_stream(self, data, output_names=["levene_p"])
 
-    def reset_state(self) -> DfrLbdd:
+    def reset_state(self) -> dfr_lbdd:
         self.drifted = False
         self.state = {
             "window_size": self._window_size,
@@ -645,7 +645,7 @@ class DfrLbdd(DistBased):
         return self
 
 
-class DfrMcdd(DistBased):
+class dfr_mcdd(DistBased):
     """Mean Comparison Drift Detection (MCDD) for changes in central tendency.
 
     Window-based detector that compares the location of the reference (oldest)
@@ -657,7 +657,7 @@ class DfrMcdd(DistBased):
     (when each half has at least 3 unique values and at most 5000 observations);
     if both p-values exceed ``normality_alpha``, Welch's two-sample t-test is
     applied, otherwise a two-sided Wilcoxon rank-sum (Mann-Whitney U) test is
-    used. MCDD reacts only to shifts in location (combine with :class:`DfrLbdd`
+    used. MCDD reacts only to shifts in location (combine with :class:`dfr_lbdd`
     to also monitor spread). When ``comparison_p < alpha``, a drift is signalled
     and the window is trimmed to its most recent half. Missing (``NaN``)
     observations are skipped.
@@ -788,12 +788,12 @@ class DfrMcdd(DistBased):
 
         return False
 
-    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> DfrMcdd:
+    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> dfr_mcdd:
         return fit_vector_stream(
             self, data, output_names=["old_shapiro_p", "new_shapiro_p", "comparison_p"]
         )
 
-    def reset_state(self) -> DfrMcdd:
+    def reset_state(self) -> dfr_mcdd:
         self.drifted = False
         self.state = {
             "window_size": self._window_size,

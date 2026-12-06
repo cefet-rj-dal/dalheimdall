@@ -20,7 +20,7 @@ plt.scatter(np.arange(len(serie)), serie["serie"], s=10, facecolors="none", edge
 plt.show()
 
 # Instantiate the Page-Hinkley detector, watching for both increases and decreases of the mean.
-model = ph.DfrPageHinkley(target_feat="serie", min_instances=10, delta=2.0, threshold=15, direction="both")
+model = ph.dfr_page_hinkley(target_feat="serie", min_instances=10, delta=2.0, threshold=15, direction="both")
 
 # Run the sequential detection loop and record every drift alarm.
 sim = ph.StreamDetection(model).fit(serie["serie"])
