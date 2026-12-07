@@ -155,3 +155,11 @@ construído sobre **pydaltoolbox** e preservando a **Experiment Line** (`fit`/`u
   `pyproject.toml`, `__init__.py`, teste de versão); R `1.5.707 → 1.5.717` (`DESCRIPTION`, `NEWS.md`).
 - **Nota de ambiente:** `Rscript` via Git Bash dá segfault (reticulate sob MSYS2); rodar R via
   PowerShell. Render de exemplos R em processos separados por arquivo (robusto).
+
+
+## Governança unificada de documentação/paridade e alinhamento Boeing — 1.5.737 (2026-12-06)
+
+- Adotada a autoridade única `develop/documentation_authority.md` e consolidada a paridade em duas camadas (Design/API + Behavioral) no único `develop/parity.md` (removido `mapeamento.md`).
+- Padronizados logo, badges dinâmicos (incluindo `img.shields.io/pypi/dm/dalheimdall`) e `[project.urls]` (`Examples`) sem versões fixas no `README.md`.
+- Formalizada a política de versionamento Boeing conduzida pelo Python e alinhada a versão para **1.5.737** (+1 sequência Boeing sobre o R 1.5.727).
+

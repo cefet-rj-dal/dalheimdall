@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "dalheimdall"
-version = "1.0.727"
+version = "1.5.737"
 description = "Drift Adaptable Models (Python port of the R heimdall package)"
 readme = "README.md"
 requires-python = ">=3.9"

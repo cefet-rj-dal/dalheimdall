@@ -72,8 +72,8 @@ Contrato/higiene e invariantes-scipy separados em `test_quality_contract.py` /
       (retrain/recur) sobre stream congelado.
 
 ### Fechamento (M-E5 restante)
-- [ ] Construir `develop/mapeamento.md` com a matriz autoritativa de todos os detectores
-      (categoria × R → Py × veredito), espelhando `pytspredit/develop/mapeamento.md`.
+- [ ] Construir `develop/parity.md` com a matriz autoritativa de todos os detectores
+      (categoria × R → Py × veredito), espelhando `pytspredit/develop/parity.md`.
 - [ ] Atualizar `parity.md §6` marcando M-E4/M-E5 como **done** e a tabela §5 sem linhas `(rollout)`.
 - [ ] `pytest -q` verde no pacote inteiro; `ruff check src tests` 0 erros; commit + push.
 

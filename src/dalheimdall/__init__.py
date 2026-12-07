@@ -40,8 +40,8 @@ from .adaptive import (
     recurrent_incremental,
 )
 from .base import (
-    DfrInactive,
     DfrCrisp,
+    DfrInactive,
     DfrPassive,
     DistBased,
     Drifter,
@@ -75,8 +75,8 @@ from .detectors import (
     DfrEcdd,
     DfrEddm,
     DfrEikmeans,
-    DfrFedd,
     DfrFastlr,
+    DfrFedd,
     DfrGreedyks,
     DfrHddm,
     DfrIks,
@@ -138,7 +138,7 @@ from .norm import NrmBase, NrmMemory
 from .simulation import StreamDetection, StreamPrediction
 from .transforms import OneHot, TransPipeline
 
-__version__ = "1.0.727"
+__version__ = "1.5.737"
 
 __all__ = [
     "IKS",
@@ -151,14 +151,15 @@ __all__ = [
     "DfrAdwin",
     "DfrAedd",
     "DfrCosine",
+    "DfrCrisp",
     "DfrCusum",
     "DfrDde",
     "DfrDdm",
     "DfrEcdd",
     "DfrEddm",
     "DfrEikmeans",
-    "DfrFedd",
     "DfrFastlr",
+    "DfrFedd",
     "DfrGreedyks",
     "DfrHddm",
     "DfrIks",
@@ -171,7 +172,6 @@ __all__ = [
     "DfrMcd",
     "DfrMcdd",
     "DfrMmqt",
-    "DfrCrisp",
     "DfrOnlinebcp",
     "DfrPadd",
     "DfrPageHinkley",

@@ -1,6 +1,9 @@
 # <img src='https://raw.githubusercontent.com/cefet-rj-dal/heimdall/main/inst/logo.png' alt='Logo do pacote heimdall' align='centre' height='150' width='129'/> dalheimdall
 
-[![Python versions](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
+[![PyPI version](https://img.shields.io/pypi/v/dalheimdall.svg)](https://pypi.org/project/dalheimdall/)
+[![PyPI Downloads](https://img.shields.io/pypi/dm/dalheimdall)](https://pypi.org/project/dalheimdall/)
+[![Python versions](https://img.shields.io/pypi/pyversions/dalheimdall.svg)](https://pypi.org/project/dalheimdall/)
+[![GitHub Stars](https://img.shields.io/github/stars/cefet-rj-dal/dalheimdall?logo=Github)](https://github.com/cefet-rj-dal/dalheimdall)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/cefet-rj-dal/dalheimdall/blob/main/LICENSE)
 
 Python port of the R [heimdall](https://github.com/cefet-rj-dal/heimdall) package —

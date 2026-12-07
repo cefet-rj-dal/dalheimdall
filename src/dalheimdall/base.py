@@ -22,8 +22,8 @@ from .utils import (
 )
 
 __all__ = [
-    "DfrInactive",
     "DfrCrisp",
+    "DfrInactive",
     "DfrPassive",
     "DistBased",
     "DriftWorkflow",

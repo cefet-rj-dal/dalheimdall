@@ -2,8 +2,8 @@
 
 Reproducible artifacts that verify, family by family, that `dalheimdall` reproduces the R
 package `heimdall` (concept-drift detection over streams). Methodology and the verdict matrix:
-`../parity.md`. Cross-port uniformization standard:
-`../../../pydaltoolbox/develop/parity-uniformizacao.md`.
+`../parity.md`. Canonical cross-port parity authority:
+`../../../pydaltoolbox/develop/parity.md` (§11).
 
 **Profile:** R — *reimplementation* (R and Python are independent implementations; most
 detectors are deterministic given the stream, so the per-step statistic is compared ≤1e-9 and
