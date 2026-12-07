@@ -12,7 +12,7 @@ from typing import Any
 import numpy as np
 from pydaltoolbox import DalBase
 
-from ..base import DfrPassive, Drifter
+from ..base import Drifter, dfr_passive
 
 __all__ = [
     "LearnedLimit",
@@ -88,7 +88,7 @@ class RecStable(RecordPolicy):
     """
 
     def record_limits(self, drifted: bool, drift_method: Drifter) -> bool:
-        return not (bool(drifted) and not isinstance(drift_method, DfrPassive))
+        return not (bool(drifted) and not isinstance(drift_method, dfr_passive))
 
 
 class LearnedLimit:

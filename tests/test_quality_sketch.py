@@ -1,6 +1,6 @@
 """R-vs-Python parity guard for the incremental Kolmogorov-Smirnov detector (IKS).
 
-``DfrIks`` breaks ties with a seeded LCG, so with the SAME fixed seed on both sides the KS
+``dfr_iks`` breaks ties with a seeded LCG, so with the SAME fixed seed on both sides the KS
 statistic ``D`` and the drift decision are reproducible: the per-step ``D`` matches R
 ``heimdall`` VALUE-WISE (<= 1e-9, in fact exactly) and the per-step drift decision matches
 EXACTLY. Reference develop/parity/sketch_ref.json is produced by develop/parity/sketch.R.
@@ -30,7 +30,7 @@ def _frame():
 
 
 def _builder():
-    return ph.DfrIks(target_feat="x", window_size=40, seed=int(_load()["seed"]))
+    return ph.dfr_iks(target_feat="x", window_size=40, seed=int(_load()["seed"]))
 
 
 @pytest.mark.skipif(not _REF.exists(), reason="run develop/parity/sketch.R")

@@ -26,7 +26,7 @@ def test_dfr_padd_detects_shift():
     shifted = pd.DataFrame(rng.normal(4.0, 0.4, size=(40, 2)), columns=["x1", "x2"])
     stream = pd.concat([base, shifted], ignore_index=True)
 
-    det = ph.DfrPadd(
+    det = ph.dfr_padd(
         chunk_size=20,
         alpha=0.05,
         threshold=0.17,
@@ -48,7 +48,7 @@ def test_dfr_mcd_detects_shift():
     shifted = pd.DataFrame(rng.normal(6.0, 0.4, size=(40, 2)), columns=["x1", "x2"])
     stream = pd.concat([base, shifted], ignore_index=True)
 
-    det = ph.DfrMcd(
+    det = ph.dfr_mcd(
         window_size=40,
         n_sub=4,
         m=5,
@@ -74,7 +74,7 @@ def test_indid_train_predict_and_detector():
     # Post-change probability should be higher than pre-change probability on average
     assert float(probs[:, 14:].mean()) > float(probs[:, :10].mean())
 
-    det = ph.DfrIndid(model, threshold=0.5)
+    det = ph.dfr_indid(model, threshold=0.5)
     det.fit(pd.DataFrame(x_train[0], columns=["x1", "x2"]))
     assert det.drifter_output is not None
     assert len(det.drifter_output) == 24
@@ -86,19 +86,19 @@ def test_indid_reference_is_recollected_after_each_drift():
     model = ph.indid(x_train, y_train, hidden_size=8, epochs=5, learning_rate=0.05, seed=21)
     # threshold=0 makes every scored observation a drift, exposing the reset cycle:
     # 5 reference rows (not scored), 1 scored row (drift), 5 new reference rows, ...
-    det = ph.DfrIndid(model, threshold=0.0, reference_size=5)
+    det = ph.dfr_indid(model, threshold=0.0, reference_size=5)
     det.fit(pd.DataFrame(np.random.default_rng(1).standard_normal((18, 2)), columns=["x1", "x2"]))
     scored = det.drifter_output["probability"].notna().to_numpy()
     assert np.flatnonzero(scored).tolist() == [5, 11, 17]
 
     with pytest.raises(ValueError):
-        ph.DfrIndid(model, reference_size=0)
+        ph.dfr_indid(model, reference_size=0)
 
 
 def test_wwaggr_reference_is_recollected_after_each_drift():
     x_train, y_train = _make_shift_sequences(n=6, length=20, dim=2, seed=44)
     ens = ph.cpd_ensemble_fit(x_train, y_train, model="bce", n_models=2, epochs=3, hidden_size=4, seed=44)
-    det = ph.DfrWwAggr(ens, threshold=-1.0, window_size=1, reference_size=4)
+    det = ph.dfr_wwaggr(ens, threshold=-1.0, window_size=1, reference_size=4)
     det.fit(pd.DataFrame(np.random.default_rng(2).standard_normal((15, 2)), columns=["x1", "x2"]))
     drifts = np.flatnonzero(det.drifter_output["drift"].to_numpy() == 1.0).tolist()
     assert drifts[0] >= 4  # nothing is scored while the first reference is collected
@@ -126,7 +126,7 @@ def test_tscp2_ts2vec_calibrate_and_wwaggr():
         agg = ph.wwaggr(sc, method=method, window_size=3)
         assert agg.shape == (6, 32)
 
-    det = ph.DfrWwAggr(ens, threshold=0.05, method="wasserstein", window_size=3)
+    det = ph.dfr_wwaggr(ens, threshold=0.05, method="wasserstein", window_size=3)
     det.fit(pd.DataFrame(x_train[0], columns=["x1", "x2"]))
     assert det.drifter_output is not None
     assert len(det.drifter_output) == 32

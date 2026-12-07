@@ -33,7 +33,7 @@ monitored[features] = dal.MinMax().fit(monitored).transform(monitored)
 
 # Instantiate the QTS detector.
 # Use the first 200 rows as reference and windows of 50 rows.
-model = ph.DfrQts(window_size=50, reference_size=200, height=3, recent=0.2)
+model = ph.dfr_qts(window_size=50, reference_size=200, height=3, recent=0.2)
 
 # Process the stream sequentially and store the drift alarms.
 sim = ph.StreamDetection(model).fit(monitored)
@@ -69,7 +69,7 @@ monitored[features] = dal.MinMax().fit(monitored).transform(monitored)
 
 # Instantiate the QTS detector.
 # Use the first 200 rows as reference and windows of 50 rows.
-model = ph.DfrQts(window_size=50, reference_size=200, height=3, recent=0.2)
+model = ph.dfr_qts(window_size=50, reference_size=200, height=3, recent=0.2)
 
 # Process the stream sequentially and store the drift alarms.
 sim = ph.StreamDetection(model).fit(monitored)

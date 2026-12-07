@@ -20,7 +20,7 @@ plt.scatter(np.arange(len(serie)), serie["serie"], s=10, facecolors="none", edge
 plt.show()
 
 # Instantiate the passive baseline.
-model = ph.DfrPassive()
+model = ph.dfr_passive()
 
 # Run the usual streaming loop.
 sim = ph.StreamDetection(model).fit(serie["serie"])

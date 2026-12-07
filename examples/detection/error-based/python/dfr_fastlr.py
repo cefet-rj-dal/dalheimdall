@@ -21,7 +21,7 @@ plt.scatter(np.arange(len(data)), data["error"], s=10, facecolors="none", edgeco
 plt.show()
 
 # Instantiate the FastLR detector.
-model = ph.DfrFastlr()
+model = ph.dfr_fastlr()
 
 # Process the stream sequentially and store the drift alarms.
 sim = ph.StreamDetection(model).fit(data["error"])

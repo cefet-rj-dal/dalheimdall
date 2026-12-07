@@ -21,7 +21,7 @@ plt.scatter(np.arange(len(data)), data["error"], s=10, facecolors="none", edgeco
 plt.show()
 
 # Instantiate the HDDM_A detector.
-model = ph.DfrHddm()
+model = ph.dfr_hddm()
 
 # Process the stream sequentially and record the detector alarms.
 sim = ph.StreamDetection(model).fit(data["error"])

@@ -1,6 +1,6 @@
 # InDiD (Instant Disorder Detection) Example
 
-`DfrIndid` wraps a sequence-to-sequence LSTM model trained with the InDiD (or BCE) loss (`indid()`) to output the probability of a change point at every step of an incoming stream. It detects **virtual concept drift**.
+`dfr_indid` wraps a sequence-to-sequence LSTM model trained with the InDiD (or BCE) loss (`indid()`) to output the probability of a change point at every step of an incoming stream. It detects **virtual concept drift**.
 
 **Reference:** Romanenkova, E., Stepikin, A., Morozov, M., and Zaytsev, A. (2022). *InDiD: Instant disorder detection via a principled neural network*. Proceedings of the 30th ACM International Conference on Multimedia, 3152-3162. <doi:10.1145/3503161.3548182>
 
@@ -82,7 +82,7 @@ for feature in features:
 # Instantiate the InDiD detector.
 # The first 30 rows after each reset form the reference used to standardize the stream,
 # and the LSTM state restarts every 32 rows, the length of the training sequences.
-model = ph.DfrIndid(indid_model, threshold=0.8, horizon=32, reference_size=30)
+model = ph.dfr_indid(indid_model, threshold=0.8, horizon=32, reference_size=30)
 ```
 
 ```python
@@ -129,7 +129,7 @@ for feature in features:
 # Instantiate the InDiD detector.
 # The first 30 rows after each reset form the reference used to standardize the stream,
 # and the LSTM state restarts every 32 rows, the length of the training sequences.
-model = ph.DfrIndid(indid_model, threshold=0.8, horizon=32, reference_size=30)
+model = ph.dfr_indid(indid_model, threshold=0.8, horizon=32, reference_size=30)
 ```
 
 ```python

@@ -1,6 +1,6 @@
 """Student-teacher, prototype OOD, and ensemble drift detectors: STUDD, PROTON, CEDD/FEDD.
 
-Mirrors ``dfr_studd.R``, ``dfr_proton.R``, and ``dfr_ensemble.R`` from the R
+Mirrors ``dfr_studd.R``, ``dfr_proton.R``, and ``dfr_fedd.R`` from the R
 ``heimdall`` package.
 """
 from __future__ import annotations
@@ -24,9 +24,9 @@ from ..utils import (
     fit_row_stream,
     select_features,
 )
-from .univariate import DfrPageHinkley
+from .univariate import dfr_page_hinkley
 
-__all__ = ["DfrFedd", "DfrProton", "DfrStudd", "ensemble_vote"]
+__all__ = ["dfr_fedd", "dfr_proton", "dfr_studd", "ensemble_vote"]
 
 
 # =============================================================================
@@ -34,7 +34,7 @@ __all__ = ["DfrFedd", "DfrProton", "DfrStudd", "ensemble_vote"]
 # =============================================================================
 
 
-class DfrStudd(MvDistBased):
+class dfr_studd(MvDistBased):
     """Student-Teacher Unsupervised Drift Detection (STUDD).
 
     Trains a teacher classifier on an initial labelled window of
@@ -43,7 +43,7 @@ class DfrStudd(MvDistBased):
     labels are consumed: each incoming observation is classified by both models,
     and the binary mimicking disagreement (``1.0`` when teacher and student
     disagree, ``0.0`` otherwise) is fed to a univariate change detector
-    (``DfrPageHinkley(delta=0.001)`` by default). Because monitoring relies
+    (``dfr_page_hinkley(delta=0.001)`` by default). Because monitoring relies
     solely on input-driven model disagreement rather than true labels, it
     targets **virtual concept drift**. When an alarm fires, labels from the
     most recent ``window_size`` observations are used to retrain the teacher
@@ -59,7 +59,7 @@ class DfrStudd(MvDistBased):
             deep copy of ``teacher``.
         detector: Univariate drift detector (``DistBased`` or ``ErrorBased``,
             not ``MvDistBased``) monitoring the mimicking error stream.
-            Defaults to ``DfrPageHinkley(delta=0.001)``.
+            Defaults to ``dfr_page_hinkley(delta=0.001)``.
         window_size: Number of observations in the initial training window and
             in the retraining window requested after each drift.
         student_memory: Observations used to retrain the student after a drift:
@@ -113,12 +113,12 @@ class DfrStudd(MvDistBased):
         super().__init__(target_feat=target_feat)
         student = copy.deepcopy(teacher) if student is None else student
         if not isinstance(teacher, Classification) or not isinstance(student, Classification):
-            raise TypeError("DfrStudd: teacher and student must be pydaltoolbox Classification objects")
+            raise TypeError("dfr_studd: teacher and student must be pydaltoolbox Classification objects")
         if teacher.attribute != student.attribute or teacher.slevels != student.slevels:
-            raise ValueError("DfrStudd: teacher and student must have the same attribute and levels")
-        detector = DfrPageHinkley(delta=0.001) if detector is None else detector
+            raise ValueError("dfr_studd: teacher and student must have the same attribute and levels")
+        detector = dfr_page_hinkley(delta=0.001) if detector is None else detector
         if not isinstance(detector, (DistBased, ErrorBased)) or isinstance(detector, MvDistBased):
-            raise TypeError("DfrStudd: detector must be a univariate drift detector")
+            raise TypeError("dfr_studd: detector must be a univariate drift detector")
         if student_memory not in ("all", "window"):
             raise ValueError(f"student_memory must be 'all' or 'window', got '{student_memory}'")
 
@@ -144,7 +144,7 @@ class DfrStudd(MvDistBased):
         cols = self.state["features"]
         keep = [i for i, lbl in enumerate(labels) if lbl is not None]
         if not keep:
-            raise ValueError("DfrStudd: no label is available to train the teacher")
+            raise ValueError("dfr_studd: no label is available to train the teacher")
         x_df = pd.DataFrame([x_rows[i] for i in keep], columns=cols)
         y_vals = [str(labels[i]) for i in keep]
         present = [lv for lv in self._slevels if lv in set(y_vals)] if self._slevels else sorted(set(y_vals))
@@ -177,7 +177,7 @@ class DfrStudd(MvDistBased):
     def update_state(self, value: Any, **kwargs: Any) -> bool:
         df = value if isinstance(value, pd.DataFrame) else pd.DataFrame([value])
         if self._fit_teacher and self._attribute not in df.columns:
-            raise ValueError(f"DfrStudd: label column '{self._attribute}' is not in the data")
+            raise ValueError(f"dfr_studd: label column '{self._attribute}' is not in the data")
         raw_lbl = df[self._attribute].iloc[0] if self._attribute in df.columns else None
         label = None if (raw_lbl is None or pd.isna(raw_lbl)) else str(raw_lbl)
 
@@ -187,7 +187,7 @@ class DfrStudd(MvDistBased):
         if self.state["features"] is None:
             self.state["features"] = cols
         elif cols != self.state["features"]:
-            raise ValueError("DfrStudd: the monitored features changed during the stream")
+            raise ValueError("dfr_studd: the monitored features changed during the stream")
 
         vals = [row[c] for c in cols]
         if any(math.isnan(v) for v in vals):
@@ -232,10 +232,31 @@ class DfrStudd(MvDistBased):
             self.drifted = True
         return drift
 
-    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> DfrStudd:
+    def drifter_input(self, ctx: Mapping[str, Any]) -> dict[str, Any]:
+        """Pass the batch features plus the label column inside a workflow.
+
+        Inside :class:`~dalheimdall.adaptive.AdpRetrain`, the batch labels are
+        appended under the teacher's ``attribute``, so the teacher can be trained
+        on the initial window and retrained after each drift. The labels are
+        never used for monitoring itself.
+
+        Porting:
+            Mirrors ``dfr_studd.R`` (``drifter_input.dfr_studd``). Fidelity: exact.
+        """
+        features = ctx["features"]
+        df = features if isinstance(features, pd.DataFrame) else pd.DataFrame(features)
+        df = df.reset_index(drop=True)
+        y = ctx.get("y")
+        if self._fit_teacher and y is not None and self._attribute not in df.columns:
+            labels = y.iloc[:, 0] if isinstance(y, pd.DataFrame) else pd.Series(y)
+            values = [None if pd.isna(v) else str(v) for v in labels]
+            df = df.assign(**{self._attribute: values})
+        return {"value": df, "rows": list(range(len(df)))}
+
+    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> dfr_studd:
         return fit_row_stream(self, data)
 
-    def reset_state(self) -> DfrStudd:
+    def reset_state(self) -> dfr_studd:
         self.drifted = False
         self.detector.reset_state()
         self.last_drifter_output = None
@@ -248,7 +269,7 @@ class DfrStudd(MvDistBased):
 # =============================================================================
 
 
-class DfrProton(MvDistBased):
+class dfr_proton(MvDistBased):
     """PROTON: Prototype-based test-time online OOD/drift detector.
 
     Performs unsupervised online out-of-distribution (OOD) and **virtual
@@ -419,7 +440,7 @@ class DfrProton(MvDistBased):
             return False
         return self._step(e, p, base)
 
-    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> DfrProton:
+    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> dfr_proton:
         df = data if isinstance(data, pd.DataFrame) else pd.DataFrame(data)
         if len(df) == 0:
             raise ValueError("fit: 'data' must contain at least one row")
@@ -431,7 +452,7 @@ class DfrProton(MvDistBased):
         self.drifter_output = as_drifter_output(collected)
         return self
 
-    def reset_state(self) -> DfrProton:
+    def reset_state(self) -> dfr_proton:
         self.drifted = False
         n_cls = len(self.prob_cols)
         dim = len(self.embedding_cols)
@@ -509,7 +530,7 @@ def ensemble_vote(
         doi:10.1109/IJCNN64981.2025.11228919.
 
     Porting:
-        Mirrors ``dfr_ensemble.R`` (``ensemble_vote``). Fidelity: exact.
+        Mirrors ``dfr_fedd.R`` (``ensemble_vote``). Fidelity: exact.
     """
     if voting not in ("majority", "efer", "threshold"):
         raise ValueError(f"voting must be 'majority', 'efer', or 'threshold', got '{voting}'")
@@ -567,7 +588,7 @@ def ensemble_vote(
     return result, vote_arr
 
 
-class DfrFedd(Drifter):
+class dfr_fedd(Drifter):
     """Ensemble drift detector supporting crisp (CEDD) and fuzzy (FEDD) voting.
 
     Runs a collection of distribution-based drift detectors (``DistBased`` or
@@ -612,7 +633,7 @@ class DfrFedd(Drifter):
         doi:10.1109/IJCNN64981.2025.11228919.
 
     Porting:
-        Mirrors ``dfr_ensemble.R`` (``dfr_ensemble``, renamed ``DfrFedd`` here). Fidelity: exact.
+        Mirrors ``dfr_fedd.R`` (``dfr_fedd``). Fidelity: exact.
     """
 
     def __init__(
@@ -627,7 +648,7 @@ class DfrFedd(Drifter):
         if voting not in ("majority", "efer", "threshold"):
             raise ValueError(f"voting must be 'majority', 'efer', or 'threshold', got '{voting}'")
         if voting == "threshold" and threshold is None:
-            raise ValueError("DfrFedd: threshold voting needs a threshold")
+            raise ValueError("dfr_fedd: threshold voting needs a threshold")
         tolerance = check_number(tolerance, "tolerance", min_value=0.0)
 
         if isinstance(drifter_list, Mapping):
@@ -641,7 +662,7 @@ class DfrFedd(Drifter):
 
         offending = [k for k, d in named.items() if not isinstance(d, (DistBased, MvDistBased))]
         if offending:
-            raise ValueError(f"DfrFedd: members must inherit from DistBased or MvDistBased: {', '.join(offending)}")
+            raise ValueError(f"dfr_fedd: members must inherit from DistBased or MvDistBased: {', '.join(offending)}")
 
         self.drifter_list = copy.deepcopy(named)
         self._voting = voting
@@ -733,7 +754,7 @@ class DfrFedd(Drifter):
             return True
         return False
 
-    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> DfrFedd:
+    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> dfr_fedd:
         if not isinstance(data, pd.DataFrame):
             arr = np.asarray(data)
             data = pd.DataFrame({"V1": arr.ravel()}) if arr.ndim == 1 else pd.DataFrame(arr)
@@ -744,7 +765,7 @@ class DfrFedd(Drifter):
             self.drifted = True
         return self
 
-    def reset_state(self) -> DfrFedd:
+    def reset_state(self) -> dfr_fedd:
         self.drifted = False
         members = {k: copy.deepcopy(d).reset_state() for k, d in self.drifter_list.items()}
         n = len(members)

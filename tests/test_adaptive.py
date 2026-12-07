@@ -24,7 +24,7 @@ def _regime_batch(regime: str, n: int = 80, seed: int = 0) -> tuple[pd.DataFrame
 def test_adp_retrain_detects_and_retrains():
     model = hd.AdpRetrain(
         model=ClaNb("target", [False, True]),
-        drift_method=hd.DfrPageHinkley(target_feat="x1", threshold=15.0),
+        drift_method=hd.dfr_page_hinkley(target_feat="x1", threshold=15.0),
         warmup_size=40,
         obsolete_model="null",
         reporting=True,
@@ -57,7 +57,7 @@ def test_adp_retrain_detects_and_retrains():
 def test_adp_retrain_error_based_and_buffer():
     model = hd.AdpRetrain(
         model=ClaDtree("target", [False, True]),
-        drift_method=hd.DfrDdm(min_instances=10),
+        drift_method=hd.dfr_ddm(min_instances=10),
         warmup_size=40,
         class_balance="buffer",
         obsolete_model="majority",
@@ -82,7 +82,7 @@ def test_adp_recurrent_reuses_concept_on_recurrence():
     # Regime A -> Regime B -> Regime A: concept 1 should be reused when A returns
     model = hd.AdpRecurrent(
         method=ClaNb("target", [False, True]),
-        drift_method=hd.DfrPassive(),
+        drift_method=hd.dfr_passive(),
         model_manager=hd.ConceptPool(
             model_selector=hd.SlctPsi(max_psi=0.5, n_tiles=5),
             model_deleter=hd.EvtLeastUsed(),
@@ -128,7 +128,7 @@ def test_selectors_and_evictors():
     ):
         m = hd.AdpRecurrent(
             method=ClaNb("target", [False, True]),
-            drift_method=hd.DfrPassive(),
+            drift_method=hd.dfr_passive(),
             model_manager=hd.ConceptPool(selector, hd.EvtRedundant(min_qty=1), n_slots=2),
             train_size=60,
             warmup_size=20,
@@ -159,7 +159,7 @@ def test_slct_ae_and_reference_wrappers():
 
     m_ae = hd.AdpRecurrent(
         method=ClaNb("target", [False, True]),
-        drift_method=hd.DfrPassive(),
+        drift_method=hd.dfr_passive(),
         model_manager=hd.ConceptPool(
             hd.SlctAe(encoding_size=1, ae_class=_SimpleAeEd, max_psi=0.5, n_tiles=5),
             hd.EvtLeastUsed(),

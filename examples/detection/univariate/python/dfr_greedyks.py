@@ -21,7 +21,7 @@ plt.show()
 
 # Instantiate GreedyKS, estimating a normal reference distribution from the first 30
 # observations after each reset.
-model = ph.DfrGreedyks(target_feat="serie", cdf="norm", reference_size=30, alpha=0.01)
+model = ph.dfr_greedyks(target_feat="serie", cdf="norm", reference_size=30, alpha=0.01)
 
 # Run the sequential detection loop and record every drift alarm.
 sim = ph.StreamDetection(model).fit(serie["serie"])

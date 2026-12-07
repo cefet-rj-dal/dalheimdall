@@ -22,10 +22,11 @@ def test_version_and_datasets():
         "mv_vct_real_drift",
         "mv_vdp_real_drift",
         "uv_error_real_drift",
+        "mv_recurrent_drift",
     }
     assert set(ex.keys()) == expected_keys
-    for df in ex.values():
-        assert len(df) == 500
+    for name, df in ex.items():
+        assert len(df) == (900 if name == "mv_recurrent_drift" else 500)
     assert int(ex["uv_virtual_drift"]["event"].sum()) == 4
     assert int(ex["mv_real_drift"]["drift"].sum()) == 1
     err = ex["uv_error_real_drift"]
@@ -34,14 +35,14 @@ def test_version_and_datasets():
 
 
 def test_dummy_detectors_contract():
-    inactive = hd.DfrInactive()
+    inactive = hd.dfr_inactive()
     assert inactive.update_state(1.0) is False
     assert inactive.drifted is False
     inactive.fit([1, 2, 3, 4])
     assert inactive.drifted is False
     assert len(inactive.drifter_output) == 4
 
-    passive = hd.DfrPassive()
+    passive = hd.dfr_passive()
     assert passive.update_state(1.0) is True
     assert passive.drifted is True
     passive.reset_state()
@@ -129,10 +130,10 @@ def test_crisp_and_drift_step():
     series = np.concatenate([rng.normal(0.0, 1.0, 100), rng.normal(10.0, 1.0, 100)])
     df = pd.DataFrame({"serie": series})
 
-    mc = hd.DfrCrisp(
+    mc = hd.dfr_crisp(
         drifter_list={
-            "ph": hd.DfrPageHinkley(target_feat="serie"),
-            "ph_fast": hd.DfrPageHinkley(target_feat="serie", threshold=10.0),
+            "ph": hd.dfr_page_hinkley(target_feat="serie"),
+            "ph_fast": hd.dfr_page_hinkley(target_feat="serie", threshold=10.0),
         },
         combination="or",
     )
@@ -145,7 +146,7 @@ def test_crisp_and_drift_step():
     assert mc.drifted is False
     assert all(v == 0 for v in mc.detections.values())
 
-    res = hd.drift_step(hd.DfrPageHinkley(target_feat="serie"), {"features": df})
+    res = hd.drift_step(hd.dfr_page_hinkley(target_feat="serie"), {"features": df})
     assert res["drifted"] is True
     assert res["drift_method"].drifted is False  # reset after drift
     assert res["drifter_output"] is not None

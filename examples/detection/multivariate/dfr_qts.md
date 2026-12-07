@@ -1,6 +1,6 @@
 # Quadtree Spatial Mapping (QTS) Example
 
-`DfrQts` maps recent observations onto a quadtree over `[lower, upper]` and signals **virtual concept drift** when the tree occupancy (number of occupied leaves) shifts or its derivative changes significantly relative to a reference period.
+`dfr_qts` maps recent observations onto a quadtree over `[lower, upper]` and signals **virtual concept drift** when the tree occupancy (number of occupied leaves) shifts or its derivative changes significantly relative to a reference period.
 
 **Reference:** Ramos, G., et al. (2024). *Quadtree Spatial Mapping for Unsupervised Concept Drift Detection*. European Symposium on Artificial Neural Networks (ESANN).
 
@@ -79,7 +79,7 @@ monitored[features] = dal.MinMax().fit(monitored).transform(monitored)
 ```
 # Instantiate the QTS detector.
 # Use the first 200 rows as reference and windows of 50 rows.
-model = ph.DfrQts(window_size=50, reference_size=200, height=3, recent=0.2)
+model = ph.dfr_qts(window_size=50, reference_size=200, height=3, recent=0.2)
 ```
 
 
@@ -168,7 +168,7 @@ monitored[features] = dal.MinMax().fit(monitored).transform(monitored)
 ```
 # Instantiate the QTS detector.
 # Use the first 200 rows as reference and windows of 50 rows.
-model = ph.DfrQts(window_size=50, reference_size=200, height=3, recent=0.2)
+model = ph.dfr_qts(window_size=50, reference_size=200, height=3, recent=0.2)
 ```
 
 

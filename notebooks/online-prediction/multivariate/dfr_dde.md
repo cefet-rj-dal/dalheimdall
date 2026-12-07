@@ -1,20 +1,15 @@
 # Domino Drift Effect (DDE) Online Prediction Example
 
-`DfrDde` monitors a subset of features and estimates drift probabilities on correlated unmonitored features. In this online prediction workflow, `DfrDde` is plugged into `AdpRetrain` to monitor **virtual concept drift (multivariate)** and retrain the classifier whenever a drift is reported.
+`dfr_dde` monitors a subset of features and estimates drift probabilities on correlated unmonitored features. In this online prediction workflow, `dfr_dde` is plugged into `AdpRetrain` to monitor **virtual concept drift (multivariate)** and retrain the classifier whenever a drift is reported.
 
 **Reference:** Szűcs, G., and Németh, M. (2025). *Domino drift effect approach for probability estimation of feature drift in high-dimensional data*. KAIS, 67, 4597-4621. <doi:10.1007/s10115-025-02362-0>
 
 ## Learning goal
 
-This example shows how to plug `DfrDde` into `AdpRetrain` for adaptive online classification:
-
-1. load the built-in stream `st_drift_examples()["mv_vct_real_drift"]`;
-2. split the stream into sequential batches;
-3. wrap a decision tree classifier and `DfrDde` inside `AdpRetrain`;
-4. evaluate prequential classification metrics and visualize the batches where drift triggered retraining.
+This example is a compact template for online prediction with multivariate distribution-based drift monitoring with dalheimdall. DDE is applied to two bivariate streams whose distribution changes at observation 250: a mean shift (`mv_vct_real_drift`) and a variance shift (`mv_vdp_real_drift`). The detector monitors both features jointly.
 
 ```python
-# Load pydaltoolbox and dalheimdall.
+# Load pydaltoolbox, dalheimdall and the built-in synthetic data streams.
 from datetime import datetime
 
 import matplotlib.pyplot as plt
@@ -25,61 +20,206 @@ import dalheimdall as ph
 ```
 
 ```python
-# Fix the seed for reproducibility.
-rng = np.random.default_rng(1)
+# Fix the seed to make the example reproducible.
+seed = 1
+rng = np.random.default_rng(seed)
 ```
 
 ```python
-# Load the built-in synthetic stream.
+# Load the synthetic streams and define the features, the target and the simulation parameters.
 st_drift_examples = ph.datasets.st_drift_examples()
-df = st_drift_examples["mv_vct_real_drift"].copy()
 features = ["serie1", "serie2"]
 target = "target"
+
+# Model threshold
+th = 0.5
+
+# Simulation parameters
+batch_size = 50
+warmup_size = batch_size * 2
+```
+
+## Mean shift (`mv_vct_real_drift`)
+
+Both features shift their mean by +15 at observation 250.
+
+```python
+# Load the stream with a mean shift and force the target as a factor.
+df = st_drift_examples["mv_vct_real_drift"].copy()
 df[target] = df[target].astype(str)
 slevels = sorted(df[target].unique())
 ```
 
 ```python
-# Partition the stream into sequential batches of 50 observations.
-batch_size = 50
+# Plot the features, coloured by the target.
+for feature in features:
+    plt.figure(figsize=(8, 4))
+    plt.scatter(np.arange(len(df)), df[feature], s=10, c=np.where(df[target] == "True", "red", "black"))
+    plt.ylabel(feature)
+    plt.show()
+```
 
+```python
+# Instantiate the DDE detector.
+# Monitor serie1 and estimate the drift probability of the correlated serie2.
+drifter = ph.dfr_dde(monitored=["serie1"], test="ks", threshold=0.05, window_size=100, monitoring_step=25)
+
+# Define the AdpRetrain model
 model = ph.AdpRetrain(
-    model=dal.ClaDtree(target, slevels, random_state=1),
-    drift_method=ph.DfrDde(monitored=["serie1"], test="ks", threshold=0.05, window_size=100, monitoring_step=25),
-    norm_class=ph.NrmMemory(norm_class=dal.MinMax()),
-    warmup_size=batch_size * 2,
-    incremental_memory=False,
-    class_balance="inactive",
-    target_uni_drifter=False,
-    active_warmup=False,
-    verbose=True,
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
+    drift_method=drifter,  # Using the DDE detector
+    norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
+    warmup_size=warmup_size,  # Warmup size used to train models
+    incremental_memory=False,  # Do not force retrain in each batch
+    class_balance="inactive",  # No class balancing
+    target_uni_drifter=False,  # Uses each features individually
+    active_warmup=False,  # Only trains when warmup_size rows are available
+    verbose=True,  # Shows status messages
 )
 ```
 
 ```python
-# Run the prequential batch loop (fit on previous batch, predict on current batch).
-th = 0.5
+# Simulation
 sim = ph.StreamPrediction(model, features=features, target=target, batch_size=batch_size, th=th).fit(df)
 results = sim.results.drop(columns=["elapsed"])
+```
+
+```python
+# Print the results of each batch and the batches where a drift was reported.
 print(results)
 ```
 
 ```python
-# Compute overall online classification metrics.
-s = sim.summary
-print(f"Precision={s['precision']:.3f} Recall={s['recall']:.3f} F1={s['f1']:.3f} Accuracy={s['accuracy']:.3f}")
+# Calculate metrics
+print(f"Precision {sim.summary['precision']} Recall {sim.summary['recall']} F1 {sim.summary['f1']} Accuracy {sim.summary['accuracy']}")
 ```
 
 ```python
-# Plot the stream and mark the batches where drift triggered retraining.
+# Show the detected drifts over each feature.
+for feature in features:
+    plt.figure(figsize=(8, 4))
+    plt.scatter(np.arange(len(df)), df[feature], s=10, c=np.where(df[target] == "True", "red", "black"))
+    plt.ylabel(feature)
+    plt.axvline(250, color="blue", linestyle="--")
+    for drift_index in sim.drifts:
+        plt.axvline(drift_index * batch_size, color="red", linestyle=":")
+    plt.show()
+```
+
+```python
+# Count the missing predictions: rows of each batch that the model could not classify
+# because it was not trained yet (initial warmup, or waiting for new data after a drift).
+missing = batch_size - results[["tp", "fp", "tn", "fn"]].sum(axis=1)
+total = len(results) * batch_size
+print(f"Missing predictions: {missing.sum()} of {total} ({missing.sum() / total:.0%})")
+```
+
+```python
+# Plot the classification performance over time (accuracy of each batch). Grey areas are
+# batches with missing predictions; dotted red lines mark the detected drifts (retraining).
 plt.figure(figsize=(8, 4))
-plt.scatter(np.arange(len(df)), df["serie1"], s=10, c=np.where(df[target] == "True", "red", "black"))
+plt.plot(results["batch"] * batch_size, results["accuracy"], color="black", marker="o")
+for b in results.loc[missing > 0, "batch"]:
+    plt.axvspan((b - 1) * batch_size, b * batch_size, color="grey", alpha=0.3, linewidth=0)
+plt.title(f"Missing predictions: {missing.sum()} of {total} ({missing.sum() / total:.0%})")
 plt.xlabel("Observation")
-plt.ylabel("serie1")
-plt.title("DfrDde online prediction")
+plt.ylabel("Batch accuracy")
+plt.ylim(0, 1.05)
 plt.axvline(250, color="blue", linestyle="--")
-for b in sim.drifts:
-    plt.axvline(b * batch_size, color="red", linestyle="--")
+for drift_index in sim.drifts:
+    plt.axvline(drift_index * batch_size, color="red", linestyle=":")
+plt.show()
+```
+
+## Variance shift (`mv_vdp_real_drift`)
+
+The standard deviation of both features grows from 1 to 2 at observation 250.
+
+```python
+# Load the stream with a variance shift and force the target as a factor.
+df = st_drift_examples["mv_vdp_real_drift"].copy()
+df[target] = df[target].astype(str)
+slevels = sorted(df[target].unique())
+```
+
+```python
+# Plot the features, coloured by the target.
+for feature in features:
+    plt.figure(figsize=(8, 4))
+    plt.scatter(np.arange(len(df)), df[feature], s=10, c=np.where(df[target] == "True", "red", "black"))
+    plt.ylabel(feature)
+    plt.show()
+```
+
+```python
+# Instantiate the DDE detector.
+# Monitor serie1 and estimate the drift probability of the correlated serie2.
+drifter = ph.dfr_dde(monitored=["serie1"], test="ks", threshold=0.05, window_size=100, monitoring_step=25)
+
+# Define the AdpRetrain model
+model = ph.AdpRetrain(
+    model=dal.ClaKnn(target, slevels, k=1),  # 1-nearest-neighbour classifier (same predictions in R and Python)
+    drift_method=drifter,  # Using the DDE detector
+    norm_class=ph.NrmMemory(norm_class=dal.MinMax()),  # Normalization with MinMax
+    warmup_size=warmup_size,  # Warmup size used to train models
+    incremental_memory=False,  # Do not force retrain in each batch
+    class_balance="inactive",  # No class balancing
+    target_uni_drifter=False,  # Uses each features individually
+    active_warmup=False,  # Only trains when warmup_size rows are available
+    verbose=True,  # Shows status messages
+)
+```
+
+```python
+# Simulation
+sim = ph.StreamPrediction(model, features=features, target=target, batch_size=batch_size, th=th).fit(df)
+results = sim.results.drop(columns=["elapsed"])
+```
+
+```python
+# Print the results of each batch and the batches where a drift was reported.
+print(results)
+```
+
+```python
+# Calculate metrics
+print(f"Precision {sim.summary['precision']} Recall {sim.summary['recall']} F1 {sim.summary['f1']} Accuracy {sim.summary['accuracy']}")
+```
+
+```python
+# Show the detected drifts over each feature.
+for feature in features:
+    plt.figure(figsize=(8, 4))
+    plt.scatter(np.arange(len(df)), df[feature], s=10, c=np.where(df[target] == "True", "red", "black"))
+    plt.ylabel(feature)
+    plt.axvline(250, color="blue", linestyle="--")
+    for drift_index in sim.drifts:
+        plt.axvline(drift_index * batch_size, color="red", linestyle=":")
+    plt.show()
+```
+
+```python
+# Count the missing predictions: rows of each batch that the model could not classify
+# because it was not trained yet (initial warmup, or waiting for new data after a drift).
+missing = batch_size - results[["tp", "fp", "tn", "fn"]].sum(axis=1)
+total = len(results) * batch_size
+print(f"Missing predictions: {missing.sum()} of {total} ({missing.sum() / total:.0%})")
+```
+
+```python
+# Plot the classification performance over time (accuracy of each batch). Grey areas are
+# batches with missing predictions; dotted red lines mark the detected drifts (retraining).
+plt.figure(figsize=(8, 4))
+plt.plot(results["batch"] * batch_size, results["accuracy"], color="black", marker="o")
+for b in results.loc[missing > 0, "batch"]:
+    plt.axvspan((b - 1) * batch_size, b * batch_size, color="grey", alpha=0.3, linewidth=0)
+plt.title(f"Missing predictions: {missing.sum()} of {total} ({missing.sum() / total:.0%})")
+plt.xlabel("Observation")
+plt.ylabel("Batch accuracy")
+plt.ylim(0, 1.05)
+plt.axvline(250, color="blue", linestyle="--")
+for drift_index in sim.drifts:
+    plt.axvline(drift_index * batch_size, color="red", linestyle=":")
 plt.show()
 ```
 

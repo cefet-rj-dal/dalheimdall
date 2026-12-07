@@ -21,7 +21,7 @@ plt.scatter(np.arange(len(data)), data["error"], s=10, facecolors="none", edgeco
 plt.show()
 
 # Instantiate the ECDD detector.
-model = ph.DfrEcdd()
+model = ph.dfr_ecdd()
 
 # Update the detector sequentially and store the detected alarms.
 sim = ph.StreamDetection(model).fit(data["error"])

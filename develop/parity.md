@@ -78,7 +78,7 @@ Writing the error-based reference exercised the port and showed that `drifter_ou
 only the numeric statistic (e.g. `miss_prob`), **not** the `drift` column five error-based
 docstrings advertised. R behaves the same (its `fit` keeps only `last_drifter_output`), so the
 *behavior* is parity-faithful and the *docstring* was wrong. Fixed the five docstrings
-(`DfrDdm/DfrEddm/DfrHddm/DfrEcdd/DfrCusum`) to describe the real contract (numeric column only;
+(`dfr_ddm/dfr_eddm/dfr_hddm/dfr_ecdd/dfr_cusum`) to describe the real contract (numeric column only;
 drift flag via `update_state()`; sticky `drifted`). *The act of writing a parity reference
 flushed out a latent documentation defect* — the backbone's lesson in miniature.
 
@@ -95,17 +95,17 @@ generator and a frozen CSV stream; the rest are the rollout (M-series, mirroring
 
 | Family | Invariant | Verdict | Evidence | Guard / generator |
 |---|---|---|---|---|
-| Error-based: `dfr_ddm`→`DfrDdm`, `dfr_eddm`→`DfrEddm`, `dfr_hddm`→`DfrHddm` | per-step numeric output + drift decision | **exact** 🐞 | `max\|Δ\|` ≤1e-9 on the statistic; drift vectors identical; first drift ddm@84 / eddm@112 / hddm@88 on the frozen stream; docstring fix §4.1 | `error_based.R` → `test_quality_error_based.py` |
-| Error-based: `dfr_ecdd`→`DfrEcdd`, `dfr_cusum`→`DfrCusum` | per-step numeric output + drift decision | **exact** | `Z`/`g` ≤1e-9; ecdd drift @83, cusum no drift on the frozen stream | `error_based.R` → `test_quality_error_based.py` |
-| Univariate window: `dfr_adwin`→`DfrAdwin`, `dfr_page_hinkley`→`DfrPageHinkley` | per-step statistic + drift decision | **exact** | `width`/`ph_statistic` ≤1e-9; drift adwin @127, page_hinkley @89 | `univariate.R` → `test_quality_univariate.py` |
-| Univariate: `dfr_lbdd`→`DfrLbdd` (Levene p) | per-step `levene_p` + drift decision | **exact** | `levene_p` ≤1e-9 (~1.3e-15); drift @85 — R Levene == scipy Levene | `backend.R` → `test_quality_backend.py` |
-| Univariate: `dfr_mcdd`→`DfrMcdd` (Shapiro p) | Shapiro p-values + drift outcome | **backend** | `old/new_shapiro_p` agree ≤1e-9 on the overlap; `comparison_p` diverges (~2.4e-3) and the output-start step differs, flipping the exact drift index (py @91 / R @88) — both still detect drift | `backend.R` → `test_quality_backend.py` |
-| Univariate: `dfr_kswin`→`DfrKswin` | statistic + drift decision | **stochastic (deferred)** | draws a random window sample; R `sample` ≠ numpy RNG, so not reproducible cross-language even under a shared seed — needs an agreeing-regime/distributional check | — |
-| `dfr_padd`→`DfrPadd` | statistic + drift decision | **stochastic/heavy (deferred)** | neural detector (random init + sampling, `chunk_size=200`); belongs with the torch-backed detectors | — |
-| Multivariate: `dfr_kldist`→`DfrKldist` | per-step divergence + drift decision | **exact** | histogram KL `divergence` ≤1e-9; drift @31 on the frozen 2-feature stream | `multivariate.R` → `test_quality_multivariate.py` |
-| Sketch: `dfr_iks`→`DfrIks` (incremental KS) | per-step `D` statistic + drift decision | **exact (seeded)** | seeded LCG tie-break → with `seed=42` both sides, `max\|ΔD\|`=0.0 and drift identical (first @91); also `IKS`==`scipy.ks_2samp` in `test_quality_math.py` | `sketch.R` → `test_quality_sketch.py` |
-| Statistical: `dfr_onlinebcp`→`DfrOnlinebcp` (Bayesian online CP) | per-step `max_prob`+`location` + drift decision | **exact** | both columns ≤1e-9; drift @81 on the frozen numeric stream | `statistical.R` → `test_quality_statistical.py` |
-| Structural: `dfr_dde`→`DfrDde` (JS feature-drift) | per-step `drifting` count + drift decision | **exact** | `drifting` ≤1e-9; drift @74 on the frozen 2-feature stream (`test="js"`, `seed=42`) | `structural.R` → `test_quality_structural.py` |
+| Error-based: `dfr_ddm`→`dfr_ddm`, `dfr_eddm`→`dfr_eddm`, `dfr_hddm`→`dfr_hddm` | per-step numeric output + drift decision | **exact** 🐞 | `max\|Δ\|` ≤1e-9 on the statistic; drift vectors identical; first drift ddm@84 / eddm@112 / hddm@88 on the frozen stream; docstring fix §4.1 | `error_based.R` → `test_quality_error_based.py` |
+| Error-based: `dfr_ecdd`→`dfr_ecdd`, `dfr_cusum`→`dfr_cusum` | per-step numeric output + drift decision | **exact** | `Z`/`g` ≤1e-9; ecdd drift @83, cusum no drift on the frozen stream | `error_based.R` → `test_quality_error_based.py` |
+| Univariate window: `dfr_adwin`→`dfr_adwin`, `dfr_page_hinkley`→`dfr_page_hinkley` | per-step statistic + drift decision | **exact** | `width`/`ph_statistic` ≤1e-9; drift adwin @127, page_hinkley @89 | `univariate.R` → `test_quality_univariate.py` |
+| Univariate: `dfr_lbdd`→`dfr_lbdd` (Levene p) | per-step `levene_p` + drift decision | **exact** | `levene_p` ≤1e-9 (~1.3e-15); drift @85 — R Levene == scipy Levene | `backend.R` → `test_quality_backend.py` |
+| Univariate: `dfr_mcdd`→`dfr_mcdd` (Shapiro p) | Shapiro p-values + drift outcome | **backend** | `old/new_shapiro_p` agree ≤1e-9 on the overlap; `comparison_p` diverges (~2.4e-3) and the output-start step differs, flipping the exact drift index (py @91 / R @88) — both still detect drift | `backend.R` → `test_quality_backend.py` |
+| Univariate: `dfr_kswin`→`dfr_kswin` | statistic + drift decision | **stochastic (deferred)** | draws a random window sample; R `sample` ≠ numpy RNG, so not reproducible cross-language even under a shared seed — needs an agreeing-regime/distributional check | — |
+| `dfr_padd`→`dfr_padd` | statistic + drift decision | **stochastic/heavy (deferred)** | neural detector (random init + sampling, `chunk_size=200`); belongs with the torch-backed detectors | — |
+| Multivariate: `dfr_kldist`→`dfr_kldist` | per-step divergence + drift decision | **exact** | histogram KL `divergence` ≤1e-9; drift @31 on the frozen 2-feature stream | `multivariate.R` → `test_quality_multivariate.py` |
+| Sketch: `dfr_iks`→`dfr_iks` (incremental KS) | per-step `D` statistic + drift decision | **exact (seeded)** | seeded LCG tie-break → with `seed=42` both sides, `max\|ΔD\|`=0.0 and drift identical (first @91); also `IKS`==`scipy.ks_2samp` in `test_quality_math.py` | `sketch.R` → `test_quality_sketch.py` |
+| Statistical: `dfr_onlinebcp`→`dfr_onlinebcp` (Bayesian online CP) | per-step `max_prob`+`location` + drift decision | **exact** | both columns ≤1e-9; drift @81 on the frozen numeric stream | `statistical.R` → `test_quality_statistical.py` |
+| Structural: `dfr_dde`→`dfr_dde` (JS feature-drift) | per-step `drifting` count + drift decision | **exact** | `drifting` ≤1e-9; drift @74 on the frozen 2-feature stream (`test="js"`, `seed=42`) | `structural.R` → `test_quality_structural.py` |
 | Sketch / online (IKS/onlinebcp/greedyks/qts) | statistic + indices | **(rollout)** | IKS==`ks_2samp`, `ks_sf`==`kstwo` already locked | — |
 | Multivariate (`dfr_dde`), Studentized (`dfr_studd`/`dfr_aedd`) | divergence/statistic + decision | **(rollout)** | — | — |
 | Adaptation (`DriftWorkflow`/`AdpRetrain`/`AdpRecurrent`) | adaptation event indices | **(rollout)** | — | — |
@@ -121,13 +121,13 @@ generator and a frozen CSV stream; the rest are the rollout (M-series, mirroring
   `univariate.R` + `univariate_ref.json`). Remaining: LBDD/MCDD (backend — Levene/Shapiro p from
   R vs scipy; compare the decision), KSWIN/PADD (stochastic — random window sample; seed/agreeing
   regime). Keep the `scipy` extra invariants from `test_quality_math.py`.
-- **M-E4 (partial):** multivariate `dfr_kldist`→`DfrKldist`, sketch `dfr_iks`→`DfrIks`, and
-  statistical `dfr_onlinebcp`→`DfrOnlinebcp`, and structural `dfr_dde`→`DfrDde` committed (all
+- **M-E4 (partial):** multivariate `dfr_kldist`→`dfr_kldist`, sketch `dfr_iks`→`dfr_iks`, and
+  statistical `dfr_onlinebcp`→`dfr_onlinebcp`, and structural `dfr_dde`→`dfr_dde` committed (all
   exact; IKS exact-under-seed). Remaining: sketch/online (greedyks/qts — ✨ native, some already
   vs scipy), `dfr_aedd` (autoencoder — heavy/stochastic), `dfr_llr2` (n_baseline=4096), statistical
   (`dfr_psi`/`dfr_cosine`/`dfr_eikmeans`/`dfr_mmqt` — large default windows / training batches),
-  studentized (`dfr_studd` — teacher/student), adaptation. Univariate `dfr_lbdd`→`DfrLbdd`
-  committed **exact** and `dfr_mcdd`→`DfrMcdd` committed **backend** (`backend.R`); KSWIN/PADD
+  studentized (`dfr_studd` — teacher/student), adaptation. Univariate `dfr_lbdd`→`dfr_lbdd`
+  committed **exact** and `dfr_mcdd`→`dfr_mcdd` committed **backend** (`backend.R`); KSWIN/PADD
   deferred as stochastic (cross-language RNG / neural).
 - **M-E5 (done):** `test_quality_detectors.py` split into `test_quality_contract.py` (hygiene +
   fit/reset contract) and `test_quality_math.py` (scipy/brute-force invariants); the per-family

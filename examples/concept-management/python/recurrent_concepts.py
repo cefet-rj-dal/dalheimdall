@@ -4,21 +4,15 @@ import numpy as np
 import pydaltoolbox as dal
 import dalheimdall as ph
 
-# Fix the seed to make the example reproducible.
-rng = np.random.default_rng(1)
-
-# Build a synthetic stream with a recurring regime: A -> B -> A.
+# Load the synthetic stream with a recurring regime: A -> B -> A.
 # Each regime has its own feature shift and its own decision boundary, so a model
 # trained for A does not fit B and vice versa.
-def gen_regime(regime, n=100):
-    x1 = rng.uniform(-1, 1, n) + (0.8 if regime == "B" else 0)
-    x2 = rng.uniform(-1, 1, n)
-    positive = (x2 > 0.3) if regime == "A" else (x2 < -0.3)
-    return pd.DataFrame({"x1": x1, "x2": x2, "target": positive.astype(str)})
+stream = ph.datasets.st_drift_examples()["mv_recurrent_drift"].copy()
+stream["target"] = stream["target"].astype(str)
 
-
-regimes = [r for r in ["A", "B", "A"] for _ in range(3)]   # 9 batches of 100 rows (A,A,A,B,B,B,A,A,A)
-batches = [gen_regime(r, n=100) for r in regimes]
+# 9 batches of 100 rows (A,A,A,B,B,B,A,A,A)
+regimes = list(stream["regime"].iloc[::100])
+batches = [stream.iloc[i:i + 100][["x1", "x2", "target"]].reset_index(drop=True) for i in range(0, len(stream), 100)]
 
 features = ["x1", "x2"]
 target = "target"

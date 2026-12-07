@@ -27,11 +27,11 @@ for feature in features:
 # Instantiate the FEDD detector.
 # Combine an LBDD on each feature with a multivariate KLDIST. A drift is reported when the
 # fuzzy votes of a majority of the members, spread over 30 observations, agree.
-model = ph.DfrFedd(
+model = ph.dfr_fedd(
     {
-        "lbdd_serie1": ph.DfrLbdd(target_feat="serie1", window_size=40, alpha=0.01),
-        "lbdd_serie2": ph.DfrLbdd(target_feat="serie2", window_size=40, alpha=0.01),
-        "kldist": ph.DfrKldist(window_size=100, threshold=0.1, breaks=10),
+        "lbdd_serie1": ph.dfr_lbdd(target_feat="serie1", window_size=40, alpha=0.01),
+        "lbdd_serie2": ph.dfr_lbdd(target_feat="serie2", window_size=40, alpha=0.01),
+        "kldist": ph.dfr_kldist(window_size=100, threshold=0.1, breaks=10),
     },
     voting="majority",
     tolerance=30,
@@ -66,11 +66,11 @@ for feature in features:
 # Instantiate the FEDD detector.
 # Combine an LBDD on each feature with a multivariate KLDIST. A drift is reported when the
 # fuzzy votes of a majority of the members, spread over 30 observations, agree.
-model = ph.DfrFedd(
+model = ph.dfr_fedd(
     {
-        "lbdd_serie1": ph.DfrLbdd(target_feat="serie1", window_size=40, alpha=0.01),
-        "lbdd_serie2": ph.DfrLbdd(target_feat="serie2", window_size=40, alpha=0.01),
-        "kldist": ph.DfrKldist(window_size=100, threshold=0.1, breaks=10),
+        "lbdd_serie1": ph.dfr_lbdd(target_feat="serie1", window_size=40, alpha=0.01),
+        "lbdd_serie2": ph.dfr_lbdd(target_feat="serie2", window_size=40, alpha=0.01),
+        "kldist": ph.dfr_kldist(window_size=100, threshold=0.1, breaks=10),
     },
     voting="majority",
     tolerance=30,

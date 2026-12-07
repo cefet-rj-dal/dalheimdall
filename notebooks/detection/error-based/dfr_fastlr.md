@@ -1,6 +1,6 @@
 # FastLR Example
 
-`DfrFastlr` monitors a binary stream (such as model prediction errors `0`/`1`) by finding the best two-segment Bernoulli likelihood-ratio split over border indices with a `(1 - eps)` approximation guarantee. Because it monitors prediction errors, it detects **real concept drift**.
+`dfr_fastlr` monitors a binary stream (such as model prediction errors `0`/`1`) by finding the best two-segment Bernoulli likelihood-ratio split over border indices with a `(1 - eps)` approximation guarantee. Because it monitors prediction errors, it detects **real concept drift**.
 
 **Reference:** Tatti, N. (2019). *Fast Algorithm for Finding the Best Change Point in Binary Streams*. Joint European Conference on Machine Learning and Knowledge Discovery in Databases (ECML PKDD). <doi:10.1007/978-3-030-10925-7_38>
 
@@ -40,7 +40,7 @@ plt.show()
 
 ```python
 # Instantiate the FastLR detector.
-model = ph.DfrFastlr()
+model = ph.dfr_fastlr()
 ```
 
 ```python

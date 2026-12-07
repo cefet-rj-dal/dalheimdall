@@ -40,7 +40,7 @@ plt.show()
 
 ```python
 # Instantiate the ECDD detector.
-model = ph.DfrEcdd()
+model = ph.dfr_ecdd()
 ```
 
 ```python

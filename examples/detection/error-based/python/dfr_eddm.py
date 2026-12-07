@@ -22,7 +22,7 @@ plt.show()
 
 # Instantiate the EDDM detector. A stricter drift level (out_control_level=0.8)
 # ignores the natural fluctuation of the distance between errors.
-model = ph.DfrEddm(out_control_level=0.8)
+model = ph.dfr_eddm(out_control_level=0.8)
 
 # Process the stream sequentially and store each detected alarm.
 sim = ph.StreamDetection(model).fit(data["error"])

@@ -23,15 +23,15 @@ from ..utils import (
     select_features,
     trim_window,
 )
-from .univariate import DfrAdwin
+from .univariate import dfr_adwin
 
 __all__ = [
-    "DfrDde",
-    "DfrLlr2",
-    "DfrQts",
     "dde_curve",
     "dde_feature_drift",
     "dde_score",
+    "dfr_dde",
+    "dfr_llr2",
+    "dfr_qts",
     "spbn",
     "spbn_loglik",
 ]
@@ -82,7 +82,7 @@ def _qts_ewm(x: Sequence[float]) -> float:
     return float(np.sum(weights * arr) / np.sum(weights))
 
 
-class DfrQts(MvDistBased):
+class dfr_qts(MvDistBased):
     """Quadtree Spatial Mapping (QTS) unsupervised multivariate drift detector.
 
     Maps the sliding window of observations onto a height-limited
@@ -202,10 +202,10 @@ class DfrQts(MvDistBased):
         cols = list(row.keys())
         if state["features"] is None:
             if not cols:
-                raise ValueError("DfrQts: there are no numeric features to monitor")
+                raise ValueError("dfr_qts: there are no numeric features to monitor")
             state["features"] = cols
         elif cols != state["features"]:
-            raise ValueError("DfrQts: the monitored features changed during the stream")
+            raise ValueError("dfr_qts: the monitored features changed during the stream")
 
         arr = np.array([row[c] for c in state["features"]], dtype=float)
         if np.all(np.isnan(arr)):
@@ -308,13 +308,13 @@ class DfrQts(MvDistBased):
         self.drifted = True
         return True
 
-    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> DfrQts:
+    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> dfr_qts:
         if not isinstance(data, pd.DataFrame):
             arr = np.asarray(data)
             data = pd.DataFrame({"V1": arr.ravel()}) if arr.ndim == 1 else pd.DataFrame(arr)
         return fit_row_stream(self, data)
 
-    def reset_state(self) -> DfrQts:
+    def reset_state(self) -> dfr_qts:
         self.drifted = False
         self.detections = pd.DataFrame(columns=["observation", "strategy"])
         self.state = {
@@ -581,7 +581,7 @@ def dde_feature_drift(
     return pd.DataFrame(rows)
 
 
-class DfrDde(MvDistBased):
+class dfr_dde(MvDistBased):
     """Domino Drift Effect (DDE) high-dimensional feature drift detector.
 
     Monitors only a subset of features directly and estimates the drift
@@ -624,7 +624,7 @@ class DfrDde(MvDistBased):
             predicted to drift.
         update_curve: Whether to average new monitored-feature DDE curves into
             ``curve`` on subsequent drifts.
-        delta: Confidence parameter for ``DfrAdwin`` when ``test="adwin"``.
+        delta: Confidence parameter for ``dfr_adwin`` when ``test="adwin"``.
         seed: Random seed for sampling ``n_monitored`` features.
 
     Attributes:
@@ -696,7 +696,7 @@ class DfrDde(MvDistBased):
 
     def _start(self, features: list[str]) -> None:
         if len(features) < 2:
-            raise ValueError("DfrDde needs at least two features")
+            raise ValueError("dfr_dde needs at least two features")
         self.state["features"] = features
         if self._monitored_arg is not None:
             unknown = [f for f in self._monitored_arg if f not in features]
@@ -711,7 +711,7 @@ class DfrDde(MvDistBased):
         else:
             self.state["monitored"] = list(features)
         if self._test == "adwin":
-            self.state["adwin"] = {f: DfrAdwin(delta=self._delta) for f in features}
+            self.state["adwin"] = {f: dfr_adwin(delta=self._delta) for f in features}
 
     @staticmethod
     def _average_curves(curves: list[pd.DataFrame]) -> pd.DataFrame | None:
@@ -739,7 +739,7 @@ class DfrDde(MvDistBased):
         if state["features"] is None:
             self._start(cols)
         elif cols != state["features"]:
-            raise ValueError("DfrDde: the features changed during the stream")
+            raise ValueError("dfr_dde: the features changed during the stream")
 
         state["n"] += 1
         w = self._window_size
@@ -830,10 +830,10 @@ class DfrDde(MvDistBased):
         self.drifted = True
         return True
 
-    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> DfrDde:
+    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> dfr_dde:
         return fit_row_stream(self, data, output_names=["drifting"])
 
-    def reset_state(self) -> DfrDde:
+    def reset_state(self) -> dfr_dde:
         self.drifted = False
         self.curve = None
         self.feature_drift = None
@@ -1106,7 +1106,7 @@ def spbn_loglik(model: dict[str, Any], data: Any) -> pd.DataFrame:
 
     Computes ``log f(x_i | pa_i)`` for every observation and node in
     ``model`` (supporting both single-component CPDs and weighted geometric
-    mixtures produced by parameter updates in ``DfrLlr2``).
+    mixtures produced by parameter updates in ``dfr_llr2``).
 
     Parameters:
         model: Fitted SPBN dictionary returned by ``spbn``.
@@ -1149,7 +1149,7 @@ def _bh_adjust(pvals: np.ndarray) -> np.ndarray:
     return out
 
 
-class DfrLlr2(MvDistBased):
+class dfr_llr2(MvDistBased):
     """LLR2 unsupervised drift detector via Semiparametric Bayesian Networks.
 
     Learns a Semiparametric Bayesian Network (``spbn``) on the first
@@ -1234,7 +1234,7 @@ class DfrLlr2(MvDistBased):
         self._window_size = check_positive_integer(window_size, "window_size", min_value=2)
         self._n_baseline = check_positive_integer(n_baseline, "n_baseline", min_value=3)
         if self._n_baseline <= self._window_size + 1:
-            raise ValueError("DfrLlr2: n_baseline must exceed window_size + 1")
+            raise ValueError("dfr_llr2: n_baseline must exceed window_size + 1")
         self._step = check_positive_integer(step, "step", min_value=1)
         self._alpha = check_probability(alpha, "alpha")
         self._fdr = bool(fdr)
@@ -1282,7 +1282,7 @@ class DfrLlr2(MvDistBased):
         if state["features"] is None:
             state["features"] = cols
         elif cols != state["features"]:
-            raise ValueError("DfrLlr2: the monitored features changed during the stream")
+            raise ValueError("dfr_llr2: the monitored features changed during the stream")
 
         state["n"] += 1
         nodes = state["features"]
@@ -1351,13 +1351,13 @@ class DfrLlr2(MvDistBased):
         self.last_drifter_output = out
         return drift
 
-    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> DfrLlr2:
+    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> dfr_llr2:
         if not isinstance(data, pd.DataFrame):
             arr = np.asarray(data)
             data = pd.DataFrame({"V1": arr.ravel()}) if arr.ndim == 1 else pd.DataFrame(arr)
         return fit_row_stream(self, data)
 
-    def reset_state(self) -> DfrLlr2:
+    def reset_state(self) -> dfr_llr2:
         self.drifted = False
         self.network = None
         self.source = None

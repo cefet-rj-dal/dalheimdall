@@ -26,7 +26,7 @@ for feature in features:
 
 # Instantiate the DDE detector.
 # Compare windows of 50 rows with the Kolmogorov-Smirnov test every 10 rows.
-model = ph.DfrDde(test="ks", window_size=50, monitoring_step=10, seed=1)
+model = ph.dfr_dde(test="ks", window_size=50, monitoring_step=10, seed=1)
 
 # Process the stream sequentially and store the drift alarms.
 sim = ph.StreamDetection(model).fit(data[features])
@@ -56,7 +56,7 @@ for feature in features:
 
 # Instantiate the DDE detector.
 # Compare windows of 50 rows with the Kolmogorov-Smirnov test every 10 rows.
-model = ph.DfrDde(test="ks", window_size=50, monitoring_step=10, seed=1)
+model = ph.dfr_dde(test="ks", window_size=50, monitoring_step=10, seed=1)
 
 # Process the stream sequentially and store the drift alarms.
 sim = ph.StreamDetection(model).fit(data[features])

@@ -14,8 +14,8 @@ import numpy as np
 import pandas as pd
 from pydaltoolbox import DalTransform, ZScore
 
-from ..base import DfrInactive, DfrPassive, Drifter, DriftWorkflow, drift_step
-from ..detectors.error import DfrDdm
+from ..base import Drifter, DriftWorkflow, dfr_inactive, dfr_passive, drift_step
+from ..detectors.error import dfr_ddm
 from ..memory import MemoryBasic, MemoryManager, MemoryUndersampling
 from ..transforms import OneHot, TransPipeline
 from ..utils import as_binary
@@ -425,7 +425,7 @@ def adapt_static(
     """
     return AdpRecurrent(
         method=method,
-        drift_method=DfrInactive(),
+        drift_method=dfr_inactive(),
         model_manager=ConceptPoolInactive(),
         memory=memory if memory is not None else MemoryUndersampling(),
         trainer=TrainStatic(),
@@ -451,7 +451,7 @@ def adapt_retrain(
     """
     return AdpRecurrent(
         method=method,
-        drift_method=DfrInactive(),
+        drift_method=dfr_inactive(),
         model_manager=ConceptPoolInactive(),
         memory=memory if memory is not None else MemoryUndersampling(),
         trainer=TrainRetrain(),
@@ -478,7 +478,7 @@ def adapt_incremental(
     """
     return AdpRecurrent(
         method=method,
-        drift_method=DfrInactive(),
+        drift_method=dfr_inactive(),
         model_manager=ConceptPoolInactive(),
         memory=memory if memory is not None else MemoryUndersampling(),
         trainer=TrainIncremental(epochs=epochs),
@@ -505,7 +505,7 @@ def adapt_reset(
     """
     return AdpRecurrent(
         method=method,
-        drift_method=detector if detector is not None else DfrDdm(),
+        drift_method=detector if detector is not None else dfr_ddm(),
         model_manager=ConceptPoolInactive(),
         memory=memory if memory is not None else MemoryUndersampling(),
         trainer=TrainStatic(),
@@ -539,7 +539,7 @@ def recurrent_incremental(
     """
     return AdpRecurrent(
         method=method,
-        drift_method=detector if detector is not None else DfrPassive(),
+        drift_method=detector if detector is not None else dfr_passive(),
         model_manager=ConceptPool(
             SlctPsi(
                 max_psi=max_psi,
@@ -585,7 +585,7 @@ def recurrent_ensemble(
     """
     return AdpRecurrent(
         method=method,
-        drift_method=detector if detector is not None else DfrPassive(),
+        drift_method=detector if detector is not None else dfr_passive(),
         model_manager=ConceptPool(
             SlctPsi(
                 max_psi=max_psi,

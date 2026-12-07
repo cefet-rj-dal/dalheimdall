@@ -7,17 +7,17 @@ from pydaltoolbox import ClaDtree, ClaNb, ClaRf
 
 from dalheimdall import benchmark
 from dalheimdall.detectors import (
-    DfrAdwin,
-    DfrDde,
-    DfrFedd,
-    DfrLlr2,
-    DfrPageHinkley,
-    DfrProton,
-    DfrQts,
-    DfrStudd,
     dde_curve,
     dde_feature_drift,
     dde_score,
+    dfr_adwin,
+    dfr_dde,
+    dfr_fedd,
+    dfr_llr2,
+    dfr_page_hinkley,
+    dfr_proton,
+    dfr_qts,
+    dfr_studd,
     ensemble_vote,
     spbn,
     spbn_loglik,
@@ -28,7 +28,7 @@ def test_qts_detects_spread_shift():
     rng = np.random.default_rng(1)
     before = pd.DataFrame({"x": rng.normal(0.3, 0.04, 400), "y": rng.normal(0.3, 0.04, 400)})
     after = pd.DataFrame({"x": rng.uniform(0.0, 1.0, 400), "y": rng.uniform(0.0, 1.0, 400)})
-    det = DfrQts(window_size=60, reference_size=120, height=4)
+    det = dfr_qts(window_size=60, reference_size=120, height=4)
     det.fit(pd.concat([before, after], ignore_index=True))
     assert det.drifted is True
     assert len(det.detections) >= 1
@@ -62,7 +62,7 @@ def test_dde_curve_score_and_detector():
     assert bool(fd.loc[fd["feature"] == "a1", "drift"].iloc[0]) is True
 
     stream = pd.concat([_make(0.0), _make(4.0), _make(4.0), _make(8.0)], ignore_index=True)
-    det = DfrDde(monitored=["a1", "b1"], test="ks", threshold=1e-3, window_size=80, monitoring_step=20)
+    det = dfr_dde(monitored=["a1", "b1"], test="ks", threshold=1e-3, window_size=80, monitoring_step=20)
     det.fit(stream)
     assert det.drifted is True
     assert det.curve is not None
@@ -80,7 +80,7 @@ def test_spbn_and_llr2():
 
     b_shift = b.copy()
     b_shift[250:] += 4.0
-    det = DfrLlr2(n_baseline=160, window_size=50, step=20, node_types={"a": "lg", "b": "lg"})
+    det = dfr_llr2(n_baseline=160, window_size=50, step=20, node_types={"a": "lg", "b": "lg"})
     det.fit(pd.DataFrame({"a": a, "b": b_shift}))
     assert det.drifted is True
     assert len(det.drifts) >= 1
@@ -93,11 +93,11 @@ def test_studd_and_proton():
     x2 = rng.normal(0.0, 1.0, n)
     y = np.where(x1 + x2 > 0, "a", "b")
     stream = pd.DataFrame({"x1": x1, "x2": x2, "class": y})
-    det = DfrStudd(
+    det = dfr_studd(
         teacher=ClaDtree("class", ["a", "b"]),
         student=ClaNb("class", ["a", "b"]),
         window_size=60,
-        detector=DfrPageHinkley(threshold=5.0),
+        detector=dfr_page_hinkley(threshold=5.0),
     )
     det.fit(stream)
     assert det.labels_used >= 60
@@ -112,7 +112,7 @@ def test_studd_and_proton():
         [_rows(20, [1, 0, 0], 0.9), _rows(20, [0, 1, 0], 0.1), _rows(10, [0, 0, 1], 0.9)],
         ignore_index=True,
     )
-    proton = DfrProton(embedding_cols=["e1", "e2", "e3"], prob_cols=["p1", "p2"], k_min=5, threshold=0.0)
+    proton = dfr_proton(embedding_cols=["e1", "e2", "e3"], prob_cols=["p1", "p2"], k_min=5, threshold=0.0)
     proton.fit(p_stream)
     assert bool(proton.drifter_output["calibrated"].iloc[-1]) is True
     assert proton.drifter_output["proto_score"].iloc[-1] > 0.5
@@ -129,12 +129,42 @@ def test_studd_seed_drives_teacher_and_student_fits():
     stream = pd.DataFrame({"x1": x[:, 0], "x2": x[:, 1], "class": y})
 
     def run(seed: int) -> pd.DataFrame:
-        det = DfrStudd(ClaRf("class", ["a", "b"], ntree=10), window_size=200, seed=seed)
+        det = dfr_studd(ClaRf("class", ["a", "b"], ntree=10), window_size=200, seed=seed)
         return det.fit(stream).drifter_output
 
     out = run(1)
     assert out["error"].sum() > 0
     pd.testing.assert_frame_equal(out, run(1))
+
+
+def test_studd_runs_inside_adp_retrain_with_batch_labels():
+    # AdpRetrain passes only the features to its drifter; dfr_studd.drifter_input
+    # appends the batch labels so the teacher can be trained and retrained.
+    from pydaltoolbox import ClaKnn, ClaSvm, MinMax
+
+    from dalheimdall import AdpRetrain, NrmMemory, StreamPrediction
+
+    rng = np.random.default_rng(3)
+    n = 500
+    x1 = np.r_[rng.normal(0.0, 1.0, 250), rng.normal(15.0, 1.0, 250)]
+    x2 = rng.normal(0.0, 1.0, n)
+    y = np.where(x2 > 0, "True", "False")
+    df = pd.DataFrame({"x1": x1, "x2": x2, "target": y})
+    levels = ["False", "True"]
+    det = dfr_studd(
+        ClaSvm("target", levels),
+        student=ClaKnn("target", levels, k=5),
+        detector=dfr_page_hinkley(min_instances=10, delta=0.001, threshold=4),
+        window_size=100,
+        seed=1,
+    )
+    ctx = {"features": df[["x1", "x2"]].head(3), "y": df[["target"]].head(3)}
+    assert list(det.drifter_input(ctx)["value"]["target"]) == list(y[:3])
+
+    wf = AdpRetrain(ClaDtree("target", levels, random_state=1), det, norm_class=NrmMemory(norm_class=MinMax()))
+    sim = StreamPrediction(wf, features=["x1", "x2"], target="target", batch_size=50).fit(df)
+    assert wf.drift_method.labels_used >= 100
+    assert sim.drifts and min(sim.drifts) >= 6
 
 
 def test_ensemble_vote_and_dfr_fedd():
@@ -149,8 +179,8 @@ def test_ensemble_vote_and_dfr_fedd():
 
     rng = np.random.default_rng(5)
     df = pd.DataFrame({"serie": np.concatenate([rng.normal(0.0, 1.0, 200), rng.normal(5.0, 1.0, 200)])})
-    ens = DfrFedd(
-        {"ph": DfrPageHinkley(threshold=15.0), "adwin": DfrAdwin(delta=1e-3)},
+    ens = dfr_fedd(
+        {"ph": dfr_page_hinkley(threshold=15.0), "adwin": dfr_adwin(delta=1e-3)},
         voting="efer",
         tolerance=20,
     )

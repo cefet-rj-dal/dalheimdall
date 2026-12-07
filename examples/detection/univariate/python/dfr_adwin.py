@@ -20,7 +20,7 @@ plt.scatter(np.arange(len(serie)), serie["serie"], s=10, facecolors="none", edge
 plt.show()
 
 # Instantiate ADWIN to monitor the numeric stream directly.
-model = ph.DfrAdwin(target_feat="serie", delta=0.001)
+model = ph.dfr_adwin(target_feat="serie", delta=0.001)
 
 # Run the sequential detection loop and record every drift alarm.
 sim = ph.StreamDetection(model).fit(serie["serie"])

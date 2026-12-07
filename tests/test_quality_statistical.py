@@ -1,6 +1,6 @@
 """R-vs-Python parity guard for the Bayesian online change-point detector (dfr_onlinebcp).
 
-``DfrOnlinebcp`` is deterministic, so on the frozen numeric stream every per-step output column
+``dfr_onlinebcp`` is deterministic, so on the frozen numeric stream every per-step output column
 (``max_prob``, ``location``) matches R ``heimdall`` VALUE-WISE (<= 1e-9) and the per-step drift
 decision matches EXACTLY. Reference develop/parity/statistical_ref.json is produced by
 develop/parity/statistical.R. See develop/parity.md.
@@ -29,7 +29,7 @@ def _frame():
 
 
 def _builder():
-    return ph.DfrOnlinebcp(target_feat="x")
+    return ph.dfr_onlinebcp(target_feat="x")
 
 
 @pytest.mark.skipif(not _REF.exists(), reason="run develop/parity/statistical.R")

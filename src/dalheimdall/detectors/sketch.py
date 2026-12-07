@@ -27,10 +27,10 @@ from ..utils import (
 
 __all__ = [
     "IKS",
-    "DfrFastlr",
-    "DfrGreedyks",
-    "DfrIks",
     "GreedyKS",
+    "dfr_fastlr",
+    "dfr_greedyks",
+    "dfr_iks",
     "fastlr_split",
     "iks_ca",
     "ks_sf",
@@ -259,7 +259,7 @@ def fastlr_split(x: Sequence[int | bool | float], eps: float = 0.0) -> dict[str,
     }
 
 
-class DfrFastlr(ErrorBased):
+class dfr_fastlr(ErrorBased):
     """Fast likelihood-ratio change point detector for binary error streams.
 
     Error-based sequential detector of Tatti (2019) that models observations
@@ -350,10 +350,10 @@ class DfrFastlr(ErrorBased):
         self.last_drifter_output = {"score": r["score"], "change_point": math.nan}
         return False
 
-    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> DfrFastlr:
+    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> dfr_fastlr:
         return fit_vector_stream(self, data, output_names=["score", "change_point"])
 
-    def reset_state(self) -> DfrFastlr:
+    def reset_state(self) -> dfr_fastlr:
         self.drifted = False
         seen = self.state.get("seen", 0) if self.state else 0
         self.state = self._fresh_state(seen=seen)
@@ -520,7 +520,7 @@ class GreedyKS:
         return float(ks_sf(self.statistic(), self.n, exact=exact))
 
 
-class DfrGreedyks(DistBased):
+class dfr_greedyks(DistBased):
     """GreedyKS online one-sample Kolmogorov-Smirnov drift detector.
 
     Monitors a univariate numeric stream against a known or MLE-fitted
@@ -661,7 +661,7 @@ class DfrGreedyks(DistBased):
             return True
         return False
 
-    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> DfrGreedyks:
+    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> dfr_greedyks:
         stream = select_stream(data, target_feat=self.target_feat, where="fit")
         if stream.size == 0:
             raise ValueError("fit: 'data' must contain at least one observation")
@@ -676,7 +676,7 @@ class DfrGreedyks(DistBased):
         self.drifter_output = out
         return self
 
-    def reset_state(self) -> DfrGreedyks:
+    def reset_state(self) -> dfr_greedyks:
         self.drifted = False
         self.state = {
             "sketch": GreedyKS(self._cdf, self._m, self._min_instances) if self._family is None else None,
@@ -696,7 +696,7 @@ def iks_ca(alpha: float) -> float:
     """Critical value coefficient ``c(alpha) = sqrt(-0.5 * ln(alpha / 2))``.
 
     Computes the asymptotic two-sample Kolmogorov-Smirnov critical-value
-    multiplier used by :class:`IKS` and :class:`DfrIks`, where the null
+    multiplier used by :class:`IKS` and :class:`dfr_iks`, where the null
     hypothesis of equal distributions is rejected when
     ``D > c(alpha) * sqrt((n + m) / (n * m))``.
 
@@ -929,7 +929,7 @@ class IKS:
         return self.statistic() > ca * math.sqrt((n0 + n1) / (n0 * n1))
 
 
-class DfrIks(MvDistBased):
+class dfr_iks(MvDistBased):
     """Incremental Kolmogorov-Smirnov (IKS) multivariate stream drift detector.
 
     Unsupervised multivariate detector that maintains one :class:`IKS` treap
@@ -1038,11 +1038,11 @@ class DfrIks(MvDistBased):
         row = select_features(value, target_feat=self.target_feat)
         if state["features"] is None:
             if not row:
-                raise ValueError("DfrIks: no numeric feature to monitor")
+                raise ValueError("dfr_iks: no numeric feature to monitor")
             state["features"] = list(row.keys())
         missing = [c for c in state["features"] if c not in row]
         if missing:
-            raise ValueError(f"DfrIks: missing features {', '.join(missing)}")
+            raise ValueError(f"dfr_iks: missing features {', '.join(missing)}")
 
         vals = [row[c] for c in state["features"]]
         self.last_drifter_output = {f"D_{c}": math.nan for c in state["features"]}
@@ -1102,7 +1102,7 @@ class DfrIks(MvDistBased):
             return True
         return False
 
-    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> DfrIks:
+    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> dfr_iks:
         df = data if isinstance(data, pd.DataFrame) else pd.DataFrame(data)
         if len(df) == 0:
             raise ValueError("fit: 'data' must contain at least one row")
@@ -1117,7 +1117,7 @@ class DfrIks(MvDistBased):
         self.drifter_output = out
         return self
 
-    def reset_state(self) -> DfrIks:
+    def reset_state(self) -> dfr_iks:
         self.drifted = False
         self.state = {
             "seed": self._init_seed,

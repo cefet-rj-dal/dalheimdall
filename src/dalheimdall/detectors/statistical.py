@@ -27,12 +27,12 @@ from ..utils import (
 )
 
 __all__ = [
-    "DfrCosine",
-    "DfrEikmeans",
-    "DfrMmqt",
-    "DfrOnlinebcp",
-    "DfrPsi",
     "cosine_score",
+    "dfr_cosine",
+    "dfr_eikmeans",
+    "dfr_mmqt",
+    "dfr_onlinebcp",
+    "dfr_psi",
     "eikmeans",
     "eikmeans_test",
     "mmqt",
@@ -183,7 +183,7 @@ def psi(
     return {"summary": summary, "bins": pd.concat(parts, ignore_index=True), "thresholds": th}
 
 
-class DfrPsi(MvDistBased):
+class dfr_psi(MvDistBased):
     """PSI stream drift detector comparing non-overlapping windows to a baseline.
 
     Collects the first ``n_reference`` observations as a fixed baseline and
@@ -250,7 +250,7 @@ class DfrPsi(MvDistBased):
         if state["features"] is None:
             state["features"] = cols
         elif cols != state["features"]:
-            raise ValueError("DfrPsi: the monitored features changed during the stream")
+            raise ValueError("dfr_psi: the monitored features changed during the stream")
 
         needed = state["n_reference"] if self.reference is None else state["window_size"]
         state["buffer"].append([row[c] for c in state["features"]])
@@ -272,13 +272,13 @@ class DfrPsi(MvDistBased):
             return True
         return False
 
-    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> DfrPsi:
+    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> dfr_psi:
         if not isinstance(data, pd.DataFrame):
             arr = np.asarray(data)
             data = pd.DataFrame({"V1": arr.ravel()}) if arr.ndim == 1 else pd.DataFrame(arr)
         return fit_row_stream(self, data)
 
-    def reset_state(self) -> DfrPsi:
+    def reset_state(self) -> dfr_psi:
         self.drifted = False
         self.reference = None
         self.state = {
@@ -362,7 +362,7 @@ def cosine_score(reference: Any, x: Any) -> np.ndarray:
     return _cosine_apply(direction, x_mat)
 
 
-class DfrCosine(MvDistBased):
+class dfr_cosine(MvDistBased):
     """Cosine similarity drift detector for embedding streams.
 
     Monitors a stream of numeric embedding vectors (such as sentence embeddings)
@@ -442,7 +442,7 @@ class DfrCosine(MvDistBased):
         if state["features"] is None:
             state["features"] = cols
         elif cols != state["features"]:
-            raise ValueError("DfrCosine: the monitored features changed during the stream")
+            raise ValueError("dfr_cosine: the monitored features changed during the stream")
 
         vals = [row[c] for c in state["features"]]
         if any(math.isnan(v) for v in vals):
@@ -456,7 +456,7 @@ class DfrCosine(MvDistBased):
             return False
 
         if len(vals) != self.direction.size:
-            raise ValueError("DfrCosine: the embedding and the reference have different dimensions")
+            raise ValueError("dfr_cosine: the embedding and the reference have different dimensions")
 
         score = float(_cosine_apply(self.direction, np.asarray([vals], dtype=float))[0])
         if math.isnan(score):
@@ -476,13 +476,13 @@ class DfrCosine(MvDistBased):
             self.drifted = True
         return drift
 
-    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> DfrCosine:
+    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> dfr_cosine:
         if not isinstance(data, pd.DataFrame):
             arr = np.asarray(data)
             data = pd.DataFrame({"V1": arr.ravel()}) if arr.ndim == 1 else pd.DataFrame(arr)
         return fit_row_stream(self, data)
 
-    def reset_state(self) -> DfrCosine:
+    def reset_state(self) -> dfr_cosine:
         self.drifted = False
         self.direction = self._fixed_direction
         self.state = {"features": None, "buffer": [], "scores": []}
@@ -714,7 +714,7 @@ def eikmeans_test(model: dict[str, Any], sample: Any) -> pd.DataFrame:
     )
 
 
-class DfrEikmeans(MvDistBased):
+class dfr_eikmeans(MvDistBased):
     """EI-kMeans stream drift detector.
 
     Monitors a multivariate numeric stream using an Equal Intensity k-Means
@@ -768,7 +768,7 @@ class DfrEikmeans(MvDistBased):
         allowed = {"k", "alpha", "min_points", "n_build", "thetas"}
         unknown = set(kwargs) - allowed
         if unknown:
-            raise ValueError(f"DfrEikmeans: unknown arguments for eikmeans(): {', '.join(sorted(unknown))}")
+            raise ValueError(f"dfr_eikmeans: unknown arguments for eikmeans(): {', '.join(sorted(unknown))}")
         self._settings = dict(kwargs)
         self.model: dict[str, Any] | None = None
         self.reset_state()
@@ -780,7 +780,7 @@ class DfrEikmeans(MvDistBased):
         if state["features"] is None:
             state["features"] = cols
         elif cols != state["features"]:
-            raise ValueError("DfrEikmeans: the monitored features changed during the stream")
+            raise ValueError("dfr_eikmeans: the monitored features changed during the stream")
         state["n"] += 1
         vals = [row[c] for c in state["features"]]
         if any(math.isnan(v) for v in vals):
@@ -808,13 +808,13 @@ class DfrEikmeans(MvDistBased):
             return True
         return False
 
-    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> DfrEikmeans:
+    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> dfr_eikmeans:
         if not isinstance(data, pd.DataFrame):
             arr = np.asarray(data)
             data = pd.DataFrame({"V1": arr.ravel()}) if arr.ndim == 1 else pd.DataFrame(arr)
         return fit_row_stream(self, data)
 
-    def reset_state(self) -> DfrEikmeans:
+    def reset_state(self) -> dfr_eikmeans:
         self.drifted = False
         self.model = None
         self.state = {"features": None, "buffer": [], "n": 0}
@@ -1216,7 +1216,7 @@ def mmqt_test(model: dict[str, Any], batches: Any) -> pd.DataFrame:
     return _mmqt_statistics(np.vstack(vecs), model["reference"], model["thresholds"])
 
 
-class DfrMmqt(MvDistBased):
+class dfr_mmqt(MvDistBased):
     """Multimodal QuantTree (MMQT) stream drift detector.
 
     Groups incoming multivariate observations into consecutive non-overlapping
@@ -1288,7 +1288,7 @@ class DfrMmqt(MvDistBased):
         if state["features"] is None:
             state["features"] = cols
         elif cols != state["features"]:
-            raise ValueError("DfrMmqt: the monitored features changed during the stream")
+            raise ValueError("dfr_mmqt: the monitored features changed during the stream")
         vals = [row[c] for c in state["features"]]
         if any(math.isnan(v) for v in vals):
             return False
@@ -1317,13 +1317,13 @@ class DfrMmqt(MvDistBased):
             return True
         return False
 
-    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> DfrMmqt:
+    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> dfr_mmqt:
         if not isinstance(data, pd.DataFrame):
             arr = np.asarray(data)
             data = pd.DataFrame({"V1": arr.ravel()}) if arr.ndim == 1 else pd.DataFrame(arr)
         return fit_row_stream(self, data)
 
-    def reset_state(self) -> DfrMmqt:
+    def reset_state(self) -> dfr_mmqt:
         self.drifted = False
         self.model = self._given_model
         self.state = {"features": None, "buffer": [], "training": []}
@@ -1474,7 +1474,7 @@ def online_bcp(
     }
 
 
-class DfrOnlinebcp(DistBased):
+class dfr_onlinebcp(DistBased):
     """Online Bayesian Change Point (onlineBcp) univariate stream drift detector.
 
     Monitors a univariate numeric stream using the log-scale online Bayesian
@@ -1598,12 +1598,12 @@ class DfrOnlinebcp(DistBased):
             self.drifted = True
         return drift
 
-    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> DfrOnlinebcp:
+    def fit(self, data: Any, prediction: Any = None, **kwargs: Any) -> dfr_onlinebcp:
         from ..utils import fit_vector_stream
 
         return fit_vector_stream(self, data, output_names=["max_prob", "location"])
 
-    def reset_state(self) -> DfrOnlinebcp:
+    def reset_state(self) -> dfr_onlinebcp:
         self.drifted = False
         self.state = {"engine": None, "offset": 0, "n": 0}
         self.changepoints = pd.DataFrame(columns=["location", "post_prob", "detected_at"])

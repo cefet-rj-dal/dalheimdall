@@ -1,6 +1,6 @@
 # Inactive Baseline Example
 
-`DfrInactive` is a dummy detector that never reports a drift. It does not monitor anything; it exists as a lower baseline, so that the benefit of a real detector can be measured against a model that is never retrained.
+`dfr_inactive` is a dummy detector that never reports a drift. It does not monitor anything; it exists as a lower baseline, so that the benefit of a real detector can be measured against a model that is never retrained.
 
 **Reference:** Gama, J., Žliobaitė, I., Bifet, A., Pechenizkiy, M., and Bouchachia, A. (2014). *A survey on concept drift adaptation*. ACM Computing Surveys, 46(4), 1-37. <doi:10.1145/2523813>
 
@@ -50,7 +50,7 @@ plt.show()
 
 ```
 # Instantiate the inactive baseline.
-model = ph.DfrInactive()
+model = ph.dfr_inactive()
 ```
 
 

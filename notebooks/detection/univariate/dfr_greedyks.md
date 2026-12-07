@@ -1,6 +1,6 @@
 # GreedyKS Example
 
-`DfrGreedyks` performs an online one-sample Kolmogorov-Smirnov test on arbitrarily large streams using a constant-memory bucket sketch (GreedyKS). It can compare incoming observations against a known reference CDF or one estimated from an initial reference window, targeting **virtual concept drift** (or **real concept drift** when given an error signal).
+`dfr_greedyks` performs an online one-sample Kolmogorov-Smirnov test on arbitrarily large streams using a constant-memory bucket sketch (GreedyKS). It can compare incoming observations against a known reference CDF or one estimated from an initial reference window, targeting **virtual concept drift** (or **real concept drift** when given an error signal).
 
 **Reference:** Cardoso, D. O., and Galeno, R. (2023). *GreedyKS: Online Kolmogorov-Smirnov test with constant memory*. Journal of Computational Science, 71, 102057. <doi:10.1016/j.jocs.2023.102057>
 
@@ -46,7 +46,7 @@ plt.show()
 ```python
 # Instantiate GreedyKS, estimating a normal reference distribution from the first 30
 # observations after each reset.
-model = ph.DfrGreedyks(target_feat="serie", cdf="norm", reference_size=30, alpha=0.01)
+model = ph.dfr_greedyks(target_feat="serie", cdf="norm", reference_size=30, alpha=0.01)
 ```
 
 ```python

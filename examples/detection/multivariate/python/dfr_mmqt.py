@@ -26,7 +26,7 @@ for feature in features:
 
 # Instantiate the MMQT detector.
 # Train on the first 9 batches of 25 rows and test each following batch.
-model = ph.DfrMmqt(nu=25, n_train_batches=9, bins=4, n_repeats=2, n_sim=500, seed=1)
+model = ph.dfr_mmqt(nu=25, n_train_batches=9, bins=4, n_repeats=2, n_sim=500, seed=1)
 
 # Process the stream sequentially and store the drift alarms.
 sim = ph.StreamDetection(model).fit(data[features])
@@ -56,7 +56,7 @@ for feature in features:
 
 # Instantiate the MMQT detector.
 # Train on the first 9 batches of 25 rows and test each following batch.
-model = ph.DfrMmqt(nu=25, n_train_batches=9, bins=4, n_repeats=2, n_sim=500, seed=1)
+model = ph.dfr_mmqt(nu=25, n_train_batches=9, bins=4, n_repeats=2, n_sim=500, seed=1)
 
 # Process the stream sequentially and store the drift alarms.
 sim = ph.StreamDetection(model).fit(data[features])

@@ -1,6 +1,6 @@
 """R-vs-Python parity guard for the deterministic multivariate detector KL-distance.
 
-``DfrKldist`` compares histogram distributions between a reference and a sliding window, a
+``dfr_kldist`` compares histogram distributions between a reference and a sliding window, a
 deterministic computation, so on the frozen multivariate stream the per-step divergence must
 match R ``heimdall`` VALUE-WISE (<= 1e-9) and the per-step drift decision must match EXACTLY.
 Reference develop/parity/multivariate_ref.json is produced by develop/parity/multivariate.R.
@@ -31,7 +31,7 @@ def _frame():
 
 
 _BUILDERS = {
-    "kldist": lambda: ph.DfrKldist(window_size=30, breaks=20),
+    "kldist": lambda: ph.dfr_kldist(window_size=30, breaks=20),
 }
 
 

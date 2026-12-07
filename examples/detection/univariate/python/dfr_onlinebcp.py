@@ -21,7 +21,7 @@ plt.show()
 
 # Instantiate onlineBcp with the posterior threshold used to signal a change point
 # and a normal-inverse-gamma prior (alpha, beta) suited to the scale of the stream.
-model = ph.DfrOnlinebcp(target_feat="serie", theta=0.99, threshold=0.3, alpha=10.0, beta=10.0)
+model = ph.dfr_onlinebcp(target_feat="serie", theta=0.99, threshold=0.3, alpha=10.0, beta=10.0)
 
 # Run the sequential detection loop and record every drift alarm.
 sim = ph.StreamDetection(model).fit(serie["serie"])

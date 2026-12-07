@@ -26,7 +26,7 @@ for feature in features:
 
 # Instantiate the KLDIST detector.
 # Compare windows of 100 rows using histograms with 10 bins.
-model = ph.DfrKldist(window_size=100, threshold=0.1, breaks=10)
+model = ph.dfr_kldist(window_size=100, threshold=0.1, breaks=10)
 
 # Process the stream sequentially and store the drift alarms.
 sim = ph.StreamDetection(model).fit(data[features])
@@ -56,7 +56,7 @@ for feature in features:
 
 # Instantiate the KLDIST detector.
 # Compare windows of 100 rows using histograms with 10 bins.
-model = ph.DfrKldist(window_size=100, threshold=0.1, breaks=10)
+model = ph.dfr_kldist(window_size=100, threshold=0.1, breaks=10)
 
 # Process the stream sequentially and store the drift alarms.
 sim = ph.StreamDetection(model).fit(data[features])

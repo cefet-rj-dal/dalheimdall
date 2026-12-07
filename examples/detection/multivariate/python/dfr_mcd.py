@@ -26,7 +26,7 @@ for feature in features:
 
 # Instantiate the MCD detector.
 # Learn concepts from sub-windows of a 200-row window with a small set encoder.
-model = ph.DfrMcd(window_size=200, n_sub=10, m=10, k=6, hidden_size=16, output_size=16, seed=1)
+model = ph.dfr_mcd(window_size=200, n_sub=10, m=10, k=6, hidden_size=16, output_size=16, seed=1)
 
 # Process the stream sequentially and store the drift alarms.
 sim = ph.StreamDetection(model).fit(data[features])
@@ -56,7 +56,7 @@ for feature in features:
 
 # Instantiate the MCD detector.
 # Learn concepts from sub-windows of a 200-row window with a small set encoder.
-model = ph.DfrMcd(window_size=200, n_sub=10, m=10, k=6, hidden_size=16, output_size=16, seed=1)
+model = ph.dfr_mcd(window_size=200, n_sub=10, m=10, k=6, hidden_size=16, output_size=16, seed=1)
 
 # Process the stream sequentially and store the drift alarms.
 sim = ph.StreamDetection(model).fit(data[features])

@@ -20,7 +20,7 @@ plt.scatter(np.arange(len(serie)), serie["serie"], s=10, facecolors="none", edge
 plt.show()
 
 # Instantiate KSWIN with explicit window parameters.
-model = ph.DfrKswin(target_feat="serie", window_size=100, stat_size=20, alpha=1e-4)
+model = ph.dfr_kswin(target_feat="serie", window_size=100, stat_size=20, alpha=1e-4)
 
 # Run the sequential detection loop and record every drift alarm.
 sim = ph.StreamDetection(model).fit(serie["serie"])

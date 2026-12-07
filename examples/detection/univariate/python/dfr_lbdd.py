@@ -20,7 +20,7 @@ plt.scatter(np.arange(len(serie)), serie["serie"], s=10, facecolors="none", edge
 plt.show()
 
 # Instantiate the Levene-based detector.
-model = ph.DfrLbdd(target_feat="serie", window_size=40, alpha=0.01)
+model = ph.dfr_lbdd(target_feat="serie", window_size=40, alpha=0.01)
 
 # Run the sequential detection loop and record every drift alarm.
 sim = ph.StreamDetection(model).fit(serie["serie"])

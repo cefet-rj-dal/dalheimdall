@@ -27,11 +27,11 @@ def _load():
 
 # detector name -> fresh Python builder (mirrors develop/parity/error_based.R)
 _BUILDERS = {
-    "ddm": lambda: ph.DfrDdm(min_instances=15),
-    "eddm": lambda: ph.DfrEddm(min_instances=15),
-    "hddm": lambda: ph.DfrHddm(),
-    "ecdd": lambda: ph.DfrEcdd(),
-    "cusum": lambda: ph.DfrCusum(),
+    "ddm": lambda: ph.dfr_ddm(min_instances=15),
+    "eddm": lambda: ph.dfr_eddm(min_instances=15),
+    "hddm": lambda: ph.dfr_hddm(),
+    "ecdd": lambda: ph.dfr_ecdd(),
+    "cusum": lambda: ph.dfr_cusum(),
 }
 
 

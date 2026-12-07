@@ -40,7 +40,7 @@ do R `heimdall` (`pkgload::load_all("c:/Git/dal/heimdall")`) já está em marcha
 ---
 
 ## Convenções permanentes (valem em todo passo)
-- **Nomenclatura:** classes R S3 em `snake_case` viram **PascalCase** (`dfr_adwin` → `DfrAdwin`,
+- **Nomenclatura:** classes R S3 em `snake_case` viram **PascalCase** (`dfr_adwin` → `dfr_adwin`,
   `adp_retrain` → `AdpRetrain`); genéricos S3 (`fit`/`update_state`/`reset_state`/`evaluate`/
   `transform`/`predict`) viram **métodos de instância**; funções utilitárias puras permanecem em
   `snake_case` (`cm_metrics`, `f1_aggregate`, `drift_step`, `ks_sf`).

@@ -64,7 +64,7 @@ monitored[features] = dal.MinMax().fit(monitored).transform(monitored)
 # Instantiate the AEDD detector with the simplest autoencoder: a dense encoder-decoder
 # (AutoencEd) that compresses the two features into one latent value. random_state makes
 # the training reproducible. Compare reconstruction errors in windows of 100 rows every 10 rows.
-model = ph.DfrAedd(
+model = ph.dfr_aedd(
     encoding_size=1,
     ae_class=AutoencEd,
     ae_params={"random_state": seed},
@@ -125,7 +125,7 @@ monitored[features] = dal.MinMax().fit(monitored).transform(monitored)
 # Instantiate the AEDD detector with the simplest autoencoder: a dense encoder-decoder
 # (AutoencEd) that compresses the two features into one latent value. random_state makes
 # the training reproducible. Compare reconstruction errors in windows of 100 rows every 10 rows.
-model = ph.DfrAedd(
+model = ph.dfr_aedd(
     encoding_size=1,
     ae_class=AutoencEd,
     ae_params={"random_state": seed},
