@@ -1,241 +1,201 @@
-# Parity Verification for the `heimdall` → `dalheimdall` Port
+# Parity Standard & Methodology — DAL Ecosystem (R ↔ Python)
 
-*Profile R (reimplementation). Derives from the canonical parity authority
-`../../pydaltoolbox/develop/parity.md`. Artifacts in `develop/parity/` — see its `README.md`.*
-
-> **Purpose.** How we verify that `dalheimdall` (the Python port) reproduces `heimdall` (the
-> original R package), specialized to **concept-drift detection** over data streams. It shares
-> the general methodology of the backbone (central hazard, taxonomy of disagreement, bug
-> localization, threats to validity); this document adapts the invariants to streaming drift
-> detectors and records the `heimdall`-specific case studies.
-
----
-
-## 1. The shared protocol (condensed)
-
-1. **Freeze** the input stream once; export to CSV; both sides read the same bytes/order.
-2. **Choose** the coarsest decision-level invariant per detector family.
-3. **Compare** decisions, not representations.
-4. **Classify** each disagreement: exact / benign-stochastic / benign-numeric / weak-default /
-   structural / real defect.
-5. **Evidence** every "benign" verdict.
-6. **Localize** defects by bisecting to the smallest primitive.
-7. **Fix** defects on **both** sides (ask before editing the reference).
-8. **Lock** the outcome with a guard and keep the runnable `<family>.R` generator next to its
-   frozen input and committed JSON reference.
-
-**Central hazard.** A drift detector is a *stateful stream automaton*: its output at step *i*
-depends on the whole prefix. Two runs are comparable only on the **same stream in the same
-order** — so we freeze the stream to CSV and feed byte-identical input to both sides.
+> **Single canonical authority (identical across all five Python ports).**
+> This document defines the **normative standard** for verifying R ↔ Python parity across the
+> five DAL toolkit pairs (`daltoolbox`/`pydaltoolbox`, `tspredit`/`pytspredit`,
+> `daltoolboxdp`/`pydaltoolboxdp`, `harbinger`/`pyharbinger`, `heimdall`/`dalheimdall`).
+>
+> **Norm vs. Execution:** This file (`develop/parity.md`) holds the **shared standard** (same
+> file in all five Python repos; referenced by all five R repos). Package-specific execution
+> results — API mapping tables, invariants, case studies, verdict matrices, and audit status —
+> live in each repository's companion [`develop/parity_result.md`](parity_result.md).
 
 ---
 
-## 2. Invariants per detector family
+## 1. Three Layers of Parity
 
-Most `heimdall` detectors are **deterministic** given the stream, so the strongest invariant
-applies: the per-step statistic matches **value-wise** and the per-step drift decision matches
-**exactly**.
+Parity between an R package and its Python port is verified across **three complementary layers**:
 
-| Family (R → Py) | Invariant compared |
-|---|---|
-| Error-based (`dfr_ddm`/`dfr_eddm`/`dfr_hddm`/`dfr_ecdd`/`dfr_cusum`) | the per-step numeric drifter output (`max\|Δ\| ≤ 1e-9`) **and** the per-step drift boolean (exact), plus first-drift index and sticky `drifted` |
-| Univariate window (`dfr_adwin`/`dfr_page_hinkley`/`dfr_kswin`/`dfr_lbdd`/`dfr_mcdd`/`dfr_padd`) | the per-step statistic (tol/exact per backend) and the drift decision; KSWIN/IKS also vs `scipy.stats.ks_2samp` as an extra invariant |
-| Sketch / online (`IKS`, `onlinebcp`, `greedyks`, `qts`) | the statistic (exact vs `scipy` where applicable) and the detection indices |
-| Multivariate (`dfr_dde`, divergence-based) | the per-step divergence and the drift decision |
-| Studentized / adaptive (`dfr_studd`, `dfr_aedd`) | the per-step statistic and the drift decision |
-| Workflow / adaptation (`DriftWorkflow`, `AdpRetrain`, `AdpRecurrent`) | the adaptation events (retrain/recur indices) over a frozen stream |
-
-> **Structural note (fit vs update_state).** On both sides `fit()` retains only the per-step
-> **numeric** drifter output (R `.fit_vector_stream` collects `last_drifter_output`; Python
-> `drifter_output` is the same single column). The per-step **drift boolean** is returned by
-> `update_state()` and is *not* stored in `drifter_output`; the sticky verdict is `drifted`.
-> The generators reconstruct the drift vector by driving `update_state()` so the reference
-> carries both. (This corrected a docstring that claimed a `drift` column — see §4.1.)
+1. **Layer 1 — Design & API Parity (Structural):** 1:1 public API surface equivalence
+   (`snake_case` S3 constructors → `PascalCase` classes; S3 generics → instance methods; pure
+   functions → `snake_case`; `data.frame` → `pandas.DataFrame`), porting categories (wrapper,
+   native mirror, canonical `++` back-implementation, new interface), and cross-package ownership
+   boundaries (e.g., TS plots in `pytspredit`, Deep ++ in `pydaltoolboxdp`).
+2. **Layer 2 — Behavioral Parity (Numerical / Decision):** differential verification on
+   byte-identical frozen inputs, comparing decision-level invariants under mechanism-tied
+   tolerances and locking every resolved comparison with an R-free regression guard.
+3. **Layer 3 — Documentation, Credit & Examples Parity:** matching scientific citations/DOIs in
+   Python docstrings and R roxygen, zero prohibited phrasing, 1:1 executable examples
+   (`notebooks/` → `examples/`, zero `.docx`), dynamic README badges without hardcoded versions,
+   and automated contract verification (`tests/test_quality_contract.py`).
 
 ---
 
-## 3. Reference side
+## 2. Layer 1 — Design & API Parity Rules
 
-References are generated against the R `heimdall` checkout
-(`pkgload::load_all("c:/Git/dal/heimdall")`, R 4.5.0). **Reference is not ground truth**: where
-the R behavior is itself wrong, fix it on the R side with Eduardo's OK — parity means
-*agreement after both are correct*.
+Recorded in §1 of each repository's [`parity_result.md`](parity_result.md):
 
-Until this pass, `dalheimdall` had **no R-parity harness** at all: the single
-a single `tests/test_quality_detectors.py` mixed docstring/contract hygiene with *mathematical*
-parity against `scipy`/brute force (IKS vs `ks_2samp`, `ks_sf` vs `kstwo`, …). That file is now
-split (M-E5) into `test_quality_contract.py` (hygiene + fit/reset contract) and
-`test_quality_math.py` (the scipy/brute-force invariants, kept as a valuable **extra** invariant
-that is *not* R↔Python parity). This document started the committed R-parity ritual, mirroring
-pytspredit/pyharbinger.
-
----
-
-## 4. Case studies
-
-### 4.1 `drifter_output` has no `drift` column — a docstring overclaim (Python side)
-Writing the error-based reference exercised the port and showed that `drifter_output` carries
-only the numeric statistic (e.g. `miss_prob`), **not** the `drift` column five error-based
-docstrings advertised. R behaves the same (its `fit` keeps only `last_drifter_output`), so the
-*behavior* is parity-faithful and the *docstring* was wrong. Fixed the five docstrings
-(`dfr_ddm/dfr_eddm/dfr_hddm/dfr_ecdd/dfr_cusum`) to describe the real contract (numeric column only;
-drift flag via `update_state()`; sticky `drifted`). *The act of writing a parity reference
-flushed out a latent documentation defect* — the backbone's lesson in miniature.
+- **Naming contract:** R S3 constructors (`snake_case`) → Python `PascalCase` classes (unless a
+  repo explicitly aligns class names to `snake_case`, documented in its `parity_result.md`);
+  S3 generics (`fit`/`action`/`transform`/`predict`/`detect`/`evaluate`) → instance methods;
+  pure utility functions remain `snake_case`.
+- **Shared API-mapping status legend:**
+  `✅` ported · `++` canonical back-implementation · `✨` new interface · `➡️` moved to sibling
+  DAL package · `🎓` course extension (`datamining`) · `🗑` removed/redundant.
+- **Ownership boundaries:** concrete Deep ++ classes and their examples belong exclusively to
+  `daltoolboxdp`/`pydaltoolboxdp` (zero leakage into base repos; zero `inst/python` or
+  `source_python` in R). Time-series plotting belongs to `tspredit`/`pytspredit`.
 
 ---
 
-## 5. The R↔Python parity matrix
+## 3. Layer 2 — Behavioral Parity Methodology
 
-Verdict legend (shared across the DAL ports — see the uniformization standard): **exact**
-(≤~1e-9, deterministic) · **near-exact** · **backend** · **stochastic** · **quality** ·
-**value-wise** · **✨** (new interface) · **🐞** (fixed on both sides).
+### 3.1 Core principles
+1. **Freeze the input.** Export the dataset/split/stream once to CSV; both sides read identical
+   bytes in identical order. Never compare runs on independent random splits.
+2. **Compare decisions, not representations.** Choose the coarsest output reflecting the method's
+   decision (test metric, selected feature *set*, partition agreement, rule *set*, or — for
+   deterministic transforms — the **full output matrix** element-for-element to ≤1e-9).
+3. **Classify before fixing.** Label every disagreement: *exact*, *benign-stochastic*,
+   *benign-numeric/backend*, *weak-default*, *structural*, or *real defect*.
+4. **Evidence every benign verdict.** "Approximate" is a claim requiring evidence (a shared seed,
+   an agreeing regime, or a formula), never a refuge for an uninvestigated gap.
+5. **Fix defects on both sides; the reference is not ground truth.** Ask before editing the R
+   reference; re-check every reuse of a shared primitive (ripple verification).
+6. **Lock the outcome.** Every verified comparison becomes a committed, R-free pytest guard.
 
-As of this pass, one family is committed as an R-free guard with a runnable `<family>.R`
-generator and a frozen CSV stream; the rest are the rollout (M-series, mirroring pytspredit M3).
+### 3.2 Two relationship profiles
+- **Profile R — reimplementation** (`pydaltoolbox`, `pytspredit`, `pyharbinger`, `dalheimdall`):
+  R and Python are independent implementations → tolerance is tied to the mechanism (`exact`
+  ≤1e-9 / `value-wise` / `selected-set` for deterministic code; `near-exact`, `backend`,
+  `stochastic`, `quality`, or `++` where warranted and evidenced).
+- **Profile D — delegation / bridge** (`pydaltoolboxdp`): R `daltoolboxdp` delegates to
+  `pydaltoolboxdp` through `reticulate` over the same `torch` engine → both sides run the same
+  code, so the bar is stricter (**`bridge-exact`**: bit-for-bit `0.0` or `≤1e-7`, CPU/float32),
+  enforced by three gates (legacy → new class, Python direct → R/reticulate, scientific invariant).
 
-| Family | Invariant | Verdict | Evidence | Guard / generator |
-|---|---|---|---|---|
-| Error-based: `dfr_ddm`→`dfr_ddm`, `dfr_eddm`→`dfr_eddm`, `dfr_hddm`→`dfr_hddm` | per-step numeric output + drift decision | **exact** 🐞 | `max\|Δ\|` ≤1e-9 on the statistic; drift vectors identical; first drift ddm@84 / eddm@112 / hddm@88 on the frozen stream; docstring fix §4.1 | `error_based.R` → `test_quality_error_based.py` |
-| Error-based: `dfr_ecdd`→`dfr_ecdd`, `dfr_cusum`→`dfr_cusum` | per-step numeric output + drift decision | **exact** | `Z`/`g` ≤1e-9; ecdd drift @83, cusum no drift on the frozen stream | `error_based.R` → `test_quality_error_based.py` |
-| Univariate window: `dfr_adwin`→`dfr_adwin`, `dfr_page_hinkley`→`dfr_page_hinkley` | per-step statistic + drift decision | **exact** | `width`/`ph_statistic` ≤1e-9; drift adwin @127, page_hinkley @89 | `univariate.R` → `test_quality_univariate.py` |
-| Univariate: `dfr_lbdd`→`dfr_lbdd` (Levene p) | per-step `levene_p` + drift decision | **exact** | `levene_p` ≤1e-9 (~1.3e-15); drift @85 — R Levene == scipy Levene | `backend.R` → `test_quality_backend.py` |
-| Univariate: `dfr_mcdd`→`dfr_mcdd` (Shapiro p) | Shapiro p-values + drift outcome | **backend** | `old/new_shapiro_p` agree ≤1e-9 on the overlap; `comparison_p` diverges (~2.4e-3) and the output-start step differs, flipping the exact drift index (py @91 / R @88) — both still detect drift | `backend.R` → `test_quality_backend.py` |
-| Univariate: `dfr_kswin`→`dfr_kswin` | statistic + drift decision | **stochastic (deferred)** | draws a random window sample; R `sample` ≠ numpy RNG, so not reproducible cross-language even under a shared seed — needs an agreeing-regime/distributional check | — |
-| `dfr_padd`→`dfr_padd` | statistic + drift decision | **stochastic/heavy (deferred)** | neural detector (random init + sampling, `chunk_size=200`); belongs with the torch-backed detectors | — |
-| Multivariate: `dfr_kldist`→`dfr_kldist` | per-step divergence + drift decision | **exact** | histogram KL `divergence` ≤1e-9; drift @31 on the frozen 2-feature stream | `multivariate.R` → `test_quality_multivariate.py` |
-| Sketch: `dfr_iks`→`dfr_iks` (incremental KS) | per-step `D` statistic + drift decision | **exact (seeded)** | seeded LCG tie-break → with `seed=42` both sides, `max\|ΔD\|`=0.0 and drift identical (first @91); also `IKS`==`scipy.ks_2samp` in `test_quality_math.py` | `sketch.R` → `test_quality_sketch.py` |
-| Statistical: `dfr_onlinebcp`→`dfr_onlinebcp` (Bayesian online CP) | per-step `max_prob`+`location` + drift decision | **exact** | both columns ≤1e-9; drift @81 on the frozen numeric stream | `statistical.R` → `test_quality_statistical.py` |
-| Structural: `dfr_dde`→`dfr_dde` (JS feature-drift) | per-step `drifting` count + drift decision | **exact** | `drifting` ≤1e-9; drift @74 on the frozen 2-feature stream (`test="js"`, `seed=42`) | `structural.R` → `test_quality_structural.py` |
-| Sketch / online (IKS/onlinebcp/greedyks/qts) | statistic + indices | **(rollout)** | IKS==`ks_2samp`, `ks_sf`==`kstwo` already locked | — |
-| Multivariate (`dfr_dde`), Studentized (`dfr_studd`/`dfr_aedd`) | divergence/statistic + decision | **(rollout)** | — | — |
-| Adaptation (`DriftWorkflow`/`AdpRetrain`/`AdpRecurrent`) | adaptation event indices | **(rollout)** | — | — |
+### 3.3 Shared verdict legend
+**exact** (≤~1e-9, deterministic) · **near-exact** (≤~1e-3, same method/float path) ·
+**backend** (benign-numeric: params match, solver differs) · **stochastic** (benign-RNG:
+algorithm + noise scale faithful, values differ) · **quality** (adaptive/stochastic outcome
+check) · **value-wise** (deterministic transform, element-for-element) · **selected-set** (the
+decision set, not its order/representation) · **structural** (differing output definitions;
+shared sub-structure asserted) · **++** (algorithmic improvement; gate = beats baseline with
+evidence) · **✨** (new interface; no R counterpart) · **🐞** (bug fixed on both sides) ·
+**bridge-exact** (bit-for-bit / `≤1e-7` over a `reticulate` bridge; Profile D only).
+
+### 3.4 Artifact layout & committed-parity ritual
+
+```text
+<pyrepo>/
+  develop/
+    parity.md                 # THIS normative 3-layer standard (identical in all 5 Python repos)
+    parity_result.md          # repo-specific execution results (Design/API, Behavioral, Doc audit)
+    parity/
+      README.md               # family -> generator -> reference -> guard table
+      <family>.R              # R generator (Profile R) via jsonlite::write_json OR
+      <family>_reticulate.R   # reticulate bridge gate (Profile D; daltoolboxdp gates live in R)
+      <family>_ref.json       # committed JSON reference (R-free at test time)
+      <input>.csv             # frozen input(s)
+  tests/
+    test_quality_<family>.py  # loads <family>_ref.json via _REF + _load() + skipif
+    test_quality_contract.py  # Layer 3 docstring/export/example hygiene (separate from numeric parity)
+```
+
+- **Co-location:** generators, frozen CSVs, and committed `<family>_ref.json` live in
+  `<pyrepo>/develop/parity/`. R generators run via `Rscript --vanilla` and load the sibling R
+  checkout with `devtools::load_all` / `pkgload::load_all`. (Profile D exception: `*_reticulate.R`
+  gates for `daltoolboxdp` classes live in `daltoolboxdp/develop/parity/`; `events_reticulate.R`
+  lives in `pydaltoolboxdp/develop/parity/` because its R contracts live in `harbinger`.)
+- **R-free runtime guards:** every JSON-backed guard uses `_REF` + `_load()` +
+  `pytest.mark.skipif(not _REF.exists(), reason="run develop/parity/<family>.R")`.
+- **Reference = R:** whenever an R counterpart exists, verify against the fixed R package;
+  `scipy`/brute-force checks are extra mathematical invariants, never a substitute for R parity.
+- **Committed-parity ritual:** every new family lands already paired with its generator,
+  committed `<family>_ref.json`, and R-free guard `tests/test_quality_<family>.py`.
 
 ---
 
-## 6. Open items (parity maturity rollout)
+## 4. Layer 3 — Documentation, Credit & Examples Parity
 
-- **M-E1 (done):** error-based DDM/EDDM/HDDM committed as an R-free guard; frozen stream +
-  `error_based.R` + `error_based_ref.json`; five docstrings fixed.
-- **M-E2 (done):** `error_based.R` extended to ECDD + CUSUM (both exact).
-- **M-E3 (partial):** univariate deterministic ADWIN + PageHinkley committed (exact,
-  `univariate.R` + `univariate_ref.json`). Remaining: LBDD/MCDD (backend — Levene/Shapiro p from
-  R vs scipy; compare the decision), KSWIN/PADD (stochastic — random window sample; seed/agreeing
-  regime). Keep the `scipy` extra invariants from `test_quality_math.py`.
-- **M-E4 (partial):** multivariate `dfr_kldist`→`dfr_kldist`, sketch `dfr_iks`→`dfr_iks`, and
-  statistical `dfr_onlinebcp`→`dfr_onlinebcp`, and structural `dfr_dde`→`dfr_dde` committed (all
-  exact; IKS exact-under-seed). Remaining: sketch/online (greedyks/qts — ✨ native, some already
-  vs scipy), `dfr_aedd` (autoencoder — heavy/stochastic), `dfr_llr2` (n_baseline=4096), statistical
-  (`dfr_psi`/`dfr_cosine`/`dfr_eikmeans`/`dfr_mmqt` — large default windows / training batches),
-  studentized (`dfr_studd` — teacher/student), adaptation. Univariate `dfr_lbdd`→`dfr_lbdd`
-  committed **exact** and `dfr_mcdd`→`dfr_mcdd` committed **backend** (`backend.R`); KSWIN/PADD
-  deferred as stochastic (cross-language RNG / neural).
-- **M-E5 (done):** `test_quality_detectors.py` split into `test_quality_contract.py` (hygiene +
-  fit/reset contract) and `test_quality_math.py` (scipy/brute-force invariants); the per-family
-  R-parity guards are the `test_quality_<family>.py` files above. Remaining: a `parity.md`
-  for dalheimdall once the rollout families land.
+### 4.1 Docstrings (Python) and Roxygen (R)
+Every public algorithm class, modeling/transform/detection function, benchmark generator, and
+workflow must include:
+1. **Theory:** conceptual summary and exact input/output contract (never advertise columns or
+   attributes the implementation does not produce).
+2. **`Parameters:`** (Python) / `@param` (R): public parameters, domains, and actual defaults.
+3. **`References:`** (Python) / `@references` (R): citation to the **original paper/author**
+   (preferably with DOIs matched 1:1 between R and Python). Never cite a replaced third-party
+   package. For **`++`** back-implementations, cite **both** the original paper and the papers
+   inspiring the improvement, with quantitative evidence of the gain.
+4. **`Porting:`** (Python): `Mirrors <file>.R. Fidelity: exact|approximate|adapted.` or
+   `Canonical; R <file>.R is a backport of this.` Every cited `<file>.R` **must exist** in the
+   sibling R repo.
+
+*Legitimate exemptions:* abstract base/framework classes (`DalBase`, `Clusterer`, bases of
+`Regression`/`RuleFilter`/`DalTune`) and private helpers (`_*`) do not need artificial paper
+citations, but remain subject to text hygiene (§4.2).
+
+### 4.2 Text hygiene & prohibited phrases
+Public documentation (`src/`, `R/`, `.Rd`, `README.md`, examples) must never contain snipes at
+replaced libraries or any of:
+
+```python
+FORBIDDEN_DOCSTRING_PHRASES = (
+    "native implementation",
+    "not a wrapper",
+    "no external dependency",
+    "zero external dependency",
+)
+```
+
+- Dependency removals belong **only in commit messages** and `develop/historico.md`.
+- Institutional name: always **`UFCIRJ`** (replacing `CEFET/RJ`).
+
+### 4.3 Automated contract guard (`tests/test_quality_contract.py`)
+Keep documentation/contract hygiene enforceable in CI (reference implementation: `dalheimdall`):
+1. `__all__` uniqueness and completeness.
+2. Zero occurrences of `FORBIDDEN_DOCSTRING_PHRASES` across `src/<pkg>/**/*.py`.
+3. Mandatory `Parameters:`, `References:`, and `Porting:` on all public algorithm classes/helpers.
+4. Rendered 1:1 examples count, bibliography citations (`**Reference:**`), and 0 broken links.
+
+On the R side: run `devtools::document()` / `roxygen2::roxygenise()` after every roxygen edit,
+keep `@references` aligned with Python, and verify `R CMD check --as-cran` (**0E / 0W**).
+
+### 4.4 Executable examples (`notebooks/` → `examples/`)
+- **Pipeline:** `python notebooks/conversor.py` (Python) and `Rscript --vanilla notebooks/conversor.R`
+  (R, **zero `.docx`**).
+- **Criteria:** 0 execution failures, 0 embedded tracebacks, 0 broken links/images, semantic
+  folder hierarchy with navigational `README.md` indexes, and 1:1 R↔Python coverage (any
+  intentional aggregation documented in `parity_result.md`).
+
+### 4.5 README, dynamic badges & packaging (PyPI & CRAN)
+- **No hardcoded versions in `README.md` / `README.Rmd`:** never put fixed version strings
+  (`Current package version...`), version-pairing tables, or version-pinned install commands
+  (`pip install <pkg>` in Python; `pak::pak("cefet-rj-dal/<pkg>")` in R).
+- **Required logo & dynamic badges at top of root README:**
+  - **Python (`README.md`):** package logo + `PyPI version` (`img.shields.io/pypi/v/<pkg>.svg`),
+    `PyPI Downloads` (`img.shields.io/pypi/dm/<pkg>`), `Python versions`
+    (`img.shields.io/pypi/pyversions/<pkg>.svg`), `GitHub Stars`, `License: MIT`.
+  - **R (`README.Rmd` / `README.md`):** package logo + `CRAN status`
+    (`www.r-pkg.org/badges/version/<pkg>`), `CRAN Downloads`
+    (`cranlogs.r-pkg.org/badges/<pkg>`), `GitHub Stars`.
+- **Metadata & packaging:** fair Python authorship in `pyproject.toml` (not a blind mirror of R
+  `Authors@R`), absolute GitHub URLs in root `README.md`, complete `[project.urls]` (`Homepage`,
+  `Repository`, `Examples`, `"Bug Tracker"`), clean sdist (excluding `develop/`, `notebooks/`,
+  `examples/`, `tests/`), `twine check dist/*`, and post-upload verification on
+  `https://pypi.org/pypi/<pkg>/<ver>/json`.
 
 ---
 
-## 7. Design & API Parity — `heimdall` ↔ `dalheimdall` Mapping
+## 5. Release Audit Checklist
 
-
-Correspondência entre a API pública do pacote R **heimdall** (`1.5.0`) e o port Python
-**dalheimdall**. Convenções: construtores S3 em `snake_case` viram **PascalCase** no Python;
-genéricos S3 (`fit`/`update_state`/`reset_state`/`evaluate`/`transform`/`predict`) viram
-**métodos de instância**; `data.frame` → `pandas.DataFrame`; funções puras permanecem em
-`snake_case`.
-
-**Legenda:** ✅ portado · 🚧 em andamento · ⬜ pendente
-
-### Núcleo / Hierarquia e Genéricos
-| R (arquivo) | R (símbolo) | Python | Status |
-|---|---|---|---|
-| `ac_drifter.R` | `drifter`, `fit`, `update_state`, `reset_state`, `drifter_input` | `Drifter`, `.fit()`, `.update_state()`, `.reset_state()`, `.drifter_input()` | ✅ |
-| `ac_drifter.R` | `dummy`, `dfr_inactive`, `dfr_passive` | `Dummy`, `DfrInactive`, `DfrPassive` | ✅ |
-| `ac_drifter.R` | `error_based`, `dist_based`, `mv_dist_based` | `ErrorBased`, `DistBased`, `MvDistBased` | ✅ |
-| `ac_drifter.R` | `dfr_multi_criteria` | `DfrCrisp` | ✅ |
-| `ac_drift_workflow.R` | `drift_workflow`, `drift_step` | `DriftWorkflow`, `drift_step` | ✅ |
-| `stream_detection.R` | `stream_detection`, `fit.stream_detection` | `StreamDetection`, `.fit()` | ✅ |
-| `stream_prediction.R` | `stream_prediction`, `fit.stream_prediction` | `StreamPrediction`, `.fit()` | ✅ |
-| `data.R` | `st_drift_examples` | `datasets.st_drift_examples()` | ✅ |
-
-### Métricas, Normalização, Pré-processamento e Memória
-| R (arquivo) | R (símbolo) | Python | Status |
-|---|---|---|---|
-| `ac_metrics.R` | `metric`, `mt_accuracy`, `mt_precision`, `mt_recall`, `mt_fscore`, `mt_rocauc` | `Metric`, `MtAccuracy`, `MtPrecision`, `MtRecall`, `MtFscore`, `MtRocauc` | ✅ |
-| `metrics.R` | `cm_metrics`, `f1_aggregate` | `cm_metrics`, `f1_aggregate` | ✅ |
-| `ac_norm.R` | `nrm_base`, `nrm_memory` | `NrmBase`, `NrmMemory` | ✅ |
-| `trans_one_hot.R` | `one_hot` | `OneHot` | ✅ |
-| `trans_pipeline.R` | `trans_pipeline` | `TransPipeline` | ✅ |
-| `ac_memory_manager.R` | `memory_manager`, `memory_basic`, `memory_balance` | `MemoryManager`, `MemoryBasic`, `.memory_balance()` | ✅ |
-| `memory_oversampling.R` | `memory_oversampling` | `MemoryOversampling` | ✅ |
-| `memory_undersampling.R` | `memory_undersampling` | `MemoryUndersampling` | ✅ |
-
-### Detectores Clássicos — Error-based (Real Drift)
-| R (arquivo) | R (símbolo) | Python | Status |
-|---|---|---|---|
-| `dfr_ddm.R` | `dfr_ddm` | `DfrDdm` | ✅ |
-| `dfr_eddm.R` | `dfr_eddm` | `DfrEddm` | ✅ |
-| `dfr_hddm.R` | `dfr_hddm` | `DfrHddm` | ✅ |
-| `dfr_ecdd.R` | `dfr_ecdd` | `DfrEcdd` | ✅ |
-| `dfr_cusum.R` | `dfr_cusum` | `DfrCusum` | ✅ |
-
-### Detectores Clássicos — Distribution-based Univariados
-| R (arquivo) | R (símbolo) | Python | Status |
-|---|---|---|---|
-| `dfr_adwin.R` | `dfr_adwin` | `DfrAdwin` | ✅ |
-| `dfr_page_hinkley.R` | `dfr_page_hinkley` | `DfrPageHinkley` | ✅ |
-| `dfr_kswin.R` | `dfr_kswin` | `DfrKswin` | ✅ |
-| `dfr_lbdd.R` | `dfr_lbdd` | `DfrLbdd` | ✅ |
-| `dfr_mcdd.R` | `dfr_mcdd` | `DfrMcdd` | ✅ |
-
-### Detectores Clássicos — Multivariados
-| R (arquivo) | R (símbolo) | Python | Status |
-|---|---|---|---|
-| `dfr_kldist.R` | `dfr_kldist` | `DfrKldist` | ✅ |
-| `dfr_aedd.R` | `dfr_aedd` | `DfrAedd` | ✅ |
-
-### Modelos Adaptativos (`adp_retrain` e `adp_recurrent`)
-| R (arquivo) | R (símbolo) | Python | Status |
-|---|---|---|---|
-| `ac_stealthy.R` | `adp_retrain` | `AdpRetrain` | ✅ |
-| `ac_remind.R` | `adp_recurrent`, `adapt_static`, `adapt_retrain`, `adapt_reset`, `adapt_incremental`, `recurrent_ensemble`, `recurrent_incremental` | `AdpRecurrent`, `adapt_static`, `adapt_retrain`, `adapt_reset`, `adapt_incremental`, `recurrent_ensemble`, `recurrent_incremental` | ✅ |
-| `ac_manager.R` | `concept_pool`, `concept_pool_inactive`, `add_concept`, `check_concept`, `update_concept`, `init_history` | `ConceptPool`, `ConceptPoolInactive` | ✅ |
-| `ac_reference.R` | `new_concept`, `project` | `Concept` | ✅ |
-| `ac_selector.R` | `selector`, `select_model`, `slct_inactive`, `evictor`, `evict`, `concept_ranker`, `rank_criterion`, `rank_psi`, `rank_ratio` | `Selector`, `SlctInactive`, `Evictor`, `ConceptRanker`, `RankPsi`, `RankRatio` | ✅ |
-| `slct_*.R` | `slct_ae`, `slct_error_metrics`, `slct_psi`, `slct_psi_then_best`, `slct_psi_then_error`, `evt_least_used`, `evt_redundant` | `SlctAe`, `SlctErrorMetrics`, `SlctPsi`, `SlctPsiThenBest`, `SlctPsiThenError`, `EvtLeastUsed`, `EvtRedundant` | ✅ |
-| `ac_trainer.R` | `model_trainer`, `train_static`, `train_retrain`, `train_incremental`, `advance_concept` | `ModelTrainer`, `TrainStatic`, `TrainRetrain`, `TrainIncremental` | ✅ |
-| `ac_policy.R` | `rare_policy`, `rare_drop`, `rare_keep`, `rare_dropped`, `record_policy`, `rec_always`, `rec_stable`, `record_limits`, `learned_limit` | `RarePolicy`, `RareDrop`, `RareKeep`, `RecordPolicy`, `RecAlways`, `RecStable`, `LearnedLimit` | ✅ |
-
-### Detectores Recentes — Estatísticos e Sketch (Ciclo 1)
-| R (arquivo) | R (símbolo) | Python | Status |
-|---|---|---|---|
-| `dfr_psi.R` | `psi`, `dfr_psi` | `psi`, `DfrPsi` | ✅ |
-| `dfr_cosine.R` | `cosine_score`, `dfr_cosine` | `cosine_score`, `DfrCosine` | ✅ |
-| `dfr_eikmeans.R` | `eikmeans`, `eikmeans_test`, `dfr_eikmeans` | `eikmeans`, `eikmeans_test`, `DfrEikmeans` | ✅ |
-| `dfr_mmqt.R` | `mmqt`, `mmqt_test`, `dfr_mmqt` | `mmqt`, `mmqt_test`, `DfrMmqt` | ✅ |
-| `dfr_onlinebcp.R` | `online_bcp`, `dfr_onlinebcp` | `online_bcp`, `DfrOnlinebcp` | ✅ |
-| `dfr_fastlr.R` | `fastlr_split`, `dfr_fastlr` | `fastlr_split`, `DfrFastlr` | ✅ |
-| `dfr_greedyks.R` / `ks_distribution.R` | `greedyks`, `greedyks_update`, `greedyks_statistic`, `greedyks_pvalue`, `ks_sf`, `dfr_greedyks` | `GreedyKS`, `ks_sf`, `DfrGreedyks` | ✅ |
-| `dfr_iks.R` | `iks`, `iks_add`, `iks_remove`, `iks_statistic`, `iks_kuiper`, `iks_ca`, `iks_test`, `dfr_iks` | `IKS`, `iks_ca`, `DfrIks` | ✅ |
-
-### Detectores Recentes — Estruturais, Ensembles e Benchmarks (Ciclo 2)
-| R (arquivo) | R (símbolo) | Python | Status |
-|---|---|---|---|
-| `dfr_qts.R` | `dfr_qts` | `DfrQts` | ✅ |
-| `dfr_dde.R` | `dfr_dde`, `dde_curve`, `dde_score`, `dde_feature_drift` | `DfrDde`, `dde_curve`, `dde_score`, `dde_feature_drift` | ✅ |
-| `dfr_llr2.R` | `spbn`, `spbn_loglik`, `dfr_llr2` | `spbn`, `spbn_loglik`, `DfrLlr2` | ✅ |
-| `dfr_studd.R` | `dfr_studd` | `DfrStudd` | ✅ |
-| `dfr_proton.R` | `dfr_proton` | `DfrProton` | ✅ |
-| `dfr_ensemble.R` | `dfr_ensemble`, `ensemble_vote` | `DfrFedd`, `ensemble_vote` | ✅ |
-| `dsg_benchmark.R` | `dsg_source`, `dsg_source_data`, `dsg_source_regions`, `dsg_agrawal`, `dsg_sea`, `dsg_sine`, `dsg_mixed`, `dsg_take`, `dsg_drift`, `dsg_stream`, `dsg_mmd_test` | `dsg_*` (módulo `dalheimdall.benchmark`) | ✅ |
-
-### Detectores Recentes — Neurais / Change-Point Profundos (Ciclo 3)
-| R (arquivo) | R (símbolo) | Python | Status |
-|---|---|---|---|
-| `nn_autodiff.R`, `nn_layers.R` | motor autodiff + camadas | `dalheimdall.detectors.neural` (Adam/backprop em `numpy`) | ✅ |
-| `dfr_padd.R` | `dfr_padd` | `DfrPadd` | ✅ |
-| `dfr_mcd.R` | `dfr_mcd` | `DfrMcd` | ✅ |
-| `dfr_indid.R` | `indid`, `indid_predict`, `dfr_indid` | `indid`, `indid_predict`, `DfrIndid` | ✅ |
-| `dfr_wwaggr.R`, `cpd_members.R` | `wwaggr`, `dfr_wwaggr`, `cpd_ensemble`, `cpd_ensemble_fit`, `cpd_calibrate`, `cpd_scores`, `tscp2`, `ts2vec` | `wwaggr`, `DfrWwAggr`, `cpd_ensemble`, `cpd_ensemble_fit`, `cpd_calibrate`, `cpd_scores`, `tscp2`, `ts2vec` | ✅ |
-
+- [ ] **Layer 1 (Design/API):** new/changed symbols recorded in `parity_result.md` §1.
+- [ ] **Layer 2 (Behavioral):** generator + frozen CSV + `<family>_ref.json` + R-free guard
+      `tests/test_quality_<family>.py` passing; verdict recorded in `parity_result.md`.
+- [ ] **Layer 3 (Doc/Examples):** docstrings/roxygen complete (`Parameters:`/`References:`/`Porting:`),
+      0 forbidden phrases, `UFCIRJ`, `notebooks/conversor.py` clean, README has zero hardcoded
+      versions and dynamic badges.
+- [ ] **Versioning & release:** Python leads Boeing sequence (`version_py >= next_boeing(version_r)`),
+      bump in both `pyproject.toml` and `src/<pkg>/__init__.py`, `ruff` + `pytest` + `twine check`
+      green, verified at `pypi.org/pypi/<pkg>/<ver>/json`.

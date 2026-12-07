@@ -3,7 +3,7 @@
 Somente o que vem a seguir. O que já foi feito está em `historico.md`; a correspondência de
 classes e funções R↔Python em `parity.md`; a metodologia e a matriz de paridade em
 `parity.md` (derivando de `../../pydaltoolbox/develop/parity.md`); e a autoridade de
-documentação/auditoria em `documentation_authority.md`. Ao concluir um passo, mover o relato
+documentação/auditoria em `parity.md` (§4). Ao concluir um passo, mover o relato
 para `historico.md` e atualizar este arquivo e `nextprompt.md`.
 
 **Projeto:** port Python do pacote R **heimdall** (UFCIRJ, lab DAL — *Drift Adaptable Models*),
@@ -54,7 +54,7 @@ do R `heimdall` (`pkgload::load_all("c:/Git/dal/heimdall")`) já está em marcha
   alfinetadas — a remoção de dependência vai na mensagem de commit, não na docstring.
 - **Bug em qualquer lado → corrigir nos dois** (pedir OK antes de editar o R).
 - **Branches:** trabalhar em `main`; sem branches órfãs.
-- **Autoridade de documentação:** seguir `documentation_authority.md` (docstrings, guardas de
+- **Autoridade de documentação:** seguir `parity.md` (§4) (docstrings, guardas de
   contrato `test_quality_contract.py`, exemplos, badges dinâmicos sem versão fixa nos READMEs).
 - **Deploy (versionamento Boeing conduzido pelo Python):** `dalheimdall` lidera a sequência Boeing
   (sempre ao menos uma sequência à frente do R `heimdall`, salvo quando já adiante). A cada
