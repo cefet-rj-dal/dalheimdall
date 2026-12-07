@@ -182,6 +182,11 @@ Keep documentation/contract hygiene enforceable in CI (reference implementation:
 2. Zero occurrences of `FORBIDDEN_DOCSTRING_PHRASES` across `src/<pkg>/**/*.py`.
 3. Mandatory `Parameters:`, `References:`, and `Porting:` on all public algorithm classes/helpers.
 4. Rendered 1:1 examples count, bibliography citations (`**Reference:**`), and 0 broken links.
+5. **Both-sides authorship & `@references` check:** whenever the sibling R checkout is present
+   locally, `tests/test_quality_contract.py` and every Layer 3 audit **must** scan all exported
+   model/algorithm files in `<rrepo>/R/*.R` (excluding pure utility/base files) to verify
+   `@references` is present and aligned with Python `References:` — never audit only the Python
+   side.
 
 On the R side: run `devtools::document()` / `roxygen2::roxygenise()` after every roxygen edit,
 keep `@references` aligned with Python, and verify `R CMD check --as-cran` (**0E / 0W**).
@@ -217,9 +222,10 @@ keep `@references` aligned with Python, and verify `R CMD check --as-cran` (**0E
 - [ ] **Layer 1 (Design/API):** new/changed symbols recorded in `parity_result.md` §1.
 - [ ] **Layer 2 (Behavioral):** generator + frozen CSV + `<family>_ref.json` + R-free guard
       `tests/test_quality_<family>.py` passing; verdict recorded in `parity_result.md`.
-- [ ] **Layer 3 (Doc/Examples):** docstrings/roxygen complete (`Parameters:`/`References:`/`Porting:`),
-      0 forbidden phrases, `UFCIRJ`, `notebooks/conversor.py` clean, README has zero hardcoded
-      versions and dynamic badges.
+- [ ] **Layer 3 (Doc/Examples):** docstrings **and R roxygen** audited on **both** sides
+      (`References:` in Python AND `@references` in every exported `<rrepo>/R/*.R`),
+      `Parameters:`/`Porting:`, 0 forbidden phrases, `UFCIRJ`, `notebooks/conversor.py` clean,
+      README has zero hardcoded versions and dynamic badges.
 - [ ] **Versioning & release:** Python leads Boeing sequence (`version_py >= next_boeing(version_r)`),
       bump in both `pyproject.toml` and `src/<pkg>/__init__.py`, `ruff` + `pytest` + `twine check`
       green, verified at `pypi.org/pypi/<pkg>/<ver>/json`.
