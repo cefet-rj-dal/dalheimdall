@@ -12,6 +12,25 @@
 
 ---
 
+## 0. Execution Mode (Interactive Kickoff Gate)
+
+Whenever this standard is invoked to run a parity check or audit, **ask the user first which
+scope to execute** (one option, a subset, or all):
+
+1. **Full (all 3 layers):** Design/API + Behavioral/Results + Documentation/Examples.
+2. **Design / API (Layer 1):** 1:1 R↔Python symbol mapping, naming conventions, package
+   ownership boundaries, and updating `parity_result.md` §1.
+3. **Behavioral / Results (Layer 2):** frozen inputs, R generators (`<family>.R` /
+   `<family>_reticulate.R`), committed `*_ref.json`, R-free guards `tests/test_quality_<family>.py`,
+   and updating the verdict matrix in `parity_result.md`.
+4. **Documentation, Credit & Examples (Layer 3):** Python docstrings / R roxygen (`Parameters:`,
+   `References:`, `Porting:`), zero prohibited phrases, `tests/test_quality_contract.py`,
+   `notebooks/conversor.py`, and dynamic README badges without hardcoded versions.
+
+Only run the selected scope(s), and record the outcome in `develop/parity_result.md`.
+
+---
+
 ## 1. Three Layers of Parity
 
 Parity between an R package and its Python port is verified across **three complementary layers**:
