@@ -147,9 +147,12 @@ workflow must include:
    (preferably with DOIs matched 1:1 between R and Python). Never cite a replaced third-party
    package. For **`++`** back-implementations, cite **both** the original paper and the papers
    inspiring the improvement, with quantitative evidence of the gain.
-4. **`Porting:`** (Python): `Mirrors <file>.R. Fidelity: exact|approximate|adapted.` or
-   `Canonical; R <file>.R is a backport of this.` Every cited `<file>.R` **must exist** in the
-   sibling R repo.
+4. **`Porting:`** (Python): `Mirrors <file>.R. Fidelity: exact|approximate|adapted.` Every cited
+   `<file>.R` **must exist** in the sibling R repo. Do **not** label any class or function as a
+   "canonical implementation" or "backport" in public docstrings or R roxygen — credit comes
+   exclusively from the theory and scientific `References:` / `@references`. *(Exception:
+   `daltoolboxdp` R adapters legitimately document their runtime `reticulate` dependency on
+   `pydaltoolboxdp`.)*
 
 *Legitimate exemptions:* abstract base/framework classes (`DalBase`, `Clusterer`, bases of
 `Regression`/`RuleFilter`/`DalTune`) and private helpers (`_*`) do not need artificial paper
@@ -165,6 +168,8 @@ FORBIDDEN_DOCSTRING_PHRASES = (
     "not a wrapper",
     "no external dependency",
     "zero external dependency",
+    "canonical implementation",
+    "backport",
 )
 ```
 
