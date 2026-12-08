@@ -4,7 +4,7 @@ Somente o que vem a seguir. O que já foi feito está em `historico.md`; a corre
 classes e funções R↔Python em `parity.md`; a metodologia e a matriz de paridade em
 `parity.md` (derivando de `../../pydaltoolbox/develop/parity.md`); e a autoridade de
 documentação/auditoria em `parity.md` (§4). Ao concluir um passo, mover o relato
-para `historico.md` e atualizar este arquivo e `nextprompt.md`.
+para `historico.md` e atualizar este arquivo.
 
 **Projeto:** port Python do pacote R **heimdall** (UFCIRJ, lab DAL — *Drift Adaptable Models*),
 preservando a **Experiment Line** sobre `pydaltoolbox` (`DalBase`/`DalTransform`/`DalLearner`) e o
@@ -31,7 +31,7 @@ do R `heimdall` (`pkgload::load_all("c:/Git/dal/heimdall")`) já está em marcha
   Line) e `test_quality_math.py` (invariantes scipy/brute-force, mantidas como **extra**, não como
   paridade R↔Python).
 - ⬜ Concluir o rollout às famílias restantes (janelas grandes / famílias diferidas), conforme o
-  plano de finalização em `nextprompt.md` e `parity.md`.
+  conforme `parity_result.md` e `parity.md`.
 
 ## Manutenção
 - **Sincronização contínua** com futuras versões do R `heimdall` (`> 1.5.727`); releases com bump
