@@ -29,18 +29,20 @@ compares. The guards are **R-free at test time**; R is needed only to *regenerat
 | Error-based (DDM/EDDM/HDDM/ECDD/CUSUM) | `error_based.R` | `error_based_ref.json` | `test_quality_error_based.py` | committed (exact) |
 | Univariate deterministic (ADWIN/PageHinkley) | `univariate.R` | `univariate_ref.json` | `test_quality_univariate.py` | committed (exact) |
 | Univariate LBDD (Levene) / MCDD (Shapiro) | `backend.R` | `backend_ref.json` | `test_quality_backend.py` | committed (lbdd exact, mcdd backend) |
-| Univariate KSWIN/PADD (random sample) | — | — | — | deferred (stochastic / neural) |
+| Univariate KSWIN (random sample) | `extended_detectors.R` | `extended_detectors_ref.json` | `test_quality_extended_detectors.py` | committed (stochastic agreeing-regime) |
 | Multivariate KL-distance (kldist) | `multivariate.R` | `multivariate_ref.json` | `test_quality_multivariate.py` | committed (exact) |
 | Sketch IKS (incremental KS) | `sketch.R` | `sketch_ref.json` | `test_quality_sketch.py` | committed (exact, seeded) |
 | Statistical onlinebcp (Bayesian CP) | `statistical.R` | `statistical_ref.json` | `test_quality_statistical.py` | committed (exact) |
 | Structural DDE feature-drift (js) | `structural.R` | `structural_ref.json` | `test_quality_structural.py` | committed (exact) |
-| Sketch greedyks/qts, psi/cosine/eikmeans/mmqt, llr2, aedd, adaptation | — | — | — | rollout (M-E4) |
+| Extended (fastlr/greedyks/qts/psi/cosine/kswin) | `extended_detectors.R` | `extended_detectors_ref.json` | `test_quality_extended_detectors.py` | committed (5 exact, kswin stochastic) |
+| Ensemble / PROTON / StreamDetection | `ensemble_proton.R` | `ensemble_proton_ref.json` | `test_quality_ensemble_proton.py` | committed (exact) |
 
 Frozen inputs:
 - `error_stream.csv` — 160-point 0/1 error stream, low-error (p≈0.10) for 80 steps then an
   abrupt increase (p≈0.70), seeded once and committed.
 - `univariate_stream.csv` — 160-point numeric stream, N(0,1) for 80 steps then N(4,1), seeded.
 - `multivariate_stream.csv` — 120-row, 2-feature stream; both features shift at row 60, seeded.
+- `proton_stream.csv` — 120-row, 3D embedding + 2 class probability stream; OOD shift at row 100.
 
 ## Regenerate the reference
 
