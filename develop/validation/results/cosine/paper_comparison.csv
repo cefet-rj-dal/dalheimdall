@@ -1,0 +1,7 @@
+method,experiment,metric,observed,paper,deviation_pct,abs_difference,heimdall,primary,note
+dfr_cosine,"Section 6.2 code, notebook",violations at threshold 0.5,3.0,3.0,0.0,0.0,3.0,True,the article prints no numbers for this use case; target = its published code (evaluation.py)
+dfr_cosine,"Section 6.2 code, notebook",mean cosine score,0.6011282124052615,0.60112812263625,1.4933424018301676e-05,8.976901144652771e-08,,True,the article prints no numbers for this use case; target = its published code (evaluation.py)
+dfr_cosine,"Section 6.2 code, in_domain_dev",violations at threshold 0.5,11.0,11.0,0.0,0.0,11.0,True,the article prints no numbers for this use case; target = its published code (evaluation.py)
+dfr_cosine,"Section 6.2 code, in_domain_dev",mean cosine score,0.6453023798190506,0.6453023714064647,1.3036657267853767e-06,8.41258585015936e-09,,True,the article prints no numbers for this use case; target = its published code (evaluation.py)
+dfr_cosine,"Section 6.2 code, out_of_domain_dev",violations at threshold 0.5,7.0,7.0,0.0,0.0,7.0,True,the article prints no numbers for this use case; target = its published code (evaluation.py)
+dfr_cosine,"Section 6.2 code, out_of_domain_dev",mean cosine score,0.6563289561259545,0.656328949239827,1.0491884542096458e-06,6.886127557059751e-09,,True,the article prints no numbers for this use case; target = its published code (evaluation.py)

@@ -1,0 +1,15 @@
+method,experiment,metric,observed,paper,deviation_pct,abs_difference,heimdall,note
+dfr_psi,"Table 6, deciles",total PSI AdResponse (mean of 20 draws),0.0673238876189535,0.06724,0.12475850528480707,8.388761895350427e-05,0.0672,
+dfr_psi,"Table 6, deciles",total PSI SalesVolume (mean of 20 draws),0.12517881005780065,0.12452,0.5290797123358889,0.0006588100578006489,0.1249,
+dfr_psi,"Table 6, deciles",total PSI Deposits (mean of 20 draws),0.2246931160383093,0.22527,-0.2560855691795177,-0.0005768839616906996,0.226,
+dfr_psi,"Table 6, deciles",total PSI CBM (mean of 20 draws),0.1772893512064816,0.17107,3.635559248542464,0.006219351206481594,0.1769,
+dfr_psi,"Table 6, demi-deciles",total PSI AdResponse (mean of 20 draws),0.11130669992908107,0.11105,0.23115707256287718,0.0002566999290810751,0.1111,
+dfr_psi,"Table 6, demi-deciles",total PSI SalesVolume (mean of 20 draws),0.1355159114149236,0.1343,0.9053696313653086,0.0012159114149236094,0.135,
+dfr_psi,"Table 6, demi-deciles",total PSI Deposits (mean of 20 draws),0.33907131161231957,0.34083,-0.5160016394332809,-0.0017586883876804515,0.3413,
+dfr_psi,"Table 6, demi-deciles",total PSI CBM (mean of 20 draws),0.23642680238527744,0.22762,3.869081093611041,0.008806802385277451,0.2357,
+dfr_psi,"Table 6, deciles",total PSI AdResponse (predicted for the paper's draw),0.06759961927189333,0.06724,0.534829375213166,0.00035961927189333276,0.0675,"linear fit of PSI on the share of moved records, evaluated at the paper's share"
+dfr_psi,"Table 6, deciles",total PSI Deposits (predicted for the paper's draw),0.22544515075052007,0.22527,0.07775147623743754,0.00017515075052007556,0.2252,"linear fit of PSI on the share of moved records, evaluated at the paper's share"
+dfr_psi,"Table 6, deciles",total PSI CBM (predicted for the paper's draw),0.17086725423318128,0.17107,-0.11851626048911194,-0.0002027457668187238,0.1713,"linear fit of PSI on the share of moved records, evaluated at the paper's share"
+dfr_psi,"Table 6, demi-deciles",total PSI AdResponse (predicted for the paper's draw),0.111712378787129,0.11105,0.5964689663475966,0.000662378787129006,0.1117,"linear fit of PSI on the share of moved records, evaluated at the paper's share"
+dfr_psi,"Table 6, demi-deciles",total PSI Deposits (predicted for the paper's draw),0.34002376316728683,0.34083,-0.2365510174319138,-0.0008062368327131919,0.3402,"linear fit of PSI on the share of moved records, evaluated at the paper's share"
+dfr_psi,"Table 6, demi-deciles",total PSI CBM (predicted for the paper's draw),0.22815912540716035,0.22762,0.23685326735803638,0.0005391254071603624,0.2279,"linear fit of PSI on the share of moved records, evaluated at the paper's share"

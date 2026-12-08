@@ -1,0 +1,37 @@
+baseline,window_size,threshold,segment,windows,drift_rate
+padded,1,0.5,in_domain_dev,527,0.020872865275142316
+padded,1,0.5,out_of_domain_dev,516,0.013565891472868217
+padded,1,0.5,notebook,14,0.21428571428571427
+padded,1,calibrated (0.4927),in_domain_dev,527,0.013282732447817837
+padded,1,calibrated (0.4927),out_of_domain_dev,516,0.011627906976744186
+padded,1,calibrated (0.4927),notebook,14,0.21428571428571427
+padded,10,0.5,in_domain_dev,52,0.0
+padded,10,0.5,out_of_domain_dev,52,0.0
+padded,10,0.5,notebook,1,0.0
+padded,10,calibrated (0.5953),in_domain_dev,52,0.019230769230769232
+padded,10,calibrated (0.5953),out_of_domain_dev,52,0.0
+padded,10,calibrated (0.5953),notebook,1,0.0
+padded,50,0.5,in_domain_dev,10,0.0
+padded,50,0.5,out_of_domain_dev,10,0.0
+padded,50,0.5,notebook,1,0.0
+padded,50,calibrated (0.6233),in_domain_dev,10,0.0
+padded,50,calibrated (0.6233),out_of_domain_dev,10,0.0
+padded,50,calibrated (0.6233),notebook,1,0.0
+unpadded,1,0.5,in_domain_dev,527,0.011385199240986717
+unpadded,1,0.5,out_of_domain_dev,516,0.007751937984496124
+unpadded,1,0.5,notebook,14,0.21428571428571427
+unpadded,1,calibrated (0.5036),in_domain_dev,527,0.013282732447817837
+unpadded,1,calibrated (0.5036),out_of_domain_dev,516,0.007751937984496124
+unpadded,1,calibrated (0.5036),notebook,14,0.21428571428571427
+unpadded,10,0.5,in_domain_dev,52,0.0
+unpadded,10,0.5,out_of_domain_dev,52,0.0
+unpadded,10,0.5,notebook,1,0.0
+unpadded,10,calibrated (0.5858),in_domain_dev,52,0.019230769230769232
+unpadded,10,calibrated (0.5858),out_of_domain_dev,52,0.0
+unpadded,10,calibrated (0.5858),notebook,1,0.0
+unpadded,50,0.5,in_domain_dev,10,0.0
+unpadded,50,0.5,out_of_domain_dev,10,0.0
+unpadded,50,0.5,notebook,1,0.0
+unpadded,50,calibrated (0.6036),in_domain_dev,10,0.0
+unpadded,50,calibrated (0.6036),out_of_domain_dev,10,0.0
+unpadded,50,calibrated (0.6036),notebook,1,0.0

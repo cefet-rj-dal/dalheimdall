@@ -1,0 +1,216 @@
+                           case  max_abs_difference  max_rel_difference
+     wasserstein p=1  start w=1        2.220446e-16        2.935300e-16
+     wasserstein p=1  start w=2        2.220446e-16        3.115400e-16
+     wasserstein p=1  start w=3        3.330669e-16        4.870303e-16
+     wasserstein p=1  start w=5        1.110223e-16        1.678176e-16
+      wasserstein p=1  prev w=1        5.551115e-17        1.506792e-16
+      wasserstein p=1  prev w=2        8.326673e-17        2.606032e-16
+      wasserstein p=1  prev w=3        1.665335e-16        4.127047e-16
+      wasserstein p=1  prev w=5        5.551115e-17        1.400153e-16
+  wasserstein p=1  combined w=2        1.110223e-16        2.935300e-16
+  wasserstein p=1  combined w=3        1.110223e-16        2.935300e-16
+  wasserstein p=1  combined w=5        1.665335e-16        4.673100e-16
+     wasserstein p=2  start w=1        2.220446e-16        2.869589e-16
+     wasserstein p=2  start w=2        2.220446e-16        3.079948e-16
+     wasserstein p=2  start w=3        1.110223e-16        1.586267e-16
+     wasserstein p=2  start w=5        2.220446e-16        3.271907e-16
+      wasserstein p=2  prev w=1        5.551115e-17        1.482623e-16
+      wasserstein p=2  prev w=2        8.326673e-17        2.587689e-16
+      wasserstein p=2  prev w=3        5.551115e-17        1.368015e-16
+      wasserstein p=2  prev w=5        1.110223e-16        2.787110e-16
+  wasserstein p=2  combined w=2        1.110223e-16        2.499031e-16
+  wasserstein p=2  combined w=3        1.110223e-16        2.499031e-16
+  wasserstein p=2  combined w=5        1.665335e-16        4.099092e-16
+     wasserstein p=3  start w=1        1.110223e-16        1.412522e-16
+     wasserstein p=3  start w=2        1.110223e-16        1.513661e-16
+     wasserstein p=3  start w=3        1.110223e-16        1.560335e-16
+     wasserstein p=3  start w=5        2.220446e-16        3.207813e-16
+      wasserstein p=3  prev w=1        5.551115e-17        1.460554e-16
+      wasserstein p=3  prev w=2        5.551115e-17        1.713770e-16
+      wasserstein p=3  prev w=3        5.551115e-17        1.360432e-16
+      wasserstein p=3  prev w=5        1.110223e-16        2.774524e-16
+  wasserstein p=3  combined w=2        5.551115e-17        1.127372e-16
+  wasserstein p=3  combined w=3        5.551115e-17        1.127372e-16
+  wasserstein p=3  combined w=5        1.110223e-16        2.566511e-16
+          mmd p=1 rbf start w=1        8.881784e-16        6.792598e-16
+          mmd p=1 rbf start w=2        6.661338e-16        5.977984e-16
+          mmd p=1 rbf start w=3        4.440892e-16        4.327964e-16
+          mmd p=1 rbf start w=5        3.330669e-16        3.438981e-16
+           mmd p=1 rbf prev w=1        1.776357e-15        3.446683e-15
+           mmd p=1 rbf prev w=2        8.881784e-16        2.828981e-15
+           mmd p=1 rbf prev w=3        4.996004e-16        1.226624e-15
+           mmd p=1 rbf prev w=5        2.498002e-16        6.411895e-16
+       mmd p=1 rbf combined w=2        4.440892e-16        1.358520e-15
+       mmd p=1 rbf combined w=3        4.440892e-16        1.358520e-15
+       mmd p=1 rbf combined w=5        2.220446e-16        7.970646e-16
+   mmd p=1 multiscale start w=1        2.664535e-15        3.676869e-16
+   mmd p=1 multiscale start w=2        2.664535e-15        4.895267e-16
+   mmd p=1 multiscale start w=3        1.776357e-15        3.714329e-16
+   mmd p=1 multiscale start w=5        1.332268e-15        3.242167e-16
+    mmd p=1 multiscale prev w=1        8.881784e-15        1.390596e-15
+    mmd p=1 multiscale prev w=2        3.996803e-15        1.151225e-15
+    mmd p=1 multiscale prev w=3        3.108624e-15        1.049575e-15
+    mmd p=1 multiscale prev w=5        1.776357e-15        6.871220e-16
+mmd p=1 multiscale combined w=2        8.881784e-16        4.902492e-16
+mmd p=1 multiscale combined w=3        8.881784e-16        4.902492e-16
+mmd p=1 multiscale combined w=5        4.996004e-16        3.671450e-16
+                           mean        0.000000e+00        0.000000e+00
+                            min        0.000000e+00        0.000000e+00
+                            max        0.000000e+00        0.000000e+00
+                         median        0.000000e+00        0.000000e+00
+                   quantile 0.3        1.110223e-16        1.277922e-16
+aggregation units: 60 cases, largest relative difference 3.45e-15
+bce 1 calibrated=True done
+bce 1 calibrated=False done
+bce 2 calibrated=False done
+bce 2 calibrated=True done
+bce 3 calibrated=False done
+bce 3 calibrated=True done
+indid 1 calibrated=False done
+indid 1 calibrated=True done
+indid 2 calibrated=False done
+indid 2 calibrated=True done
+indid 3 calibrated=False done
+indid 3 calibrated=True done
+tscp 1 calibrated=False done
+tscp 1 calibrated=True done
+tscp 2 calibrated=False done
+tscp 2 calibrated=True done
+tscp 3 calibrated=False done
+tscp 3 calibrated=True done
+ts2vec 1 calibrated=False done
+ts2vec 1 calibrated=True done
+ts2vec 2 calibrated=False done
+ts2vec 2 calibrated=True done
+ts2vec 3 calibrated=False done
+ts2vec 3 calibrated=True done
+bce_boot 1 calibrated=False done
+bce_boot 1 calibrated=True done
+bce_boot 2 calibrated=False done
+bce_boot 2 calibrated=True done
+bce_boot 3 calibrated=False done
+bce_boot 3 calibrated=True done
+   model  calibrated  aggregation     f1  f1_heimdall
+     bce       False          max 0.9863       0.9863
+     bce       False         mean 0.9916       0.9916
+     bce       False       median 0.9931       0.9931
+     bce       False          min 0.9887       0.9887
+     bce       False  wwaggr_prev 0.9741       0.9741
+     bce       False wwaggr_start 0.9730       0.9730
+     bce        True          max 0.9877       0.9877
+     bce        True         mean 0.9919       0.9919
+     bce        True       median 0.9930       0.9930
+     bce        True          min 0.9886       0.9886
+     bce        True  wwaggr_prev 0.9750       0.9750
+     bce        True wwaggr_start 0.9745       0.9745
+bce_boot       False          max 0.9845       0.9845
+bce_boot       False         mean 0.9921       0.9921
+bce_boot       False       median 0.9928       0.9928
+bce_boot       False          min 0.9876       0.9876
+bce_boot       False  wwaggr_prev 0.9739       0.9739
+bce_boot       False wwaggr_start 0.9730       0.9730
+bce_boot        True          max 0.9858       0.9858
+bce_boot        True         mean 0.9919       0.9919
+bce_boot        True       median 0.9929       0.9929
+bce_boot        True          min 0.9884       0.9884
+bce_boot        True  wwaggr_prev 0.9747       0.9747
+bce_boot        True wwaggr_start 0.9742       0.9742
+   indid       False          max 0.9862       0.9862
+   indid       False         mean 0.9878       0.9878
+   indid       False       median 0.9899       0.9899
+   indid       False          min 0.9856       0.9856
+   indid       False  wwaggr_prev 0.9757       0.9757
+   indid       False wwaggr_start 0.9757       0.9757
+   indid        True          max 0.9802       0.9802
+   indid        True         mean 0.9877       0.9877
+   indid        True       median 0.9886       0.9886
+   indid        True          min 0.9867       0.9867
+   indid        True  wwaggr_prev 0.9717       0.9717
+   indid        True wwaggr_start 0.9748       0.9748
+  ts2vec       False          max 0.9336       0.9336
+  ts2vec       False         mean 0.9362       0.9362
+  ts2vec       False       median 0.9352       0.9352
+  ts2vec       False          min 0.9368       0.9368
+  ts2vec       False  wwaggr_prev 0.9256       0.9256
+  ts2vec       False wwaggr_start 0.9224       0.9224
+  ts2vec        True          max 0.9351       0.9351
+  ts2vec        True         mean 0.9362       0.9362
+  ts2vec        True       median 0.9357       0.9357
+  ts2vec        True          min 0.9360       0.9360
+  ts2vec        True  wwaggr_prev 0.9047       0.9047
+  ts2vec        True wwaggr_start 0.8983       0.8983
+    tscp       False          max 0.9289       0.9289
+    tscp       False         mean 0.9295       0.9295
+    tscp       False       median 0.9285       0.9285
+    tscp       False          min 0.9244       0.9244
+    tscp       False  wwaggr_prev 0.9120       0.9120
+    tscp       False wwaggr_start 0.9103       0.9103
+    tscp        True          max 0.9288       0.9288
+    tscp        True         mean 0.9282       0.9282
+    tscp        True       median 0.9285       0.9285
+    tscp        True          min 0.9249       0.9249
+    tscp        True  wwaggr_prev 0.9023       0.9023
+    tscp        True wwaggr_start 0.9033       0.9033
+    method                                          experiment                                metric  observed  paper  deviation_pct  abs_difference  heimdall  primary
+dfr_wwaggr             HAR, reference-trained bce members, raw          F1 max (mean of 3 ensembles)    0.9863 0.9863           -0.0            -0.0    0.9863     True
+dfr_wwaggr             HAR, reference-trained bce members, raw         F1 mean (mean of 3 ensembles)    0.9916 0.9916            0.0             0.0    0.9916     True
+dfr_wwaggr             HAR, reference-trained bce members, raw       F1 median (mean of 3 ensembles)    0.9931 0.9931            0.0             0.0    0.9931     True
+dfr_wwaggr             HAR, reference-trained bce members, raw          F1 min (mean of 3 ensembles)    0.9887 0.9887           -0.0            -0.0    0.9887     True
+dfr_wwaggr             HAR, reference-trained bce members, raw  F1 wwaggr_prev (mean of 3 ensembles)    0.9741 0.9741           -0.0            -0.0    0.9741     True
+dfr_wwaggr             HAR, reference-trained bce members, raw F1 wwaggr_start (mean of 3 ensembles)    0.9730 0.9730            0.0             0.0    0.9730     True
+dfr_wwaggr      HAR, reference-trained bce members, calibrated          F1 max (mean of 3 ensembles)    0.9877 0.9877            0.0             0.0    0.9877     True
+dfr_wwaggr      HAR, reference-trained bce members, calibrated         F1 mean (mean of 3 ensembles)    0.9919 0.9919            0.0             0.0    0.9919     True
+dfr_wwaggr      HAR, reference-trained bce members, calibrated       F1 median (mean of 3 ensembles)    0.9930 0.9930            0.0             0.0    0.9930     True
+dfr_wwaggr      HAR, reference-trained bce members, calibrated          F1 min (mean of 3 ensembles)    0.9886 0.9886           -0.0            -0.0    0.9886     True
+dfr_wwaggr      HAR, reference-trained bce members, calibrated  F1 wwaggr_prev (mean of 3 ensembles)    0.9750 0.9750            0.0             0.0    0.9750     True
+dfr_wwaggr      HAR, reference-trained bce members, calibrated F1 wwaggr_start (mean of 3 ensembles)    0.9745 0.9745           -0.0            -0.0    0.9745     True
+dfr_wwaggr        HAR, reference-trained bce_boot members, raw          F1 max (mean of 3 ensembles)    0.9845 0.9845            0.0             0.0    0.9845     True
+dfr_wwaggr        HAR, reference-trained bce_boot members, raw         F1 mean (mean of 3 ensembles)    0.9921 0.9921            0.0             0.0    0.9921     True
+dfr_wwaggr        HAR, reference-trained bce_boot members, raw       F1 median (mean of 3 ensembles)    0.9928 0.9928           -0.0            -0.0    0.9928     True
+dfr_wwaggr        HAR, reference-trained bce_boot members, raw          F1 min (mean of 3 ensembles)    0.9876 0.9876            0.0             0.0    0.9876     True
+dfr_wwaggr        HAR, reference-trained bce_boot members, raw  F1 wwaggr_prev (mean of 3 ensembles)    0.9739 0.9739           -0.0            -0.0    0.9739     True
+dfr_wwaggr        HAR, reference-trained bce_boot members, raw F1 wwaggr_start (mean of 3 ensembles)    0.9730 0.9730            0.0             0.0    0.9730     True
+dfr_wwaggr HAR, reference-trained bce_boot members, calibrated          F1 max (mean of 3 ensembles)    0.9858 0.9858            0.0             0.0    0.9858     True
+dfr_wwaggr HAR, reference-trained bce_boot members, calibrated         F1 mean (mean of 3 ensembles)    0.9919 0.9919            0.0             0.0    0.9919     True
+dfr_wwaggr HAR, reference-trained bce_boot members, calibrated       F1 median (mean of 3 ensembles)    0.9929 0.9929            0.0             0.0    0.9929     True
+dfr_wwaggr HAR, reference-trained bce_boot members, calibrated          F1 min (mean of 3 ensembles)    0.9884 0.9884            0.0             0.0    0.9884     True
+dfr_wwaggr HAR, reference-trained bce_boot members, calibrated  F1 wwaggr_prev (mean of 3 ensembles)    0.9747 0.9747           -0.0            -0.0    0.9747     True
+dfr_wwaggr HAR, reference-trained bce_boot members, calibrated F1 wwaggr_start (mean of 3 ensembles)    0.9742 0.9742           -0.0            -0.0    0.9742     True
+dfr_wwaggr           HAR, reference-trained indid members, raw          F1 max (mean of 3 ensembles)    0.9862 0.9862            0.0             0.0    0.9862     True
+dfr_wwaggr           HAR, reference-trained indid members, raw         F1 mean (mean of 3 ensembles)    0.9878 0.9878           -0.0            -0.0    0.9878     True
+dfr_wwaggr           HAR, reference-trained indid members, raw       F1 median (mean of 3 ensembles)    0.9899 0.9899            0.0             0.0    0.9899     True
+dfr_wwaggr           HAR, reference-trained indid members, raw          F1 min (mean of 3 ensembles)    0.9856 0.9856           -0.0            -0.0    0.9856     True
+dfr_wwaggr           HAR, reference-trained indid members, raw  F1 wwaggr_prev (mean of 3 ensembles)    0.9757 0.9757           -0.0            -0.0    0.9757     True
+dfr_wwaggr           HAR, reference-trained indid members, raw F1 wwaggr_start (mean of 3 ensembles)    0.9757 0.9757           -0.0            -0.0    0.9757     True
+dfr_wwaggr    HAR, reference-trained indid members, calibrated          F1 max (mean of 3 ensembles)    0.9802 0.9802            0.0             0.0    0.9802     True
+dfr_wwaggr    HAR, reference-trained indid members, calibrated         F1 mean (mean of 3 ensembles)    0.9877 0.9877           -0.0            -0.0    0.9877     True
+dfr_wwaggr    HAR, reference-trained indid members, calibrated       F1 median (mean of 3 ensembles)    0.9886 0.9886           -0.0            -0.0    0.9886     True
+dfr_wwaggr    HAR, reference-trained indid members, calibrated          F1 min (mean of 3 ensembles)    0.9867 0.9867            0.0             0.0    0.9867     True
+dfr_wwaggr    HAR, reference-trained indid members, calibrated  F1 wwaggr_prev (mean of 3 ensembles)    0.9717 0.9717           -0.0            -0.0    0.9717     True
+dfr_wwaggr    HAR, reference-trained indid members, calibrated F1 wwaggr_start (mean of 3 ensembles)    0.9748 0.9748           -0.0            -0.0    0.9748     True
+dfr_wwaggr          HAR, reference-trained ts2vec members, raw          F1 max (mean of 3 ensembles)    0.9336 0.9336            0.0             0.0    0.9336     True
+dfr_wwaggr          HAR, reference-trained ts2vec members, raw         F1 mean (mean of 3 ensembles)    0.9362 0.9362           -0.0            -0.0    0.9362     True
+dfr_wwaggr          HAR, reference-trained ts2vec members, raw       F1 median (mean of 3 ensembles)    0.9352 0.9352           -0.0            -0.0    0.9352     True
+dfr_wwaggr          HAR, reference-trained ts2vec members, raw          F1 min (mean of 3 ensembles)    0.9368 0.9368            0.0             0.0    0.9368     True
+dfr_wwaggr          HAR, reference-trained ts2vec members, raw  F1 wwaggr_prev (mean of 3 ensembles)    0.9256 0.9256           -0.0            -0.0    0.9256     True
+dfr_wwaggr          HAR, reference-trained ts2vec members, raw F1 wwaggr_start (mean of 3 ensembles)    0.9224 0.9224            0.0             0.0    0.9224     True
+dfr_wwaggr   HAR, reference-trained ts2vec members, calibrated          F1 max (mean of 3 ensembles)    0.9351 0.9351            0.0             0.0    0.9351     True
+dfr_wwaggr   HAR, reference-trained ts2vec members, calibrated         F1 mean (mean of 3 ensembles)    0.9362 0.9362           -0.0            -0.0    0.9362     True
+dfr_wwaggr   HAR, reference-trained ts2vec members, calibrated       F1 median (mean of 3 ensembles)    0.9357 0.9357           -0.0            -0.0    0.9357     True
+dfr_wwaggr   HAR, reference-trained ts2vec members, calibrated          F1 min (mean of 3 ensembles)    0.9360 0.9360           -0.0            -0.0    0.9360     True
+dfr_wwaggr   HAR, reference-trained ts2vec members, calibrated  F1 wwaggr_prev (mean of 3 ensembles)    0.9047 0.9047            0.0             0.0    0.9047     True
+dfr_wwaggr   HAR, reference-trained ts2vec members, calibrated F1 wwaggr_start (mean of 3 ensembles)    0.8983 0.8983            0.0             0.0    0.8983     True
+dfr_wwaggr            HAR, reference-trained tscp members, raw          F1 max (mean of 3 ensembles)    0.9289 0.9289           -0.0            -0.0    0.9289     True
+dfr_wwaggr            HAR, reference-trained tscp members, raw         F1 mean (mean of 3 ensembles)    0.9295 0.9295            0.0             0.0    0.9295     True
+dfr_wwaggr            HAR, reference-trained tscp members, raw       F1 median (mean of 3 ensembles)    0.9285 0.9285           -0.0            -0.0    0.9285     True
+dfr_wwaggr            HAR, reference-trained tscp members, raw          F1 min (mean of 3 ensembles)    0.9244 0.9244            0.0             0.0    0.9244     True
+dfr_wwaggr            HAR, reference-trained tscp members, raw  F1 wwaggr_prev (mean of 3 ensembles)    0.9120 0.9120            0.0             0.0    0.9120     True
+dfr_wwaggr            HAR, reference-trained tscp members, raw F1 wwaggr_start (mean of 3 ensembles)    0.9103 0.9103            0.0             0.0    0.9103     True
+dfr_wwaggr     HAR, reference-trained tscp members, calibrated          F1 max (mean of 3 ensembles)    0.9288 0.9288           -0.0            -0.0    0.9288     True
+dfr_wwaggr     HAR, reference-trained tscp members, calibrated         F1 mean (mean of 3 ensembles)    0.9282 0.9282           -0.0            -0.0    0.9282     True
+dfr_wwaggr     HAR, reference-trained tscp members, calibrated       F1 median (mean of 3 ensembles)    0.9285 0.9285            0.0             0.0    0.9285     True
+dfr_wwaggr     HAR, reference-trained tscp members, calibrated          F1 min (mean of 3 ensembles)    0.9249 0.9249           -0.0            -0.0    0.9249     True
+dfr_wwaggr     HAR, reference-trained tscp members, calibrated  F1 wwaggr_prev (mean of 3 ensembles)    0.9023 0.9023           -0.0            -0.0    0.9023     True
+dfr_wwaggr     HAR, reference-trained tscp members, calibrated F1 wwaggr_start (mean of 3 ensembles)    0.9033 0.9033            0.0             0.0    0.9033     True
+
+dfr_wwaggr: 60 primary article values, mean |deviation| 0.00% (median 0.00%)

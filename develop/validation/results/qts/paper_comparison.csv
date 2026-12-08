@@ -1,0 +1,27 @@
+method,experiment,metric,observed,paper,deviation_pct,abs_difference,heimdall,primary,note
+dfr_qts,"Table 1, Toy",recall,0.829,0.8443,-1.812152078645042,-0.015300000000000091,0.829,True,delay range 1000 samples
+dfr_qts,"Table 1, Toy",precision,0.9995980707395499,0.9978,0.18020352170273107,0.0017980707395498507,0.9996,True,delay range 1000 samples
+dfr_qts,"Table 1, Toy",f1,0.9063411078717202,0.9147,-0.913839742897101,-0.008358892128279782,0.9063,True,delay range 1000 samples
+dfr_qts,"Table 1, Toy",detections,4.0,4.0,0.0,0.0,4.0,True,delay range 1000 samples
+dfr_qts,"Table 1, RBF",recall,0.331,0.331,0.0,0.0,0.331,True,delay range 1000 samples
+dfr_qts,"Table 1, RBF",precision,1.0,1.0,0.0,0.0,1.0,True,delay range 1000 samples
+dfr_qts,"Table 1, RBF",f1,0.49737039819684453,0.4974,-0.005951307429729952,-2.960180315547678e-05,0.4974,True,delay range 1000 samples
+dfr_qts,"Table 1, RBF",detections,1.0,1.0,0.0,0.0,1.0,True,delay range 1000 samples
+dfr_qts,"Table 2, Electricity, n_train=500",accuracy QTS,0.6515096739639821,0.7318,-10.971621486200865,-0.08029032603601793,0.652,False,random forest retrained at the QTS detections; n_train not given in the paper
+dfr_qts,"Table 2, Electricity, n_train=500",accuracy BL1,0.6308808105152753,0.6612,-4.585479353406635,-0.030319189484724673,0.631,False,random forest retrained at the QTS detections; n_train not given in the paper
+dfr_qts,"Table 2, Electricity, n_train=500",accuracy BL2,0.6875053000379371,0.7034,-2.259695758041362,-0.01589469996206294,0.688,False,random forest retrained at the QTS detections; n_train not given in the paper
+dfr_qts,"Table 2, Electricity, n_train=1000",accuracy QTS,0.7063483108031866,0.7318,-3.477956982346734,-0.0254516891968134,0.706,False,random forest retrained at the QTS detections; n_train not given in the paper
+dfr_qts,"Table 2, Electricity, n_train=1000",accuracy BL1,0.6811672045316062,0.6612,3.0198433955847195,0.019967204531606164,0.681,False,random forest retrained at the QTS detections; n_train not given in the paper
+dfr_qts,"Table 2, Electricity, n_train=1000",accuracy BL2,0.7299225925842342,0.7034,3.770627322182851,0.026522592584234173,0.73,False,random forest retrained at the QTS detections; n_train not given in the paper
+dfr_qts,"Table 2, Electricity, n_train=2000",accuracy QTS,0.7252337743298469,0.7318,-0.8972705206549714,-0.006566225670153081,0.725,True,random forest retrained at the QTS detections; n_train not given in the paper
+dfr_qts,"Table 2, Electricity, n_train=2000",accuracy BL1,0.6844450601463832,0.6612,3.5155868339962444,0.023245060146383167,0.684,False,random forest retrained at the QTS detections; n_train not given in the paper
+dfr_qts,"Table 2, Electricity, n_train=2000",accuracy BL2,0.7422410011313522,0.7034,5.521893820209288,0.03884100113135214,0.742,False,random forest retrained at the QTS detections; n_train not given in the paper
+dfr_qts,"Table 2, Weather, n_train=500",accuracy QTS,0.7512941043212324,0.7409,1.4029024593376225,0.010394104321232445,0.751,False,random forest retrained at the QTS detections; n_train not given in the paper
+dfr_qts,"Table 2, Weather, n_train=500",accuracy BL1,0.757727813331823,0.7409,2.271266477503447,0.01682781333182304,0.758,False,random forest retrained at the QTS detections; n_train not given in the paper
+dfr_qts,"Table 2, Weather, n_train=500",accuracy BL2,0.762655037662117,0.7358,3.649774077482596,0.026855037662116943,0.763,False,random forest retrained at the QTS detections; n_train not given in the paper
+dfr_qts,"Table 2, Weather, n_train=1000",accuracy QTS,0.7651454216937692,0.7409,3.272428356562181,0.024245421693769198,0.765,False,random forest retrained at the QTS detections; n_train not given in the paper
+dfr_qts,"Table 2, Weather, n_train=1000",accuracy BL1,0.7686425365739931,0.7409,3.744437383451621,0.02774253657399306,0.769,False,random forest retrained at the QTS detections; n_train not given in the paper
+dfr_qts,"Table 2, Weather, n_train=1000",accuracy BL2,0.7733986128110976,0.7358,5.109895734044245,0.037598612811097554,0.773,False,random forest retrained at the QTS detections; n_train not given in the paper
+dfr_qts,"Table 2, Weather, n_train=2000",accuracy QTS,0.7782880485238597,0.7409,5.046301595877944,0.037388048523859685,0.778,True,random forest retrained at the QTS detections; n_train not given in the paper
+dfr_qts,"Table 2, Weather, n_train=2000",accuracy BL1,0.7707123847248871,0.7409,4.023806819393592,0.02981238472488712,0.771,False,random forest retrained at the QTS detections; n_train not given in the paper
+dfr_qts,"Table 2, Weather, n_train=2000",accuracy BL2,0.7754657424026737,0.7358,5.390832074296512,0.03966574240267373,0.775,False,random forest retrained at the QTS detections; n_train not given in the paper

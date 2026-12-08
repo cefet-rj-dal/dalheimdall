@@ -1,0 +1,50 @@
+              set   n  max_abs_difference  violations  violations_reference  same_violations
+         notebook  14            0.000001           3                     3             True
+    in_domain_dev 527            0.000003          11                    11             True
+out_of_domain_dev 516            0.000003           7                     7             True
+baseline  window_size           threshold           segment  windows  drift_rate
+  padded            1                 0.5     in_domain_dev      527    0.020873
+  padded            1                 0.5 out_of_domain_dev      516    0.013566
+  padded            1                 0.5          notebook       14    0.214286
+  padded            1 calibrated (0.4927)     in_domain_dev      527    0.013283
+  padded            1 calibrated (0.4927) out_of_domain_dev      516    0.011628
+  padded            1 calibrated (0.4927)          notebook       14    0.214286
+  padded           10                 0.5     in_domain_dev       52    0.000000
+  padded           10                 0.5 out_of_domain_dev       52    0.000000
+  padded           10                 0.5          notebook        1    0.000000
+  padded           10 calibrated (0.5953)     in_domain_dev       52    0.019231
+  padded           10 calibrated (0.5953) out_of_domain_dev       52    0.000000
+  padded           10 calibrated (0.5953)          notebook        1    0.000000
+  padded           50                 0.5     in_domain_dev       10    0.000000
+  padded           50                 0.5 out_of_domain_dev       10    0.000000
+  padded           50                 0.5          notebook        1    0.000000
+  padded           50 calibrated (0.6233)     in_domain_dev       10    0.000000
+  padded           50 calibrated (0.6233) out_of_domain_dev       10    0.000000
+  padded           50 calibrated (0.6233)          notebook        1    0.000000
+unpadded            1                 0.5     in_domain_dev      527    0.011385
+unpadded            1                 0.5 out_of_domain_dev      516    0.007752
+unpadded            1                 0.5          notebook       14    0.214286
+unpadded            1 calibrated (0.5036)     in_domain_dev      527    0.013283
+unpadded            1 calibrated (0.5036) out_of_domain_dev      516    0.007752
+unpadded            1 calibrated (0.5036)          notebook       14    0.214286
+unpadded           10                 0.5     in_domain_dev       52    0.000000
+unpadded           10                 0.5 out_of_domain_dev       52    0.000000
+unpadded           10                 0.5          notebook        1    0.000000
+unpadded           10 calibrated (0.5858)     in_domain_dev       52    0.019231
+unpadded           10 calibrated (0.5858) out_of_domain_dev       52    0.000000
+unpadded           10 calibrated (0.5858)          notebook        1    0.000000
+unpadded           50                 0.5     in_domain_dev       10    0.000000
+unpadded           50                 0.5 out_of_domain_dev       10    0.000000
+unpadded           50                 0.5          notebook        1    0.000000
+unpadded           50 calibrated (0.6036)     in_domain_dev       10    0.000000
+unpadded           50 calibrated (0.6036) out_of_domain_dev       10    0.000000
+unpadded           50 calibrated (0.6036)          notebook        1    0.000000
+    method                          experiment                      metric  observed   paper  deviation_pct  abs_difference  heimdall  primary
+dfr_cosine          Section 6.2 code, notebook violations at threshold 0.5    3.0000  3.0000            0.0             0.0       3.0     True
+dfr_cosine          Section 6.2 code, notebook           mean cosine score    0.6011  0.6011            0.0             0.0       NaN     True
+dfr_cosine     Section 6.2 code, in_domain_dev violations at threshold 0.5   11.0000 11.0000            0.0             0.0      11.0     True
+dfr_cosine     Section 6.2 code, in_domain_dev           mean cosine score    0.6453  0.6453            0.0             0.0       NaN     True
+dfr_cosine Section 6.2 code, out_of_domain_dev violations at threshold 0.5    7.0000  7.0000            0.0             0.0       7.0     True
+dfr_cosine Section 6.2 code, out_of_domain_dev           mean cosine score    0.6563  0.6563            0.0             0.0       NaN     True
+
+dfr_cosine: 6 primary article values, mean |deviation| 0.00% (median 0.00%)

@@ -1,0 +1,80 @@
+Higgs-Back: done
+Back-Higgs: done
+2d-U-mean: done
+Back-Sign: done
+Sign-Back: done
+Arabic-A-B: done
+2d-1G-var: done
+2d-2G-mean: done
+2d-4G-mean: done
+2d-1G-mean: done
+2d-1G-cov: done
+Arabic-B-A: done
+Insect: done
+Localization: done
+     setting  n_train  windows  max_p_difference  decisions_equal
+   2d-1G-cov     2000    500.0               0.0            500.0
+   2d-1G-cov     3000    500.0               0.0            500.0
+   2d-1G-cov     4000    500.0               0.0            500.0
+   2d-1G-cov     5000    500.0               0.0            500.0
+  2d-1G-mean     2000    500.0               0.0            500.0
+  2d-1G-mean     3000    500.0               0.0            500.0
+  2d-1G-mean     4000    500.0               0.0            500.0
+  2d-1G-mean     5000    500.0               0.0            500.0
+   2d-1G-var     2000    500.0               0.0            500.0
+   2d-1G-var     3000    500.0               0.0            500.0
+   2d-1G-var     4000    500.0               0.0            500.0
+   2d-1G-var     5000    500.0               0.0            500.0
+  2d-2G-mean     2000    500.0               0.0            500.0
+  2d-2G-mean     3000    500.0               0.0            500.0
+  2d-2G-mean     4000    500.0               0.0            500.0
+  2d-2G-mean     5000    500.0               0.0            500.0
+  2d-4G-mean     2000    500.0               0.0            500.0
+  2d-4G-mean     3000    500.0               0.0            500.0
+  2d-4G-mean     4000    500.0               0.0            500.0
+  2d-4G-mean     5000    500.0               0.0            500.0
+   2d-U-mean     2000    500.0               0.0            500.0
+   2d-U-mean     3000    500.0               0.0            500.0
+   2d-U-mean     4000    500.0               0.0            500.0
+   2d-U-mean     5000    500.0               0.0            500.0
+  Arabic-A-B     2000    500.0               0.0            500.0
+  Arabic-B-A     2000    500.0               0.0            500.0
+  Back-Higgs     2000    500.0               0.0            500.0
+   Back-Sign     2000    500.0               0.0            500.0
+  Higgs-Back     2000    500.0               0.0            500.0
+      Insect     2000    500.0               0.0            500.0
+Localization     3000    500.0               0.0            500.0
+   Sign-Back     2000    500.0               0.0            500.0
+decisions equal to the reference: 16000.0 of 16000.0
+dfr_eikmeans on 2000 + 3 x 200 drifted points: drifted = True
+      method                    experiment                              metric  observed  paper  deviation_pct  abs_difference  heimdall  primary
+dfr_eikmeans  Table III, 2d-U-mean, N=2000  Type-I error (%, mean of 20 seeds)      4.16   4.79       -13.1524           -0.63      5.06     True
+dfr_eikmeans  Table III, 2d-U-mean, N=2000 Type-II error (%, mean of 20 seeds)     48.12  45.00         6.9333            3.12     46.48     True
+dfr_eikmeans Table III, 2d-1G-mean, N=2000  Type-I error (%, mean of 20 seeds)      5.18   4.90         5.7143            0.28      5.02     True
+dfr_eikmeans Table III, 2d-1G-mean, N=2000 Type-II error (%, mean of 20 seeds)     38.60  40.84        -5.4848           -2.24     36.78     True
+dfr_eikmeans  Table III, 2d-1G-var, N=2000  Type-I error (%, mean of 20 seeds)      5.18   4.90         5.7143            0.28      5.02     True
+dfr_eikmeans  Table III, 2d-1G-var, N=2000 Type-II error (%, mean of 20 seeds)     78.26  80.46        -2.7343           -2.20     78.84     True
+dfr_eikmeans  Table III, 2d-1G-cov, N=2000  Type-I error (%, mean of 20 seeds)      5.18   4.90         5.7143            0.28      5.02     True
+dfr_eikmeans  Table III, 2d-1G-cov, N=2000 Type-II error (%, mean of 20 seeds)     80.34  80.84        -0.6185           -0.50     80.66     True
+dfr_eikmeans Table III, 2d-2G-mean, N=2000  Type-I error (%, mean of 20 seeds)      3.84   3.82         0.5236            0.02      3.56     True
+dfr_eikmeans Table III, 2d-2G-mean, N=2000 Type-II error (%, mean of 20 seeds)     58.52  57.43         1.8980            1.09     58.20     True
+dfr_eikmeans Table III, 2d-4G-mean, N=2000  Type-I error (%, mean of 20 seeds)      2.36   2.31         2.1645            0.05      2.12     True
+dfr_eikmeans Table III, 2d-4G-mean, N=2000 Type-II error (%, mean of 20 seeds)     48.68  46.42         4.8686            2.26     47.92     True
+dfr_eikmeans       Tables X-XI, Higgs-Back                    Type-I error (%)      4.00   6.34       -36.9085           -2.34      4.00     True
+dfr_eikmeans       Tables X-XI, Higgs-Back                   Type-II error (%)     82.80  87.16        -5.0023           -4.36     82.80     True
+dfr_eikmeans       Tables X-XI, Back-Higgs                    Type-I error (%)     19.20   9.09       111.2211           10.11     19.20     True
+dfr_eikmeans       Tables X-XI, Back-Higgs                   Type-II error (%)     69.60  74.02        -5.9714           -4.42     69.60     True
+dfr_eikmeans        Tables X-XI, Sign-Back                    Type-I error (%)      4.40   4.67        -5.7816           -0.27      4.40     True
+dfr_eikmeans        Tables X-XI, Sign-Back                   Type-II error (%)      0.00   0.00            NaN            0.00      0.00     True
+dfr_eikmeans        Tables X-XI, Back-Sign                    Type-I error (%)      2.40   4.06       -40.8867           -1.66      2.40     True
+dfr_eikmeans        Tables X-XI, Back-Sign                   Type-II error (%)      0.00   0.00            NaN            0.00      0.00     True
+dfr_eikmeans       Tables X-XI, Arabic-A-B                    Type-I error (%)      4.00   4.40        -9.0909           -0.40      4.00     True
+dfr_eikmeans       Tables X-XI, Arabic-A-B                   Type-II error (%)     11.60  12.92       -10.2167           -1.32     11.60     True
+dfr_eikmeans       Tables X-XI, Arabic-B-A                    Type-I error (%)      4.80   4.45         7.8652            0.35      4.80     True
+dfr_eikmeans       Tables X-XI, Arabic-B-A                   Type-II error (%)     30.00  12.10       147.9339           17.90     30.00     True
+dfr_eikmeans     Tables X-XI, Localization                    Type-I error (%)      0.00   0.00            NaN            0.00      0.00     True
+dfr_eikmeans     Tables X-XI, Localization                   Type-II error (%)      0.00  62.00      -100.0000          -62.00      0.00     True
+dfr_eikmeans           Tables X-XI, Insect                    Type-I error (%)      3.20   2.81        13.8790            0.39      3.20     True
+dfr_eikmeans           Tables X-XI, Insect                   Type-II error (%)     27.60  12.37       123.1205           15.23     27.60     True
+
+dfr_eikmeans: 28 primary article values, mean |deviation| 26.94% (median 5.97%)

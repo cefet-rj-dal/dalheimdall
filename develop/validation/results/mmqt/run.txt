@@ -1,0 +1,60 @@
+cwru Single Speed 1 done
+cwru Multi Speed 1 done
+    scenario    method      auc  fpr_0.5    fpr_1    fpr_2    fpr_5  delta_M
+ Multi Speed      MMQT 0.994148 0.002222 0.006667 0.008889 0.044444      0.0
+ Multi Speed QuantTree 0.947832 0.100000 0.100000 0.215556 0.355556      0.0
+Single Speed      MMQT 0.999644 0.006667 0.006667 0.006667 0.040000      0.0
+Single Speed QuantTree 0.999667 0.006667 0.006667 0.006667 0.040000      0.0
+ dim  M    method      fpr      auc      tpr  delta_M
+   4  2      MMQT 0.053000 0.999985 1.000000      0.0
+   4  2 QuantTree 0.841000 0.983235 1.000000      0.0
+   4  4      MMQT 0.056000 0.988953 0.948500      0.0
+   4  4 QuantTree 0.810500 0.696141 0.946000      0.0
+   4  6      MMQT 0.049000 0.969470 0.874000      0.0
+   4  6 QuantTree 0.777333 0.743641 0.981667      0.0
+   4  8      MMQT 0.052000 0.997135 0.983250      0.0
+   4  8 QuantTree 0.911500 0.728258 0.992000      0.0
+   4 10      MMQT 0.048400 0.991128 0.952200      0.0
+   4 10 QuantTree 0.941000 0.514596 0.956600      0.0
+   8  4      MMQT 0.047500 0.986043 0.929500      0.0
+   8  4 QuantTree 0.930000 0.750947 0.981000      0.0
+  16  2      MMQT 0.060000 0.983610 0.928000      0.0
+  16  2 QuantTree 0.225000 0.906311 0.877000      0.0
+  16  4      MMQT 0.052500 0.995375 0.981000      0.0
+  16  4 QuantTree 0.736000 0.601231 0.887000      0.0
+  16  6      MMQT 0.047333 0.987183 0.940333      0.0
+  16  6 QuantTree 0.784667 0.639387 0.905333      0.0
+  16  8      MMQT 0.055750 0.976413 0.885500      0.0
+  16  8 QuantTree 0.852750 0.468764 0.761000      0.0
+  16 10      MMQT 0.048200 0.976099 0.878000      0.0
+  16 10 QuantTree 0.657800 0.653941 0.833200      0.0
+  method                              experiment                    metric  observed  paper  deviation_pct  abs_difference  heimdall  primary
+dfr_mmqt     Table VI (CWRU), Single Speed, MMQT                       AUC    0.9996  1.000        -0.0356         -0.0004     1.000     True
+dfr_mmqt     Table VI (CWRU), Single Speed, MMQT    FPR at target 0.5% (%)    0.6667  0.490        36.0544          0.1767     0.360     True
+dfr_mmqt     Table VI (CWRU), Single Speed, MMQT      FPR at target 1% (%)    0.6667  0.980       -31.9728         -0.3133     0.920     True
+dfr_mmqt     Table VI (CWRU), Single Speed, MMQT      FPR at target 2% (%)    0.6667  1.780       -62.5468         -1.1133     1.500     True
+dfr_mmqt     Table VI (CWRU), Single Speed, MMQT      FPR at target 5% (%)    4.0000  4.720       -15.2542         -0.7200     4.490     True
+dfr_mmqt     Table VI (CWRU), Single Speed, MMQT                   delta M    0.0000  0.270      -100.0000         -0.2700     0.030    False
+dfr_mmqt      Table VI (CWRU), Multi Speed, MMQT                       AUC    0.9941  0.999        -0.4857         -0.0049     0.999     True
+dfr_mmqt      Table VI (CWRU), Multi Speed, MMQT    FPR at target 0.5% (%)    0.2222  0.500       -55.5556         -0.2778     0.470     True
+dfr_mmqt      Table VI (CWRU), Multi Speed, MMQT      FPR at target 1% (%)    0.6667  0.980       -31.9728         -0.3133     0.930     True
+dfr_mmqt      Table VI (CWRU), Multi Speed, MMQT      FPR at target 2% (%)    0.8889  2.040       -56.4270         -1.1511     1.930     True
+dfr_mmqt      Table VI (CWRU), Multi Speed, MMQT      FPR at target 5% (%)    4.4444  4.930        -9.8490         -0.4856     4.890     True
+dfr_mmqt      Table VI (CWRU), Multi Speed, MMQT                   delta M    0.0000 -0.040       100.0000          0.0400     0.020    False
+dfr_mmqt Table VI (CWRU), Multi Speed, QuantTree    FPR at target 0.5% (%)   10.0000  3.390       194.9853          6.6100    25.900    False
+dfr_mmqt Table VI (CWRU), Multi Speed, QuantTree      FPR at target 1% (%)   10.0000  3.840       160.4167          6.1600    28.000    False
+dfr_mmqt Table VI (CWRU), Multi Speed, QuantTree      FPR at target 2% (%)   21.5556  9.330       131.0349         12.2256    40.400    False
+dfr_mmqt Table VI (CWRU), Multi Speed, QuantTree      FPR at target 5% (%)   35.5556 17.480       103.4071         18.0756    56.200    False
+dfr_mmqt         Figs. 5-6 (synthetic), d=4, M=2 FPR (%) vs. the 5% target    5.3000  5.000         6.0000          0.3000       NaN    False
+dfr_mmqt         Figs. 5-6 (synthetic), d=4, M=4 FPR (%) vs. the 5% target    5.6000  5.000        12.0000          0.6000       NaN    False
+dfr_mmqt         Figs. 5-6 (synthetic), d=4, M=6 FPR (%) vs. the 5% target    4.9000  5.000        -2.0000         -0.1000       NaN    False
+dfr_mmqt         Figs. 5-6 (synthetic), d=4, M=8 FPR (%) vs. the 5% target    5.2000  5.000         4.0000          0.2000       NaN    False
+dfr_mmqt        Figs. 5-6 (synthetic), d=4, M=10 FPR (%) vs. the 5% target    4.8400  5.000        -3.2000         -0.1600       NaN    False
+dfr_mmqt         Figs. 5-6 (synthetic), d=8, M=4 FPR (%) vs. the 5% target    4.7500  5.000        -5.0000         -0.2500       NaN    False
+dfr_mmqt        Figs. 5-6 (synthetic), d=16, M=2 FPR (%) vs. the 5% target    6.0000  5.000        20.0000          1.0000       NaN    False
+dfr_mmqt        Figs. 5-6 (synthetic), d=16, M=4 FPR (%) vs. the 5% target    5.2500  5.000         5.0000          0.2500       NaN    False
+dfr_mmqt        Figs. 5-6 (synthetic), d=16, M=6 FPR (%) vs. the 5% target    4.7333  5.000        -5.3333         -0.2667       NaN    False
+dfr_mmqt        Figs. 5-6 (synthetic), d=16, M=8 FPR (%) vs. the 5% target    5.5750  5.000        11.5000          0.5750       NaN    False
+dfr_mmqt       Figs. 5-6 (synthetic), d=16, M=10 FPR (%) vs. the 5% target    4.8200  5.000        -3.6000         -0.1800       NaN    False
+
+dfr_mmqt: 10 primary article values, mean |deviation| 30.02% (median 31.97%)

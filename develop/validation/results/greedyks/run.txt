@@ -1,0 +1,3 @@
+call center: 444448 records, 53 weeks
+Table 6: index 1638 at 1999-01-04 21:41:26+00:00, D = 0.039804 (paper 1638, 0.039804)
+effectiveness sample_size done

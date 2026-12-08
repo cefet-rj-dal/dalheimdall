@@ -1,0 +1,56 @@
+aCGH: online_bcp() returns 3 locations; summary.BayesCP segmentation 3 change points: [1463, 1513, 1992]
+cnv_H2347: online_bcp() returns 0 locations; summary.BayesCP segmentation 0 change points: []
+covid: online_bcp() returns 39 locations; summary.BayesCP segmentation 17 change points: [3, 8, 16, 19, 23, 27, 36, 41, 43, 47, 49, 52, 57, 61, 63, 68, 158]
+        data  drifts  mean_delay
+0       aCGH       3   33.333333
+1  cnv_H2347       0         NaN
+2      covid      39    1.564103
+       method           experiment                                                 metric  observed    paper  deviation_pct  abs_difference  heimdall  primary
+dfr_onlinebcp      Section 4, aCGH number of change points (summary.BayesCP segmentation)    3.0000   7.0000       -57.1429         -4.0000       3.0     True
+dfr_onlinebcp      Section 4, aCGH       number of change points returned by online_bcp()    3.0000   7.0000       -57.1429         -4.0000       3.0    False
+dfr_onlinebcp Section 4, cnv_H2347 number of change points (summary.BayesCP segmentation)    0.0000  51.0000      -100.0000        -51.0000       0.0     True
+dfr_onlinebcp Section 4, cnv_H2347       number of change points returned by online_bcp()    0.0000  51.0000      -100.0000        -51.0000       0.0    False
+dfr_onlinebcp     Section 4, covid number of change points (summary.BayesCP segmentation)   17.0000  17.0000         0.0000          0.0000      17.0     True
+dfr_onlinebcp     Section 4, covid       number of change points returned by online_bcp()   39.0000  17.0000       129.4118         22.0000      17.0    False
+dfr_onlinebcp      Section 4, aCGH                          posterior probability at 1463    0.7086   0.7002         1.1946          0.0084       NaN     True
+dfr_onlinebcp      Section 4, aCGH                          posterior probability at 1513    0.7635   0.7049         8.3116          0.0586       NaN     True
+dfr_onlinebcp      Section 4, aCGH                  paper change points reproduced (of 7)    2.0000   7.0000       -71.4286         -5.0000       2.0     True
+dfr_onlinebcp     Section 4, covid            segments with the paper's begin/end (of 18)   18.0000  18.0000         0.0000          0.0000      18.0     True
+dfr_onlinebcp     Section 4, covid                                         segment 1 mean    1.1810   1.1810         0.0042          0.0000       NaN     True
+dfr_onlinebcp     Section 4, covid                                           segment 1 SD    0.9850   0.9850        -0.0022         -0.0000       NaN     True
+dfr_onlinebcp     Section 4, covid                                         segment 2 mean    0.9694   0.9694        -0.0033         -0.0000       NaN     True
+dfr_onlinebcp     Section 4, covid                                           segment 2 SD    0.5424   0.5424        -0.0068         -0.0000       NaN     True
+dfr_onlinebcp     Section 4, covid                                         segment 3 mean    0.9756   0.9756        -0.0049         -0.0000       NaN     True
+dfr_onlinebcp     Section 4, covid                                           segment 3 SD    0.4450   0.4450         0.0074          0.0000       NaN     True
+dfr_onlinebcp     Section 4, covid                                         segment 4 mean    0.7991   0.7991         0.0020          0.0000       NaN     True
+dfr_onlinebcp     Section 4, covid                                           segment 4 SD    0.3234   0.3234         0.0154          0.0000       NaN     True
+dfr_onlinebcp     Section 4, covid                                         segment 5 mean    0.7524   0.7524         0.0040          0.0000       NaN     True
+dfr_onlinebcp     Section 4, covid                                           segment 5 SD    0.2801   0.2801         0.0056          0.0000       NaN     True
+dfr_onlinebcp     Section 4, covid                                         segment 6 mean    0.8446   0.8446        -0.0053         -0.0000       NaN     True
+dfr_onlinebcp     Section 4, covid                                           segment 6 SD    0.4644   0.4644        -0.0074         -0.0000       NaN     True
+dfr_onlinebcp     Section 4, covid                                         segment 7 mean    1.5039   1.5039         0.0004          0.0000       NaN     True
+dfr_onlinebcp     Section 4, covid                                           segment 7 SD    1.6209   1.6209         0.0021          0.0000       NaN     True
+dfr_onlinebcp     Section 4, covid                                         segment 8 mean    1.2398   1.2398         0.0018          0.0000       NaN     True
+dfr_onlinebcp     Section 4, covid                                           segment 8 SD    0.8929   0.8929         0.0019          0.0000       NaN     True
+dfr_onlinebcp     Section 4, covid                                         segment 9 mean    1.0767   1.0767         0.0035          0.0000       NaN     True
+dfr_onlinebcp     Section 4, covid                                           segment 9 SD    0.6567   0.6567         0.0018          0.0000       NaN     True
+dfr_onlinebcp     Section 4, covid                                        segment 10 mean    5.9430   5.9430        -0.0002         -0.0000       NaN     True
+dfr_onlinebcp     Section 4, covid                                          segment 10 SD    1.7534   1.7534         0.0019          0.0000       NaN     True
+dfr_onlinebcp     Section 4, covid                                        segment 11 mean    0.6124   0.6124        -0.0045         -0.0000       NaN     True
+dfr_onlinebcp     Section 4, covid                                          segment 11 SD    0.0000   0.0000            NaN          0.0000       NaN     True
+dfr_onlinebcp     Section 4, covid                                        segment 12 mean   10.5655  10.5655         0.0005          0.0000       NaN     True
+dfr_onlinebcp     Section 4, covid                                          segment 12 SD    8.6381   8.6381        -0.0003         -0.0000       NaN     True
+dfr_onlinebcp     Section 4, covid                                        segment 13 mean   12.1448  12.1448         0.0001          0.0000       NaN     True
+dfr_onlinebcp     Section 4, covid                                          segment 13 SD    8.4023   8.4023        -0.0002         -0.0000       NaN     True
+dfr_onlinebcp     Section 4, covid                                        segment 14 mean   57.3231  57.3231        -0.0000         -0.0000       NaN     True
+dfr_onlinebcp     Section 4, covid                                          segment 14 SD   10.9355  10.9355         0.0004          0.0000       NaN     True
+dfr_onlinebcp     Section 4, covid                                        segment 15 mean    0.6124   0.6124        -0.0045         -0.0000       NaN     True
+dfr_onlinebcp     Section 4, covid                                          segment 15 SD    0.0000   0.0000            NaN          0.0000       NaN     True
+dfr_onlinebcp     Section 4, covid                                        segment 16 mean   79.9748  79.9748         0.0000          0.0000       NaN     True
+dfr_onlinebcp     Section 4, covid                                          segment 16 SD   72.6929  72.6929        -0.0001         -0.0000       NaN     True
+dfr_onlinebcp     Section 4, covid                                        segment 17 mean  157.4994 157.4994        -0.0000         -0.0000       NaN     True
+dfr_onlinebcp     Section 4, covid                                          segment 17 SD   17.9319  17.9319        -0.0000         -0.0000       NaN     True
+dfr_onlinebcp     Section 4, covid                                        segment 18 mean  232.2585 232.2585         0.0000          0.0000       NaN     True
+dfr_onlinebcp     Section 4, covid                                          segment 18 SD   22.3241  22.3241         0.0001          0.0000       NaN     True
+
+dfr_onlinebcp: 43 primary article values, mean |deviation| 5.81% (median 0.00%)
