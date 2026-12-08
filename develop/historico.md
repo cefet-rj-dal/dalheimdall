@@ -175,3 +175,16 @@ construído sobre **pydaltoolbox** e preservando a **Experiment Line** (`fit`/`u
 - Comparação de saídas: 55 de 65 exemplos idênticos (antes 12). Os 10 restantes dependem de
   componentes aleatórios (treino de STUDD, InDiD, MCD-DD, AEDD; simulação do MMQT; pesos do PADD)
   e, no concept-management, do Naive Bayes.
+
+## Governança unificada de documentação/paridade e alinhamento Boeing — 1.5.737 (2026-12-06)
+
+- Adotada a autoridade única `develop/documentation_authority.md` e consolidada a paridade em duas camadas (Design/API + Behavioral) no único `develop/parity.md` (removido `mapeamento.md`).
+- Padronizados logo, badges dinâmicos (incluindo `img.shields.io/pypi/dm/dalheimdall`) e `[project.urls]` (`Examples`) sem versões fixas no `README.md`.
+- Formalizada a política de versionamento Boeing conduzida pelo Python e alinhada a versão para **1.5.737** (+1 sequência Boeing sobre o R 1.5.727).
+
+
+## Fechamento da Fase E — Paridade R↔Python completa e exemplo `dfr_proton` (2026-12-08)
+
+- Promovido o exemplo oficial `dfr_proton` em `notebooks/detection/ensemble/dfr_proton.md` → `examples/detection/ensemble/dfr_proton.md` (espelhado 1:1 em `heimdall/examples/detection/ensemble/dfr_proton.md`; **66/66 exemplos** em paridade 1:1) e removida a pasta temporária `develop/proton/`.
+- Adicionados os 2 geradores R finais (`develop/parity/extended_detectors.R` e `develop/parity/ensemble_proton.R` + `proton_stream.csv`), suas referências JSON congeladas e os guards R-free `tests/test_quality_extended_detectors.py` (`dfr_fastlr`, `dfr_greedyks`, `dfr_qts`, `dfr_psi`, `dfr_cosine` exatos ≤1e-9 + `dfr_kswin` estocástico em regime concordante) e `tests/test_quality_ensemble_proton.py` (`dfr_proton`, `dfr_crisp`, `dfr_fedd`, `StreamDetection` exatos ≤1e-9).
+- **Fase E 100% encerrada**; `planejamento.md` enxugado para conter apenas pendências externas/manutenção.

@@ -7,8 +7,9 @@ import pandas as pd
 import pydaltoolbox as dal
 import dalheimdall as ph
 
-# Fix the seed for reproducibility.
-rng = np.random.default_rng(1)
+# Fix the seed to make the example reproducible.
+seed = 1
+rng = np.random.default_rng(seed)
 
 # Two in-distribution classes followed by 20 covariate-shifted inputs with high confidence.
 def make_rows(n, center, p1):
@@ -22,7 +23,7 @@ stream = pd.concat([
     make_rows(20, [0, 0, 1], 0.9),
 ], ignore_index=True)
 
-# Fit PROTON over the embedding + probability stream.
+# Instantiate and fit PROTON over the embedding + probability stream.
 detector = ph.dfr_proton(
     embedding_cols=["e1", "e2", "e3"],
     prob_cols=["p1", "p2"],
@@ -37,7 +38,7 @@ plt.plot(np.arange(len(out)), out["score"])
 plt.xlabel("Observation")
 plt.ylabel("PROTON OOD score")
 plt.title("dfr_proton fused OOD score")
-plt.axvline(100, color="blue", linestyle="--")
+plt.axvline(100, color="red", linestyle="--")
 plt.show()
 
 print(f"Successfull run at {datetime.now()}")

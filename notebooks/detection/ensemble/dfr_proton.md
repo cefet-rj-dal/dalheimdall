@@ -6,9 +6,9 @@
 
 ## Learning goal
 
-This example shows how `dfr_proton` catches covariate-shifted inputs that a frozen model still classifies confidently:
+This example is a compact template for prototype-based online OOD monitoring with dalheimdall. It shows how `dfr_proton` catches covariate-shifted inputs that a frozen model still classifies confidently:
 
-1. build a stream of 3D embeddings and class probabilities with an OOD/covariate-shifted tail;
+1. build a stream of 3D embeddings and class probabilities with an OOD/covariate-shifted tail starting at observation 100;
 2. fit `dfr_proton` specifying `embedding_cols` and `prob_cols`;
 3. inspect `score`, `base_score`, `proto_score` and `alpha` in `drifter_output`;
 4. plot the fused PROTON score across the stream.
@@ -25,8 +25,9 @@ import dalheimdall as ph
 ```
 
 ```python
-# Fix the seed for reproducibility.
-rng = np.random.default_rng(1)
+# Fix the seed to make the example reproducible.
+seed = 1
+rng = np.random.default_rng(seed)
 ```
 
 ```python
@@ -44,7 +45,7 @@ stream = pd.concat([
 ```
 
 ```python
-# Fit PROTON over the embedding + probability stream.
+# Instantiate and fit PROTON over the embedding + probability stream.
 detector = ph.dfr_proton(
     embedding_cols=["e1", "e2", "e3"],
     prob_cols=["p1", "p2"],
@@ -61,7 +62,7 @@ plt.plot(np.arange(len(out)), out["score"])
 plt.xlabel("Observation")
 plt.ylabel("PROTON OOD score")
 plt.title("dfr_proton fused OOD score")
-plt.axvline(100, color="blue", linestyle="--")
+plt.axvline(100, color="red", linestyle="--")
 plt.show()
 ```
 
