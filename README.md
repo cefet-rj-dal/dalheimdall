@@ -32,12 +32,8 @@ parity tests), how it works, and the kind of drift it detects. **Virtual** drift
 change in the input distribution $P(X)$, seen by detectors that monitor the features.
 **Real** drift is a change in $P(y \mid X)$, seen by detectors that monitor the error
 stream of a model. Detectors marked "Virtual / Real" detect either one, depending on
-whether they are given a feature or an error stream.
-
-The reproductions of the recent detectors (scripts, logs and result tables) are in
-[`heimdall/develop/validation/`](https://github.com/cefet-rj-dal/heimdall/tree/main/develop/validation),
-one folder per detector, and `dalheimdall` mirrors each detector with unit and parity
-tests under `tests/`.
+whether they are given a feature or an error stream. Each detector is covered by unit and
+R–Python parity tests under `tests/`.
 
 ### Classic detectors
 
