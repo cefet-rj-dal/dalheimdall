@@ -35,7 +35,7 @@ stream of a model. Detectors marked "Virtual / Real" detect either one, dependin
 whether they are given a feature or an error stream.
 
 The reproductions of the recent detectors (scripts, logs and result tables) are in
-[`heimdall/development/validation/`](https://github.com/cefet-rj-dal/heimdall/tree/main/development/validation),
+[`heimdall/develop/validation/`](https://github.com/cefet-rj-dal/heimdall/tree/main/develop/validation),
 one folder per detector, and `dalheimdall` mirrors each detector with unit and parity
 tests under `tests/`.
 
