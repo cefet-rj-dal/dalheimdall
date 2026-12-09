@@ -1,0 +1,14 @@
+ter 08 dez 2026 18:03:22 -03 start greedyks
+ter 08 dez 2026 18:03:23 -03 end greedyks exit=1
+ter 08 dez 2026 18:03:23 -03 start iks
+ter 08 dez 2026 18:04:15 -03 start greedyks
+ter 08 dez 2026 18:11:40 -03 end iks exit=0
+ter 08 dez 2026 18:11:40 -03 start studd
+ter 08 dez 2026 18:50:54 -03 end studd exit=0
+ter 08 dez 2026 18:50:54 -03 start padd
+ter 08 dez 2026 18:59:22 -03 end greedyks exit=0
+ter 08 dez 2026 18:59:22 -03 all done
+ter 08 dez 2026 20:04:10 -03 end padd exit=0
+ter 08 dez 2026 20:04:10 -03 start indid
+ter 08 dez 2026 20:12:46 -03 end indid exit=0
+ter 08 dez 2026 20:12:46 -03 all done

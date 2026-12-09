@@ -1,0 +1,62 @@
+{'dataset': 'Bike', 'seed': 7, 'rows': 17379, 'alarms': 0, 'kappa': np.float64(0.0057798449651138666), 'labels': 0.05754071005236205, 'seconds': 321.79837679862976}
+{'dataset': 'Bike', 'seed': 6, 'rows': 17379, 'alarms': 0, 'kappa': np.float64(0.004972191284611615), 'labels': 0.05754071005236205, 'seconds': 330.2676577568054}
+{'dataset': 'Bike', 'seed': 1, 'rows': 17379, 'alarms': 0, 'kappa': np.float64(0.007064892904785905), 'labels': 0.05754071005236205, 'seconds': 330.4519200325012}
+{'dataset': 'Bike', 'seed': 4, 'rows': 17379, 'alarms': 0, 'kappa': np.float64(0.009329251499405295), 'labels': 0.05754071005236205, 'seconds': 332.0653290748596}
+{'dataset': 'Bike', 'seed': 5, 'rows': 17379, 'alarms': 0, 'kappa': np.float64(0.006477024439134978), 'labels': 0.05754071005236205, 'seconds': 332.9754605293274}
+{'dataset': 'Bike', 'seed': 3, 'rows': 17379, 'alarms': 1, 'kappa': np.float64(0.18601334129836736), 'labels': 0.1150814201047241, 'seconds': 334.29289865493774}
+{'dataset': 'Bike', 'seed': 2, 'rows': 17379, 'alarms': 1, 'kappa': np.float64(0.19792015929394907), 'labels': 0.1150814201047241, 'seconds': 334.46983766555786}
+{'dataset': 'AbruptInsects', 'seed': 2, 'rows': 5325, 'alarms': 1, 'kappa': np.float64(0.8050453486498446), 'labels': 0.18779342723004694, 'seconds': 122.46113157272339}
+{'dataset': 'AbruptInsects', 'seed': 1, 'rows': 5325, 'alarms': 2, 'kappa': np.float64(0.770129550468851), 'labels': 0.28169014084507044, 'seconds': 124.03098511695862}
+{'dataset': 'AbruptInsects', 'seed': 4, 'rows': 5325, 'alarms': 2, 'kappa': np.float64(0.6720595013123656), 'labels': 0.28169014084507044, 'seconds': 124.29368758201599}
+{'dataset': 'AbruptInsects', 'seed': 3, 'rows': 5325, 'alarms': 2, 'kappa': np.float64(0.7442274533666975), 'labels': 0.28169014084507044, 'seconds': 124.58048844337463}
+{'dataset': 'AbruptInsects', 'seed': 5, 'rows': 5325, 'alarms': 2, 'kappa': np.float64(0.6807518828293043), 'labels': 0.28169014084507044, 'seconds': 138.91365718841553}
+{'dataset': 'AbruptInsects', 'seed': 6, 'rows': 5325, 'alarms': 2, 'kappa': np.float64(0.7628199037083045), 'labels': 0.28169014084507044, 'seconds': 138.85788297653198}
+{'dataset': 'AbruptInsects', 'seed': 7, 'rows': 5325, 'alarms': 1, 'kappa': np.float64(0.7922199170516827), 'labels': 0.18779342723004694, 'seconds': 137.06650257110596}
+{'dataset': 'AbruptInsects', 'seed': 8, 'rows': 5325, 'alarms': 2, 'kappa': np.float64(0.7583516447695782), 'labels': 0.28169014084507044, 'seconds': 138.08379077911377}
+{'dataset': 'Bike', 'seed': 8, 'rows': 17379, 'alarms': 0, 'kappa': np.float64(0.005412673404218178), 'labels': 0.05754071005236205, 'seconds': 363.5588936805725}
+{'dataset': 'Bike', 'seed': 9, 'rows': 17379, 'alarms': 0, 'kappa': np.float64(0.009953531493260174), 'labels': 0.05754071005236205, 'seconds': 361.71705889701843}
+{'dataset': 'Bike', 'seed': 10, 'rows': 17379, 'alarms': 1, 'kappa': np.float64(0.19398162903416857), 'labels': 0.1150814201047241, 'seconds': 380.44341015815735}
+{'dataset': 'AbruptInsects', 'seed': 10, 'rows': 5325, 'alarms': 1, 'kappa': np.float64(0.7860779774833893), 'labels': 0.18779342723004694, 'seconds': 143.5820026397705}
+{'dataset': 'Insects', 'seed': 2, 'rows': 5325, 'alarms': 0, 'kappa': np.float64(0.804005539135199), 'labels': 0.09389671361502347, 'seconds': 143.44138550758362}
+{'dataset': 'Insects', 'seed': 1, 'rows': 5325, 'alarms': 0, 'kappa': np.float64(0.8164125569324174), 'labels': 0.09389671361502347, 'seconds': 145.95912384986877}
+{'dataset': 'AbruptInsects', 'seed': 9, 'rows': 5325, 'alarms': 1, 'kappa': np.float64(0.7520074521404004), 'labels': 0.18779342723004694, 'seconds': 147.69981908798218}
+{'dataset': 'Insects', 'seed': 4, 'rows': 5325, 'alarms': 0, 'kappa': np.float64(0.8051384294280302), 'labels': 0.09389671361502347, 'seconds': 154.51333236694336}
+{'dataset': 'Insects', 'seed': 3, 'rows': 5325, 'alarms': 0, 'kappa': np.float64(0.8057042773420163), 'labels': 0.09389671361502347, 'seconds': 164.2574348449707}
+{'dataset': 'Insects', 'seed': 5, 'rows': 5325, 'alarms': 0, 'kappa': np.float64(0.8130328755172485), 'labels': 0.09389671361502347, 'seconds': 168.5399661064148}
+{'dataset': 'Keystroke', 'seed': 1, 'rows': 1600, 'alarms': 0, 'kappa': np.float64(0.8424242424242424), 'labels': 0.3125, 'seconds': 32.306621074676514}
+{'dataset': 'Insects', 'seed': 7, 'rows': 5325, 'alarms': 0, 'kappa': np.float64(0.8038255367034904), 'labels': 0.09389671361502347, 'seconds': 161.53828597068787}
+{'dataset': 'Insects', 'seed': 6, 'rows': 5325, 'alarms': 0, 'kappa': np.float64(0.809839586053813), 'labels': 0.09389671361502347, 'seconds': 165.44025135040283}
+{'dataset': 'Insects', 'seed': 9, 'rows': 5325, 'alarms': 0, 'kappa': np.float64(0.8050429764477053), 'labels': 0.09389671361502347, 'seconds': 165.31472873687744}
+{'dataset': 'Keystroke', 'seed': 2, 'rows': 1600, 'alarms': 0, 'kappa': np.float64(0.8545454545454545), 'labels': 0.3125, 'seconds': 32.43341660499573}
+{'dataset': 'Keystroke', 'seed': 3, 'rows': 1600, 'alarms': 0, 'kappa': np.float64(0.8848484848484849), 'labels': 0.3125, 'seconds': 35.361639738082886}
+{'dataset': 'Insects', 'seed': 8, 'rows': 5325, 'alarms': 0, 'kappa': np.float64(0.8016805658732933), 'labels': 0.09389671361502347, 'seconds': 176.39947748184204}
+{'dataset': 'Keystroke', 'seed': 4, 'rows': 1600, 'alarms': 0, 'kappa': np.float64(0.8703030303030302), 'labels': 0.3125, 'seconds': 31.97446346282959}
+{'dataset': 'Keystroke', 'seed': 5, 'rows': 1600, 'alarms': 0, 'kappa': np.float64(0.8751515151515151), 'labels': 0.3125, 'seconds': 30.209917545318604}
+{'dataset': 'Keystroke', 'seed': 6, 'rows': 1600, 'alarms': 0, 'kappa': np.float64(0.8581818181818183), 'labels': 0.3125, 'seconds': 30.329171419143677}
+{'dataset': 'Keystroke', 'seed': 7, 'rows': 1600, 'alarms': 0, 'kappa': np.float64(0.8557575757575758), 'labels': 0.3125, 'seconds': 33.17547607421875}
+{'dataset': 'Keystroke', 'seed': 9, 'rows': 1600, 'alarms': 0, 'kappa': np.float64(0.8690909090909091), 'labels': 0.3125, 'seconds': 28.0433189868927}
+{'dataset': 'Keystroke', 'seed': 8, 'rows': 1600, 'alarms': 0, 'kappa': np.float64(0.8642424242424243), 'labels': 0.3125, 'seconds': 32.22908973693848}
+{'dataset': 'Keystroke', 'seed': 10, 'rows': 1600, 'alarms': 0, 'kappa': np.float64(0.8690909090909091), 'labels': 0.3125, 'seconds': 23.140098094940186}
+{'dataset': 'Insects', 'seed': 10, 'rows': 5325, 'alarms': 0, 'kappa': np.float64(0.8164559691561507), 'labels': 0.09389671361502347, 'seconds': 143.71375179290771}
+{'dataset': 'Posture', 'seed': 3, 'rows': 150000, 'alarms': 6, 'kappa': np.float64(0.475025652291973), 'labels': 0.04666666666666667, 'seconds': 2334.4698855876923}
+{'dataset': 'Posture', 'seed': 1, 'rows': 150000, 'alarms': 5, 'kappa': np.float64(0.4758676555590678), 'labels': 0.04, 'seconds': 2348.0531611442566}
+{'dataset': 'Posture', 'seed': 2, 'rows': 150000, 'alarms': 6, 'kappa': np.float64(0.45786929137161064), 'labels': 0.04666666666666667, 'seconds': 2352.526326417923}
+      dataset  runs  kappa  kappa_sd  alarms  labels
+AbruptInsects    10  0.752     0.044   1.600   0.244
+         Bike    10  0.063     0.090   0.300   0.075
+      Insects    10  0.808     0.005   0.000   0.094
+    Keystroke    10  0.864     0.012   0.000   0.312
+      Posture     3  0.470     0.010   5.667   0.044
+   method             experiment                   metric  observed  paper  deviation_pct  abs_difference  heimdall  primary
+dfr_studd Table 2, AbruptInsects kappa (mean of 10 seeds)    0.7524   0.73         3.0643          0.0224    0.7340     True
+dfr_studd Table 4, AbruptInsects     share of labels used    0.2441   0.28       -12.8102         -0.0359    0.2629     True
+dfr_studd       Table 2, Insects kappa (mean of 10 seeds)    0.8081   0.81        -0.2329         -0.0019    0.8109     True
+dfr_studd       Table 4, Insects     share of labels used    0.0939   0.09         4.3297          0.0039    0.0939     True
+dfr_studd     Table 2, Keystroke kappa (mean of 10 seeds)    0.8644   0.84         2.9004          0.0244    0.8664     True
+dfr_studd     Table 4, Keystroke     share of labels used    0.3125   0.31         0.8065          0.0025    0.3125     True
+dfr_studd          Table 2, Bike kappa (mean of 10 seeds)    0.0627   0.32       -80.4092         -0.2573    0.0621     True
+dfr_studd          Table 4, Bike     share of labels used    0.0748   0.06        24.6715          0.0148    0.0748     True
+dfr_studd       Table 2, Posture  kappa (mean of 3 seeds)    0.4696   0.50        -6.0825         -0.0304    0.4499     True
+dfr_studd       Table 4, Posture     share of labels used    0.0444   0.02       122.2222          0.0244    0.0422     True
+
+dfr_studd: 10 primary article values, mean |deviation| 25.75% (median 5.21%)

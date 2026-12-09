@@ -1,0 +1,11 @@
+method,experiment,metric,observed,paper,deviation_pct,abs_difference,heimdall,primary,note
+dfr_studd,"Table 2, AbruptInsects",kappa (mean of 10 seeds),0.7523690631780419,0.73,3.064255229868751,0.02236906317804188,0.733999648143294,True,
+dfr_studd,"Table 4, AbruptInsects",share of labels used,0.24413145539906106,0.28,-12.810194500335346,-0.03586854460093897,0.262910798122066,True,
+dfr_studd,"Table 2, Insects",kappa (mean of 10 seeds),0.8081138312589363,0.81,-0.23286033840292983,-0.0018861687410637318,0.8108956760408,True,
+dfr_studd,"Table 4, Insects",share of labels used,0.09389671361502347,0.09,4.329681794470526,0.0038967136150234727,0.0938967136150235,True,
+dfr_studd,"Table 2, Keystroke",kappa (mean of 10 seeds),0.8643636363636364,0.84,2.900432900432914,0.024363636363636476,0.866424242424242,True,
+dfr_studd,"Table 4, Keystroke",share of labels used,0.3125,0.31,0.8064516129032265,0.0025000000000000022,0.3125,True,
+dfr_studd,"Table 2, Bike",kappa (mean of 10 seeds),0.0626904539617015,0.32,-80.40923313696827,-0.2573095460382985,0.0621410650060184,True,Bike: neither heimdall nor the reference code reach the paper (preprocessing not published)
+dfr_studd,"Table 4, Bike",share of labels used,0.07480292306807065,0.06,24.671538446784425,0.014802923068070656,0.0748029230680707,True,
+dfr_studd,"Table 2, Posture",kappa (mean of 3 seeds),0.46958753307421713,0.5,-6.082493385156573,-0.030412466925782866,0.449850804708179,True,
+dfr_studd,"Table 4, Posture",share of labels used,0.044444444444444446,0.02,122.22222222222223,0.024444444444444446,0.0422222222222222,True,

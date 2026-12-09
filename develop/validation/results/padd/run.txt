@@ -1,0 +1,106 @@
+   stream     d1     d2     r  detections  d1_paper  d2_paper  r_paper
+ G 3D 30F 11.838 10.500 0.311         5.1    14.650    19.333    0.355
+ G 3D 60F 12.879 18.100 0.477         4.2    14.748    12.233    0.140
+ G 3D 90F 16.741 18.200 0.322         4.5    16.322    22.600    0.240
+ G 5D 30F  7.882  9.560 0.224         6.3     7.564    11.260    0.215
+ G 5D 60F  9.238 15.000 0.299         5.2     7.860     9.860    0.067
+ G 5D 90F  9.699 13.160 0.312         5.2     8.390    14.780    0.237
+G 10D 30F  4.138  4.730 0.161        11.8     4.242     5.690    0.185
+G 10D 60F  3.920  6.160 0.170        10.1     4.640     6.570    0.094
+G 10D 90F  4.837  9.250 0.238         8.9     5.888    12.250    0.383
+G 15D 30F  2.728  5.007 0.073        15.1     2.854     5.880    0.165
+G 15D 60F  3.206  6.400 0.274        13.3     2.955     4.913    0.109
+G 15D 90F  3.427  6.847 0.231        13.0     3.705     7.667    0.413
+ S 3D 30F  3.510  5.800 0.155         3.7     2.333     7.600    0.100
+ S 3D 60F  3.358 10.700 0.150         3.0     2.958     2.000    0.025
+ S 3D 90F  6.333 13.767 0.250         2.8     5.467     8.200    0.050
+ S 5D 30F  1.286  4.560 0.120         5.0     2.842     5.900    0.190
+ S 5D 60F  3.749  6.260 0.112         5.2     2.034     2.560    0.062
+ S 5D 90F  3.213  7.080 0.170         5.2     3.045     8.460    0.158
+S 10D 30F  1.790  3.140 0.086        10.3     1.687     3.880    0.116
+S 10D 60F  1.899  4.940 0.126         9.0     2.010     4.190    0.104
+S 10D 90F  2.780 12.160 0.454         7.7     2.375     7.040    0.285
+S 15D 30F  1.275  2.633 0.071        14.6     1.146     2.900    0.084
+S 15D 60F  1.213  4.753 0.253        13.0     1.464     3.800    0.130
+S 15D 90F  1.498  4.700 0.247        12.2     2.062     6.773    0.403
+  method                                                experiment metric  observed   paper  deviation_pct  abs_difference  heimdall  primary
+dfr_padd Experiment 2 (Fig. 6), gradual drifts, mean of 12 streams     D1    7.5445  7.8182        -3.5006         -0.2737    7.4493     True
+dfr_padd Experiment 2 (Fig. 6), gradual drifts, mean of 12 streams     D2   10.2428 11.0863        -7.6090         -0.8436   11.0494     True
+dfr_padd Experiment 2 (Fig. 6), gradual drifts, mean of 12 streams      R    0.2577  0.2169        18.7983          0.0408    0.2385     True
+dfr_padd  Experiment 2 (Fig. 6), sudden drifts, mean of 12 streams     D1    2.6588  2.4519         8.4359          0.2068    2.3425     True
+dfr_padd  Experiment 2 (Fig. 6), sudden drifts, mean of 12 streams     D2    6.7078  5.2752        27.1556          1.4325    6.0506     True
+dfr_padd  Experiment 2 (Fig. 6), sudden drifts, mean of 12 streams      R    0.1829  0.1422        28.5812          0.0407    0.1779     True
+dfr_padd                           Experiment 2 (Fig. 6), G 3D 30F     D1   11.8381 14.6500       -19.1939         -2.8119   10.6910    False
+dfr_padd                           Experiment 2 (Fig. 6), G 3D 30F     D2   10.5000 19.3330       -45.6887         -8.8330    9.5333    False
+dfr_padd                           Experiment 2 (Fig. 6), G 3D 30F      R    0.3113  0.3550       -12.3072         -0.0437    0.2121    False
+dfr_padd                           Experiment 2 (Fig. 6), G 3D 60F     D1   12.8793 14.7480       -12.6710         -1.8687   13.5833    False
+dfr_padd                           Experiment 2 (Fig. 6), G 3D 60F     D2   18.1000 12.2330        47.9604          5.8670   18.4667    False
+dfr_padd                           Experiment 2 (Fig. 6), G 3D 60F      R    0.4771  0.1400       240.8163          0.3371    0.2700    False
+dfr_padd                           Experiment 2 (Fig. 6), G 3D 90F     D1   16.7414 16.3220         2.5697          0.4194   16.6110    False
+dfr_padd                           Experiment 2 (Fig. 6), G 3D 90F     D2   18.2000 22.6000       -19.4690         -4.4000   24.0000    False
+dfr_padd                           Experiment 2 (Fig. 6), G 3D 90F      R    0.3221  0.2400        34.2262          0.0821    0.5271    False
+dfr_padd                           Experiment 2 (Fig. 6), G 5D 30F     D1    7.8820  7.5640         4.2044          0.3180    8.1033    False
+dfr_padd                           Experiment 2 (Fig. 6), G 5D 30F     D2    9.5600 11.2600       -15.0977         -1.7000    8.3800    False
+dfr_padd                           Experiment 2 (Fig. 6), G 5D 30F      R    0.2238  0.2150         4.0975          0.0088    0.1500    False
+dfr_padd                           Experiment 2 (Fig. 6), G 5D 60F     D1    9.2375  7.8600        17.5254          1.3775    8.0867    False
+dfr_padd                           Experiment 2 (Fig. 6), G 5D 60F     D2   15.0000  9.8600        52.1298          5.1400   12.2000    False
+dfr_padd                           Experiment 2 (Fig. 6), G 5D 60F      R    0.2994  0.0670       346.8728          0.2324    0.1369    False
+dfr_padd                           Experiment 2 (Fig. 6), G 5D 90F     D1    9.6988  8.3900        15.5996          1.3088    7.9000    False
+dfr_padd                           Experiment 2 (Fig. 6), G 5D 90F     D2   13.1600 14.7800       -10.9608         -1.6200   19.2600    False
+dfr_padd                           Experiment 2 (Fig. 6), G 5D 90F      R    0.3119  0.2370        31.6054          0.0749    0.2500    False
+dfr_padd                          Experiment 2 (Fig. 6), G 10D 30F     D1    4.1378  4.2420        -2.4557         -0.1042    4.3492    False
+dfr_padd                          Experiment 2 (Fig. 6), G 10D 30F     D2    4.7300  5.6900       -16.8717         -0.9600    4.9700    False
+dfr_padd                          Experiment 2 (Fig. 6), G 10D 30F      R    0.1614  0.1850       -12.7727         -0.0236    0.1324    False
+dfr_padd                          Experiment 2 (Fig. 6), G 10D 60F     D1    3.9201  4.6400       -15.5145         -0.7199    4.6027    False
+dfr_padd                          Experiment 2 (Fig. 6), G 10D 60F     D2    6.1600  6.5700        -6.2405         -0.4100    7.0700    False
+dfr_padd                          Experiment 2 (Fig. 6), G 10D 60F      R    0.1695  0.0940        80.3250          0.0755    0.1743    False
+dfr_padd                          Experiment 2 (Fig. 6), G 10D 90F     D1    4.8369  5.8880       -17.8512         -1.0511    5.5028    False
+dfr_padd                          Experiment 2 (Fig. 6), G 10D 90F     D2    9.2500 12.2500       -24.4898         -3.0000   10.3400    False
+dfr_padd                          Experiment 2 (Fig. 6), G 10D 90F      R    0.2381  0.3830       -37.8436         -0.1449    0.2453    False
+dfr_padd                          Experiment 2 (Fig. 6), G 15D 30F     D1    2.7280  2.8540        -4.4156         -0.1260    3.0686    False
+dfr_padd                          Experiment 2 (Fig. 6), G 15D 30F     D2    5.0067  5.8800       -14.8526         -0.8733    5.0000    False
+dfr_padd                          Experiment 2 (Fig. 6), G 15D 30F      R    0.0728  0.1650       -55.8555         -0.0922    0.1439    False
+dfr_padd                          Experiment 2 (Fig. 6), G 15D 60F     D1    3.2064  2.9550         8.5070          0.2514    3.3230    False
+dfr_padd                          Experiment 2 (Fig. 6), G 15D 60F     D2    6.4000  4.9130        30.2666          1.4870    5.4533    False
+dfr_padd                          Experiment 2 (Fig. 6), G 15D 60F      R    0.2741  0.1090       151.5128          0.1651    0.2104    False
+dfr_padd                          Experiment 2 (Fig. 6), G 15D 90F     D1    3.4274  3.7050        -7.4922         -0.2776    3.5700    False
+dfr_padd                          Experiment 2 (Fig. 6), G 15D 90F     D2    6.8467  7.6670       -10.6995         -0.8203    7.9200    False
+dfr_padd                          Experiment 2 (Fig. 6), G 15D 90F      R    0.2307  0.4130       -44.1445         -0.1823    0.4093    False
+dfr_padd                           Experiment 2 (Fig. 6), S 3D 30F     D1    3.5100  2.3330        50.4501          1.1770    2.0250    False
+dfr_padd                           Experiment 2 (Fig. 6), S 3D 30F     D2    5.8000  7.6000       -23.6842         -1.8000    3.9333    False
+dfr_padd                           Experiment 2 (Fig. 6), S 3D 30F      R    0.1550  0.1000        55.0000          0.0550    0.1000    False
+dfr_padd                           Experiment 2 (Fig. 6), S 3D 60F     D1    3.3583  2.9580        13.5339          0.4003    3.2200    False
+dfr_padd                           Experiment 2 (Fig. 6), S 3D 60F     D2   10.7000  2.0000       435.0000          8.7000    4.8333    False
+dfr_padd                           Experiment 2 (Fig. 6), S 3D 60F      R    0.1500  0.0250       500.0000          0.1250    0.1300    False
+dfr_padd                           Experiment 2 (Fig. 6), S 3D 90F     D1    6.3333  5.4670        15.8466          0.8663    5.1583    False
+dfr_padd                           Experiment 2 (Fig. 6), S 3D 90F     D2   13.7667  8.2000        67.8862          5.5667   12.5333    False
+dfr_padd                           Experiment 2 (Fig. 6), S 3D 90F      R    0.2500  0.0500       400.0000          0.2000    0.1750    False
+dfr_padd                           Experiment 2 (Fig. 6), S 5D 30F     D1    1.2857  2.8420       -54.7602         -1.5563    2.1467    False
+dfr_padd                           Experiment 2 (Fig. 6), S 5D 30F     D2    4.5600  5.9000       -22.7119         -1.3400    4.1400    False
+dfr_padd                           Experiment 2 (Fig. 6), S 5D 30F      R    0.1202  0.1900       -36.7168         -0.0698    0.1167    False
+dfr_padd                           Experiment 2 (Fig. 6), S 5D 60F     D1    3.7486  2.0340        84.2955          1.7146    3.0367    False
+dfr_padd                           Experiment 2 (Fig. 6), S 5D 60F     D2    6.2600  2.5600       144.5312          3.7000    6.2600    False
+dfr_padd                           Experiment 2 (Fig. 6), S 5D 60F      R    0.1119  0.0620        80.4916          0.0499    0.1333    False
+dfr_padd                           Experiment 2 (Fig. 6), S 5D 90F     D1    3.2131  3.0450         5.5204          0.1681    1.6583    False
+dfr_padd                           Experiment 2 (Fig. 6), S 5D 90F     D2    7.0800  8.4600       -16.3121         -1.3800    9.3600    False
+dfr_padd                           Experiment 2 (Fig. 6), S 5D 90F      R    0.1702  0.1580         7.7456          0.0122    0.2583    False
+dfr_padd                          Experiment 2 (Fig. 6), S 10D 30F     D1    1.7902  1.6870         6.1163          0.1032    1.8238    False
+dfr_padd                          Experiment 2 (Fig. 6), S 10D 30F     D2    3.1400  3.8800       -19.0722         -0.7400    4.2600    False
+dfr_padd                          Experiment 2 (Fig. 6), S 10D 30F      R    0.0865  0.1160       -25.4649         -0.0295    0.1797    False
+dfr_padd                          Experiment 2 (Fig. 6), S 10D 60F     D1    1.8990  2.0100        -5.5220         -0.1110    1.9413    False
+dfr_padd                          Experiment 2 (Fig. 6), S 10D 60F     D2    4.9400  4.1900        17.8998          0.7500    6.4500    False
+dfr_padd                          Experiment 2 (Fig. 6), S 10D 60F      R    0.1262  0.1040        21.3370          0.0222    0.1813    False
+dfr_padd                          Experiment 2 (Fig. 6), S 10D 90F     D1    2.7800  2.3750        17.0526          0.4050    2.9330    False
+dfr_padd                          Experiment 2 (Fig. 6), S 10D 90F     D2   12.1600  7.0400        72.7273          5.1200    6.3900    False
+dfr_padd                          Experiment 2 (Fig. 6), S 10D 90F      R    0.4540  0.2850        59.2871          0.1690    0.1214    False
+dfr_padd                          Experiment 2 (Fig. 6), S 15D 30F     D1    1.2754  1.1460        11.2897          0.1294    0.9797    False
+dfr_padd                          Experiment 2 (Fig. 6), S 15D 30F     D2    2.6333  2.9000        -9.1954         -0.2667    2.9933    False
+dfr_padd                          Experiment 2 (Fig. 6), S 15D 30F      R    0.0709  0.0840       -15.5383         -0.0131    0.1173    False
+dfr_padd                          Experiment 2 (Fig. 6), S 15D 60F     D1    1.2134  1.4640       -17.1147         -0.2506    1.1843    False
+dfr_padd                          Experiment 2 (Fig. 6), S 15D 60F     D2    4.7533  3.8000        25.0877          0.9533    6.1533    False
+dfr_padd                          Experiment 2 (Fig. 6), S 15D 60F      R    0.2527  0.1300        94.4077          0.1227    0.3250    False
+dfr_padd                          Experiment 2 (Fig. 6), S 15D 90F     D1    1.4980  2.0620       -27.3506         -0.5640    2.0027    False
+dfr_padd                          Experiment 2 (Fig. 6), S 15D 90F     D2    4.7000  6.7730       -30.6068         -2.0730    5.3000    False
+dfr_padd                          Experiment 2 (Fig. 6), S 15D 90F      R    0.2472  0.4030       -38.6594         -0.1558    0.2964    False
+
+dfr_padd: 6 primary article values, mean |deviation| 15.68% (median 13.62%)

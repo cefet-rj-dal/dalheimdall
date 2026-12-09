@@ -1,0 +1,667 @@
+method,experiment,metric,observed,paper,heimdall,primary,source,note,error_pct,heimdall_error_pct
+dfr_mmqt,"Table VI (CWRU), Single Speed, MMQT",AUC,0.9996,1.0,1.0,True,run.txt (4-decimal print),,-0.039999999999995595,0.0
+dfr_mmqt,"Table VI (CWRU), Single Speed, MMQT",FPR at target 0.5% (%),0.6667,0.49,0.36,True,run.txt (4-decimal print),,36.06122448979592,-26.53061224489796
+dfr_mmqt,"Table VI (CWRU), Single Speed, MMQT",FPR at target 1% (%),0.6667,0.98,0.92,True,run.txt (4-decimal print),,-31.969387755102044,-6.122448979591831
+dfr_mmqt,"Table VI (CWRU), Single Speed, MMQT",FPR at target 2% (%),0.6667,1.78,1.5,True,run.txt (4-decimal print),,-62.544943820224724,-15.730337078651687
+dfr_mmqt,"Table VI (CWRU), Single Speed, MMQT",FPR at target 5% (%),4.0,4.72,4.49,True,run.txt (4-decimal print),,-15.254237288135588,-4.8728813559321935
+dfr_mmqt,"Table VI (CWRU), Single Speed, MMQT",delta M,0.0,0.27,0.03,False,run.txt (4-decimal print),,-100.0,-88.8888888888889
+dfr_mmqt,"Table VI (CWRU), Multi Speed, MMQT",AUC,0.9941,0.999,0.999,True,run.txt (4-decimal print),,-0.49049049049049204,0.0
+dfr_mmqt,"Table VI (CWRU), Multi Speed, MMQT",FPR at target 0.5% (%),0.2222,0.5,0.47,True,run.txt (4-decimal print),,-55.559999999999995,-6.000000000000005
+dfr_mmqt,"Table VI (CWRU), Multi Speed, MMQT",FPR at target 1% (%),0.6667,0.98,0.93,True,run.txt (4-decimal print),,-31.969387755102044,-5.102040816326523
+dfr_mmqt,"Table VI (CWRU), Multi Speed, MMQT",FPR at target 2% (%),0.8889,2.04,1.93,True,run.txt (4-decimal print),,-56.42647058823529,-5.392156862745103
+dfr_mmqt,"Table VI (CWRU), Multi Speed, MMQT",FPR at target 5% (%),4.4444,4.93,4.89,True,run.txt (4-decimal print),,-9.849898580121701,-0.8113590263691691
+dfr_mmqt,"Table VI (CWRU), Multi Speed, MMQT",delta M,0.0,-0.04,0.02,False,run.txt (4-decimal print),,-100.0,-150.0
+dfr_mmqt,"Table VI (CWRU), Multi Speed, QuantTree",FPR at target 0.5% (%),10.0,3.39,25.9,False,run.txt (4-decimal print),,194.98525073746313,664.0117994100294
+dfr_mmqt,"Table VI (CWRU), Multi Speed, QuantTree",FPR at target 1% (%),10.0,3.84,28.0,False,run.txt (4-decimal print),,160.41666666666669,629.1666666666667
+dfr_mmqt,"Table VI (CWRU), Multi Speed, QuantTree",FPR at target 2% (%),21.5556,9.33,40.4,False,run.txt (4-decimal print),,131.0353697749196,333.0117899249732
+dfr_mmqt,"Table VI (CWRU), Multi Speed, QuantTree",FPR at target 5% (%),35.5556,17.48,56.2,False,run.txt (4-decimal print),,103.40732265446222,221.51029748283753
+dfr_mmqt,,"Figs. 5-6 (synthetic), d=4, M=2 FPR (%) vs. the 5% target",5.3,5.0,,False,run.txt (4-decimal print),,5.9999999999999964,
+dfr_mmqt,,"Figs. 5-6 (synthetic), d=4, M=4 FPR (%) vs. the 5% target",5.6,5.0,,False,run.txt (4-decimal print),,11.999999999999993,
+dfr_mmqt,,"Figs. 5-6 (synthetic), d=4, M=6 FPR (%) vs. the 5% target",4.9,5.0,,False,run.txt (4-decimal print),,-1.999999999999993,
+dfr_mmqt,,"Figs. 5-6 (synthetic), d=4, M=8 FPR (%) vs. the 5% target",5.2,5.0,,False,run.txt (4-decimal print),,4.0000000000000036,
+dfr_mmqt,,"Figs. 5-6 (synthetic), d=4, M=10 FPR (%) vs. the 5% target",4.84,5.0,,False,run.txt (4-decimal print),,-3.200000000000003,
+dfr_mmqt,,"Figs. 5-6 (synthetic), d=8, M=4 FPR (%) vs. the 5% target",4.75,5.0,,False,run.txt (4-decimal print),,-5.0,
+dfr_mmqt,,"Figs. 5-6 (synthetic), d=16, M=2 FPR (%) vs. the 5% target",6.0,5.0,,False,run.txt (4-decimal print),,20.0,
+dfr_mmqt,,"Figs. 5-6 (synthetic), d=16, M=4 FPR (%) vs. the 5% target",5.25,5.0,,False,run.txt (4-decimal print),,5.0,
+dfr_mmqt,,"Figs. 5-6 (synthetic), d=16, M=6 FPR (%) vs. the 5% target",4.7333,5.0,,False,run.txt (4-decimal print),,-5.334000000000003,
+dfr_mmqt,,"Figs. 5-6 (synthetic), d=16, M=8 FPR (%) vs. the 5% target",5.575,5.0,,False,run.txt (4-decimal print),,11.500000000000004,
+dfr_mmqt,,"Figs. 5-6 (synthetic), d=16, M=10 FPR (%) vs. the 5% target",4.82,5.0,,False,run.txt (4-decimal print),,-3.5999999999999943,
+dfr_eikmeans,"Table III, 2d-U-mean, N=2000","Type-I error (%, mean of 20 seeds)",4.16,4.79,5.06,True,paper_comparison.csv,,-13.152400835073065,5.636743215031307
+dfr_eikmeans,"Table III, 2d-U-mean, N=2000","Type-II error (%, mean of 20 seeds)",48.12,45.0,46.48,True,paper_comparison.csv,,6.933333333333328,3.288888888888882
+dfr_eikmeans,"Table III, 2d-1G-mean, N=2000","Type-I error (%, mean of 20 seeds)",5.18,4.9,5.02,True,paper_comparison.csv,,5.714285714285701,2.4489795918367188
+dfr_eikmeans,"Table III, 2d-1G-mean, N=2000","Type-II error (%, mean of 20 seeds)",38.6,40.84,36.78,True,paper_comparison.csv,,-5.484818805093051,-9.941234084231152
+dfr_eikmeans,"Table III, 2d-1G-var, N=2000","Type-I error (%, mean of 20 seeds)",5.18,4.9,5.02,True,paper_comparison.csv,,5.714285714285701,2.4489795918367188
+dfr_eikmeans,"Table III, 2d-1G-var, N=2000","Type-II error (%, mean of 20 seeds)",78.26,80.46,78.84,True,paper_comparison.csv,,-2.734277902063123,-2.0134228187919345
+dfr_eikmeans,"Table III, 2d-1G-cov, N=2000","Type-I error (%, mean of 20 seeds)",5.18,4.9,5.02,True,paper_comparison.csv,,5.714285714285701,2.4489795918367188
+dfr_eikmeans,"Table III, 2d-1G-cov, N=2000","Type-II error (%, mean of 20 seeds)",80.34,80.84,80.66,True,paper_comparison.csv,,-0.6185056902523502,-0.22266204849085455
+dfr_eikmeans,"Table III, 2d-2G-mean, N=2000","Type-I error (%, mean of 20 seeds)",3.84,3.82,3.56,True,paper_comparison.csv,,0.5235602094240842,-6.8062827225130835
+dfr_eikmeans,"Table III, 2d-2G-mean, N=2000","Type-II error (%, mean of 20 seeds)",58.52,57.43,58.2,True,paper_comparison.csv,,1.897962737245348,1.3407626675953388
+dfr_eikmeans,"Table III, 2d-4G-mean, N=2000","Type-I error (%, mean of 20 seeds)",2.3600000000000003,2.31,2.12,True,paper_comparison.csv,,2.164502164502176,-8.225108225108222
+dfr_eikmeans,"Table III, 2d-4G-mean, N=2000","Type-II error (%, mean of 20 seeds)",48.68,46.42,47.92,True,paper_comparison.csv,,4.868591124515291,3.2313657906074966
+dfr_eikmeans,"Tables X-XI, Higgs-Back",Type-I error (%),4.0,6.34,4.0,True,paper_comparison.csv,one draw of the reference generator,-36.90851735015773,-36.90851735015773
+dfr_eikmeans,"Tables X-XI, Higgs-Back",Type-II error (%),82.8,87.16,82.8,True,paper_comparison.csv,one draw of the reference generator,-5.002294630564479,-5.002294630564479
+dfr_eikmeans,"Tables X-XI, Back-Higgs",Type-I error (%),19.2,9.09,19.2,True,paper_comparison.csv,one draw of the reference generator,111.22112211221122,111.22112211221122
+dfr_eikmeans,"Tables X-XI, Back-Higgs",Type-II error (%),69.6,74.02,69.6,True,paper_comparison.csv,one draw of the reference generator,-5.971359092137263,-5.971359092137263
+dfr_eikmeans,"Tables X-XI, Sign-Back",Type-I error (%),4.3999999999999995,4.67,4.4,True,paper_comparison.csv,one draw of the reference generator,-5.781584582441123,-5.781584582441105
+dfr_eikmeans,"Tables X-XI, Sign-Back",Type-II error (%),0.0,0.0,0.0,True,paper_comparison.csv,one draw of the reference generator,,
+dfr_eikmeans,"Tables X-XI, Back-Sign",Type-I error (%),2.4,4.06,2.4,True,paper_comparison.csv,one draw of the reference generator,-40.88669950738916,-40.88669950738916
+dfr_eikmeans,"Tables X-XI, Back-Sign",Type-II error (%),0.0,0.0,0.0,True,paper_comparison.csv,one draw of the reference generator,,
+dfr_eikmeans,"Tables X-XI, Arabic-A-B",Type-I error (%),4.0,4.4,4.0,True,paper_comparison.csv,one draw of the reference generator,-9.090909090909099,-9.090909090909099
+dfr_eikmeans,"Tables X-XI, Arabic-A-B",Type-II error (%),11.599999999999994,12.92,11.6,True,paper_comparison.csv,one draw of the reference generator,-10.216718266253913,-10.216718266253872
+dfr_eikmeans,"Tables X-XI, Arabic-B-A",Type-I error (%),4.8,4.45,4.8,True,paper_comparison.csv,one draw of the reference generator,7.865168539325834,7.865168539325834
+dfr_eikmeans,"Tables X-XI, Arabic-B-A",Type-II error (%),30.0,12.1,30.0,True,paper_comparison.csv,one draw of the reference generator,147.93388429752065,147.93388429752065
+dfr_eikmeans,"Tables X-XI, Localization",Type-I error (%),0.0,0.0,0.0,True,paper_comparison.csv,one draw of the reference generator,,
+dfr_eikmeans,"Tables X-XI, Localization",Type-II error (%),0.0,62.0,0.0,True,paper_comparison.csv,one draw of the reference generator,-100.0,-100.0
+dfr_eikmeans,"Tables X-XI, Insect",Type-I error (%),3.2,2.81,3.2,True,paper_comparison.csv,one draw of the reference generator,13.879003558718866,13.879003558718866
+dfr_eikmeans,"Tables X-XI, Insect",Type-II error (%),27.60000000000001,12.37,27.6,True,paper_comparison.csv,one draw of the reference generator,123.12045270816499,123.12045270816495
+dfr_mcd,"Table 2, GM_Sud",precision (mean of 20 runs),1.0,1.0,1.0,True,paper_comparison.csv,sub-window labelling of heimdall (evaluation code not published),0.0,0.0
+dfr_mcd,"Table 2, GM_Sud",f1 (mean of 20 runs),1.0,1.0,1.0,True,paper_comparison.csv,sub-window labelling of heimdall (evaluation code not published),0.0,0.0
+dfr_mcd,"Table 2, GM_Sud",mcc (mean of 20 runs),1.0,1.0,1.0,True,paper_comparison.csv,sub-window labelling of heimdall (evaluation code not published),0.0,0.0
+dfr_mcd,"Table 2, GM_Rec",precision (mean of 20 runs),0.9833333333333332,1.0,0.95,True,paper_comparison.csv,sub-window labelling of heimdall (evaluation code not published),-1.666666666666683,-5.000000000000004
+dfr_mcd,"Table 2, GM_Rec",f1 (mean of 20 runs),0.9566666666666667,0.79,0.97,True,paper_comparison.csv,sub-window labelling of heimdall (evaluation code not published),21.097046413502106,22.78481012658227
+dfr_mcd,"Table 2, GM_Rec",mcc (mean of 20 runs),0.9609045119753648,0.81,0.971776621132898,True,paper_comparison.csv,sub-window labelling of heimdall (evaluation code not published),18.63018666362527,19.97242236208616
+dfr_mcd,"Table 2, GM_Grad",precision (mean of 20 runs),0.8630952380952381,1.0,0.867857142857143,True,paper_comparison.csv,sub-window labelling of heimdall (evaluation code not published),-13.690476190476186,-13.214285714285701
+dfr_mcd,"Table 2, GM_Grad",f1 (mean of 20 runs),0.7880952380952381,0.79,0.786446886446886,True,paper_comparison.csv,sub-window labelling of heimdall (evaluation code not published),-0.2411091018686031,-0.4497612092549432
+dfr_mcd,"Table 2, GM_Grad",mcc (mean of 20 runs),0.7761329659201778,0.79,0.774766245904455,True,paper_comparison.csv,sub-window labelling of heimdall (evaluation code not published),-1.7553207695977544,-1.9283233032335518
+dfr_mcd,"Table 2, GM_Inc",precision (mean of 20 runs),1.0,0.99,0.908333333333333,True,paper_comparison.csv,sub-window labelling of heimdall (evaluation code not published),1.010101010101011,-8.249158249158283
+dfr_mcd,"Table 2, GM_Inc",f1 (mean of 20 runs),0.3094405594405594,0.44,0.287237762237762,True,paper_comparison.csv,sub-window labelling of heimdall (evaluation code not published),-29.672600127145582,-34.71869040050864
+dfr_mcd,"Table 2, GM_Inc",mcc (mean of 20 runs),0.4060248962250291,0.51,0.369970285864232,True,paper_comparison.csv,sub-window labelling of heimdall (evaluation code not published),-20.3872752499943,-27.45680669328785
+dfr_mcd,"Table 2, GamLog_Sud",precision (mean of 20 runs),1.0,1.0,1.0,True,paper_comparison.csv,sub-window labelling of heimdall (evaluation code not published),0.0,0.0
+dfr_mcd,"Table 2, GamLog_Sud",f1 (mean of 20 runs),1.0,1.0,1.0,True,paper_comparison.csv,sub-window labelling of heimdall (evaluation code not published),0.0,0.0
+dfr_mcd,"Table 2, GamLog_Sud",mcc (mean of 20 runs),1.0,1.0,1.0,True,paper_comparison.csv,sub-window labelling of heimdall (evaluation code not published),0.0,0.0
+dfr_mcd,"Table 2, LogGamWei_Sud",precision (mean of 20 runs),0.9833333333333332,0.98,0.958333333333333,True,paper_comparison.csv,sub-window labelling of heimdall (evaluation code not published),0.34013605442175393,-2.210884353741525
+dfr_mcd,"Table 2, LogGamWei_Sud",f1 (mean of 20 runs),0.9066666666666666,0.94,0.831666666666667,True,paper_comparison.csv,sub-window labelling of heimdall (evaluation code not published),-3.546099290780141,-11.524822695035422
+dfr_mcd,"Table 2, LogGamWei_Sud",mcc (mean of 20 runs),0.9163729693719626,0.95,0.846273244950379,True,paper_comparison.csv,sub-window labelling of heimdall (evaluation code not published),-3.539687434530253,-10.91860579469694
+dfr_mcd,"Table 2, GamGM_SudGrad",precision (mean of 20 runs),0.8464285714285715,0.98,0.850595238095238,True,paper_comparison.csv,sub-window labelling of heimdall (evaluation code not published),-13.629737609329434,-13.204567541302248
+dfr_mcd,"Table 2, GamGM_SudGrad",f1 (mean of 20 runs),0.9164835164835164,0.99,0.91529304029304,True,paper_comparison.csv,sub-window labelling of heimdall (evaluation code not published),-7.425907425907428,-7.546157546157572
+dfr_mcd,"Table 2, GamGM_SudGrad",mcc (mean of 20 runs),0.9138288363659791,0.99,0.912117591542011,True,paper_comparison.csv,sub-window labelling of heimdall (evaluation code not published),-7.694056932729382,-7.866909945251414
+dfr_psi,"Table 6, deciles",total PSI AdResponse (mean of 20 draws),0.0673238876189535,0.06724,0.0672,True,paper_comparison.csv,,0.12475850528480707,-0.05948839976204398
+dfr_psi,"Table 6, deciles",total PSI SalesVolume (mean of 20 draws),0.12517881005780065,0.12452,0.1249,True,paper_comparison.csv,,0.5290797123358889,0.3051718599421711
+dfr_psi,"Table 6, deciles",total PSI Deposits (mean of 20 draws),0.2246931160383093,0.22527,0.226,True,paper_comparison.csv,,-0.2560855691795177,0.3240555777511468
+dfr_psi,"Table 6, deciles",total PSI CBM (mean of 20 draws),0.1772893512064816,0.17107,0.1769,True,paper_comparison.csv,,3.635559248542464,3.407961653124453
+dfr_psi,"Table 6, demi-deciles",total PSI AdResponse (mean of 20 draws),0.11130669992908107,0.11105,0.1111,True,paper_comparison.csv,,0.23115707256287718,0.045024763619998534
+dfr_psi,"Table 6, demi-deciles",total PSI SalesVolume (mean of 20 draws),0.1355159114149236,0.1343,0.135,True,paper_comparison.csv,,0.9053696313653086,0.5212211466865273
+dfr_psi,"Table 6, demi-deciles",total PSI Deposits (mean of 20 draws),0.33907131161231957,0.34083,0.3413,True,paper_comparison.csv,,-0.5160016394332809,0.13789865915558208
+dfr_psi,"Table 6, demi-deciles",total PSI CBM (mean of 20 draws),0.23642680238527744,0.22762,0.2357,True,paper_comparison.csv,,3.869081093611041,3.5497759423600757
+dfr_psi,"Table 6, deciles",total PSI AdResponse (predicted for the paper's draw),0.06759961927189333,0.06724,0.0675,True,paper_comparison.csv,"linear fit of PSI on the share of moved records, evaluated at the paper's share",0.534829375213166,0.38667459845331686
+dfr_psi,"Table 6, deciles",total PSI Deposits (predicted for the paper's draw),0.22544515075052007,0.22527,0.2252,True,paper_comparison.csv,"linear fit of PSI on the share of moved records, evaluated at the paper's share",0.07775147623743754,-0.031073822524076325
+dfr_psi,"Table 6, deciles",total PSI CBM (predicted for the paper's draw),0.17086725423318128,0.17107,0.1713,True,paper_comparison.csv,"linear fit of PSI on the share of moved records, evaluated at the paper's share",-0.11851626048911194,0.1344478868299573
+dfr_psi,"Table 6, demi-deciles",total PSI AdResponse (predicted for the paper's draw),0.111712378787129,0.11105,0.1117,True,paper_comparison.csv,"linear fit of PSI on the share of moved records, evaluated at the paper's share",0.5964689663475966,0.585321927059881
+dfr_psi,"Table 6, demi-deciles",total PSI Deposits (predicted for the paper's draw),0.34002376316728683,0.34083,0.3402,True,paper_comparison.csv,"linear fit of PSI on the share of moved records, evaluated at the paper's share",-0.2365510174319138,-0.18484288354898906
+dfr_psi,"Table 6, demi-deciles",total PSI CBM (predicted for the paper's draw),0.22815912540716035,0.22762,0.2279,True,paper_comparison.csv,"linear fit of PSI on the share of moved records, evaluated at the paper's share",0.23685326735803638,0.1230120376065383
+dfr_onlinebcp,"Section 4, aCGH",number of change points (summary.BayesCP segmentation),3.0,7.0,3.0,True,paper_comparison.csv,paper output produced by the gamma() overflow of the reference code; heimdall column = heimdall numerics='stable',-57.142857142857146,-57.142857142857146
+dfr_onlinebcp,"Section 4, aCGH",number of change points returned by online_bcp(),3.0,7.0,3.0,False,paper_comparison.csv,dalheimdall online_bcp() lacks the final segmentation of summary.BayesCP (porting gap),-57.142857142857146,-57.142857142857146
+dfr_onlinebcp,"Section 4, cnv_H2347",number of change points (summary.BayesCP segmentation),0.0,51.0,0.0,True,paper_comparison.csv,paper output produced by the gamma() overflow of the reference code; heimdall column = heimdall numerics='stable',-100.0,-100.0
+dfr_onlinebcp,"Section 4, cnv_H2347",number of change points returned by online_bcp(),0.0,51.0,0.0,False,paper_comparison.csv,dalheimdall online_bcp() lacks the final segmentation of summary.BayesCP (porting gap),-100.0,-100.0
+dfr_onlinebcp,"Section 4, covid",number of change points (summary.BayesCP segmentation),17.0,17.0,17.0,True,paper_comparison.csv,,0.0,0.0
+dfr_onlinebcp,"Section 4, covid",number of change points returned by online_bcp(),39.0,17.0,17.0,False,paper_comparison.csv,dalheimdall online_bcp() lacks the final segmentation of summary.BayesCP (porting gap),129.41176470588235,0.0
+dfr_onlinebcp,"Section 4, aCGH",posterior probability at 1463,0.7085643092389152,0.7002,,True,paper_comparison.csv,,1.1945600169830304,
+dfr_onlinebcp,"Section 4, aCGH",posterior probability at 1513,0.76348835836226,0.7049,,True,paper_comparison.csv,,8.311584389595698,
+dfr_onlinebcp,"Section 4, aCGH",paper change points reproduced (of 7),2.0,7.0,2.0,True,paper_comparison.csv,"341, 682, 1023, 1517, 1519 are overflow artefacts of the reference code",-71.42857142857143,-71.42857142857143
+dfr_onlinebcp,"Section 4, covid",segments with the paper's begin/end (of 18),18.0,18.0,18.0,True,paper_comparison.csv,,0.0,0.0
+dfr_onlinebcp,"Section 4, covid",segment 1 mean,1.1810498317551719,1.181,,True,paper_comparison.csv,,0.004219454290585449,
+dfr_onlinebcp,"Section 4, covid",segment 1 SD,0.9849781430908104,0.985,,True,paper_comparison.csv,,-0.002218975552237944,
+dfr_onlinebcp,"Section 4, covid",segment 2 mean,0.9693677108261248,0.9694,,True,paper_comparison.csv,,-0.003330841125975932,
+dfr_onlinebcp,"Section 4, covid",segment 2 SD,0.5423631638576203,0.5424,,True,paper_comparison.csv,,-0.006791324185048612,
+dfr_onlinebcp,"Section 4, covid",segment 3 mean,0.9755523587172666,0.9756,,True,paper_comparison.csv,,-0.00488328031297452,
+dfr_onlinebcp,"Section 4, covid",segment 3 SD,0.44503302657690774,0.445,,True,paper_comparison.csv,,0.0074217026758955865,
+dfr_onlinebcp,"Section 4, covid",segment 4 mean,0.7991162704491487,0.7991,,True,paper_comparison.csv,,0.0020360967524274327,
+dfr_onlinebcp,"Section 4, covid",segment 4 SD,0.3234498097930563,0.3234,,True,paper_comparison.csv,,0.015401914983394887,
+dfr_onlinebcp,"Section 4, covid",segment 5 mean,0.7524303117608102,0.7524,,True,paper_comparison.csv,,0.004028676343733814,
+dfr_onlinebcp,"Section 4, covid",segment 5 SD,0.2801157521300315,0.2801,,True,paper_comparison.csv,,0.005623752242579644,
+dfr_onlinebcp,"Section 4, covid",segment 6 mean,0.844555201957407,0.8446,,True,paper_comparison.csv,,-0.005304054297069945,
+dfr_onlinebcp,"Section 4, covid",segment 6 SD,0.46436553252322477,0.4644,,True,paper_comparison.csv,,-0.007421937290097522,
+dfr_onlinebcp,"Section 4, covid",segment 7 mean,1.5039055354906599,1.5039,,True,paper_comparison.csv,,0.00036807571380058796,
+dfr_onlinebcp,"Section 4, covid",segment 7 SD,1.6209338844816037,1.6209,,True,paper_comparison.csv,,0.002090473292842581,
+dfr_onlinebcp,"Section 4, covid",segment 8 mean,1.2398221697530574,1.2398,,True,paper_comparison.csv,,0.0017881717258715134,
+dfr_onlinebcp,"Section 4, covid",segment 8 SD,0.8929172605768276,0.8929,,True,paper_comparison.csv,,0.0019330918162845361,
+dfr_onlinebcp,"Section 4, covid",segment 9 mean,1.0767379682190192,1.0767,,True,paper_comparison.csv,,0.003526350795880609,
+dfr_onlinebcp,"Section 4, covid",segment 9 SD,0.656712033992949,0.6567,,True,paper_comparison.csv,,0.0018324947386969984,
+dfr_onlinebcp,"Section 4, covid",segment 10 mean,5.942987957319178,5.943,,True,paper_comparison.csv,,-0.00020263639275525263,
+dfr_onlinebcp,"Section 4, covid",segment 10 SD,1.75343249624243,1.7534,,True,paper_comparison.csv,,0.0018533273884936091,
+dfr_onlinebcp,"Section 4, covid",segment 11 mean,0.6123724356957945,0.6124,,True,paper_comparison.csv,,-0.004501029426124279,
+dfr_onlinebcp,"Section 4, covid",segment 11 SD,0.0,0.0,,True,paper_comparison.csv,,,
+dfr_onlinebcp,"Section 4, covid",segment 12 mean,10.565549341015814,10.5655,,True,paper_comparison.csv,,0.0004670012381198544,
+dfr_onlinebcp,"Section 4, covid",segment 12 SD,8.638069847126754,8.6381,,True,paper_comparison.csv,,-0.00034906835120420484,
+dfr_onlinebcp,"Section 4, covid",segment 13 mean,12.144806685496704,12.1448,,True,paper_comparison.csv,,5.504822396248172e-05,
+dfr_onlinebcp,"Section 4, covid",segment 13 SD,8.402281726703363,8.4023,,True,paper_comparison.csv,,-0.00021747969767345197,
+dfr_onlinebcp,"Section 4, covid",segment 14 mean,57.32307937189005,57.3231,,True,paper_comparison.csv,,-3.598568455603991e-05,
+dfr_onlinebcp,"Section 4, covid",segment 14 SD,10.935542743671071,10.9355,,True,paper_comparison.csv,,0.0003908707518808651,
+dfr_onlinebcp,"Section 4, covid",segment 15 mean,0.6123724356957945,0.6124,,True,paper_comparison.csv,,-0.004501029426124279,
+dfr_onlinebcp,"Section 4, covid",segment 15 SD,0.0,0.0,,True,paper_comparison.csv,,,
+dfr_onlinebcp,"Section 4, covid",segment 16 mean,79.97483465716788,79.9748,,True,paper_comparison.csv,,4.333511040142626e-05,
+dfr_onlinebcp,"Section 4, covid",segment 16 SD,72.69285402945964,72.6929,,True,paper_comparison.csv,,-6.323938150178479e-05,
+dfr_onlinebcp,"Section 4, covid",segment 17 mean,157.4993667946645,157.4994,,True,paper_comparison.csv,,-2.108283302178976e-05,
+dfr_onlinebcp,"Section 4, covid",segment 17 SD,17.931894043595666,17.9319,,True,paper_comparison.csv,,-3.321680543232024e-05,
+dfr_onlinebcp,"Section 4, covid",segment 18 mean,232.25854317222695,232.2585,,True,paper_comparison.csv,,1.8588007307587263e-05,
+dfr_onlinebcp,"Section 4, covid",segment 18 SD,22.324124295778457,22.3241,,True,paper_comparison.csv,,0.00010883206246053284,
+dfr_qts,"Table 1, Toy",recall,0.829,0.8443,0.829,True,paper_comparison.csv,delay range 1000 samples,-1.812152078645042,-1.812152078645042
+dfr_qts,"Table 1, Toy",precision,0.9995980707395499,0.9978,0.9996,True,paper_comparison.csv,delay range 1000 samples,0.18020352170273107,0.1803968731208683
+dfr_qts,"Table 1, Toy",f1,0.9063411078717202,0.9147,0.9063,True,paper_comparison.csv,delay range 1000 samples,-0.913839742897101,-0.9183338799606389
+dfr_qts,"Table 1, Toy",detections,4.0,4.0,4.0,True,paper_comparison.csv,delay range 1000 samples,0.0,0.0
+dfr_qts,"Table 1, RBF",recall,0.331,0.331,0.331,True,paper_comparison.csv,delay range 1000 samples,0.0,0.0
+dfr_qts,"Table 1, RBF",precision,1.0,1.0,1.0,True,paper_comparison.csv,delay range 1000 samples,0.0,0.0
+dfr_qts,"Table 1, RBF",f1,0.49737039819684453,0.4974,0.4974,True,paper_comparison.csv,delay range 1000 samples,-0.005951307429729952,0.0
+dfr_qts,"Table 1, RBF",detections,1.0,1.0,1.0,True,paper_comparison.csv,delay range 1000 samples,0.0,0.0
+dfr_qts,"Table 2, Electricity, n_train=500",accuracy QTS,0.6515096739639821,0.7318,0.652,False,paper_comparison.csv,random forest retrained at the QTS detections; n_train not given in the paper,-10.971621486200865,-10.904618748291881
+dfr_qts,"Table 2, Electricity, n_train=500",accuracy BL1,0.6308808105152753,0.6612,0.631,False,paper_comparison.csv,random forest retrained at the QTS detections; n_train not given in the paper,-4.585479353406635,-4.56745311554749
+dfr_qts,"Table 2, Electricity, n_train=500",accuracy BL2,0.6875053000379371,0.7034,0.688,False,paper_comparison.csv,random forest retrained at the QTS detections; n_train not given in the paper,-2.259695758041362,-2.1893659368780325
+dfr_qts,"Table 2, Electricity, n_train=1000",accuracy QTS,0.7063483108031866,0.7318,0.706,False,paper_comparison.csv,random forest retrained at the QTS detections; n_train not given in the paper,-3.477956982346734,-3.5255534298988858
+dfr_qts,"Table 2, Electricity, n_train=1000",accuracy BL1,0.6811672045316062,0.6612,0.681,False,paper_comparison.csv,random forest retrained at the QTS detections; n_train not given in the paper,3.0198433955847195,2.9945553539020024
+dfr_qts,"Table 2, Electricity, n_train=1000",accuracy BL2,0.7299225925842342,0.7034,0.73,False,paper_comparison.csv,random forest retrained at the QTS detections; n_train not given in the paper,3.770627322182851,3.7816320727893027
+dfr_qts,"Table 2, Electricity, n_train=2000",accuracy QTS,0.7252337743298469,0.7318,0.725,True,paper_comparison.csv,random forest retrained at the QTS detections; n_train not given in the paper,-0.8972705206549714,-0.9292156326865302
+dfr_qts,"Table 2, Electricity, n_train=2000",accuracy BL1,0.6844450601463832,0.6612,0.684,False,paper_comparison.csv,random forest retrained at the QTS detections; n_train not given in the paper,3.5155868339962444,3.448275862068972
+dfr_qts,"Table 2, Electricity, n_train=2000",accuracy BL2,0.7422410011313522,0.7034,0.742,False,paper_comparison.csv,random forest retrained at the QTS detections; n_train not given in the paper,5.521893820209288,5.487631504122827
+dfr_qts,"Table 2, Weather, n_train=500",accuracy QTS,0.7512941043212324,0.7409,0.751,False,paper_comparison.csv,random forest retrained at the QTS detections; n_train not given in the paper,1.4029024593376225,1.3632069105142393
+dfr_qts,"Table 2, Weather, n_train=500",accuracy BL1,0.757727813331823,0.7409,0.758,False,paper_comparison.csv,random forest retrained at the QTS detections; n_train not given in the paper,2.271266477503447,2.3080037791874752
+dfr_qts,"Table 2, Weather, n_train=500",accuracy BL2,0.762655037662117,0.7358,0.763,False,paper_comparison.csv,random forest retrained at the QTS detections; n_train not given in the paper,3.649774077482596,3.6966567001902693
+dfr_qts,"Table 2, Weather, n_train=1000",accuracy QTS,0.7651454216937692,0.7409,0.765,False,paper_comparison.csv,random forest retrained at the QTS detections; n_train not given in the paper,3.272428356562181,3.2528006478607114
+dfr_qts,"Table 2, Weather, n_train=1000",accuracy BL1,0.7686425365739931,0.7409,0.769,False,paper_comparison.csv,random forest retrained at the QTS detections; n_train not given in the paper,3.744437383451621,3.7926845728168463
+dfr_qts,"Table 2, Weather, n_train=1000",accuracy BL2,0.7733986128110976,0.7358,0.773,False,paper_comparison.csv,random forest retrained at the QTS detections; n_train not given in the paper,5.109895734044245,5.055721663495516
+dfr_qts,"Table 2, Weather, n_train=2000",accuracy QTS,0.7782880485238597,0.7409,0.778,True,paper_comparison.csv,random forest retrained at the QTS detections; n_train not given in the paper,5.046301595877944,5.00742340396815
+dfr_qts,"Table 2, Weather, n_train=2000",accuracy BL1,0.7707123847248871,0.7409,0.771,False,paper_comparison.csv,random forest retrained at the QTS detections; n_train not given in the paper,4.023806819393592,4.062626535294914
+dfr_qts,"Table 2, Weather, n_train=2000",accuracy BL2,0.7754657424026737,0.7358,0.775,False,paper_comparison.csv,random forest retrained at the QTS detections; n_train not given in the paper,5.390832074296512,5.3275346561565655
+dfr_cosine,"Section 6.2 code, notebook",violations at threshold 0.5,3.0,3.0,3.0,True,paper_comparison.csv,the article prints no numbers for this use case; target = its published code (evaluation.py),0.0,0.0
+dfr_cosine,"Section 6.2 code, notebook",mean cosine score,0.6011282124052615,0.60112812263625,,True,paper_comparison.csv,the article prints no numbers for this use case; target = its published code (evaluation.py),1.4933424018301676e-05,
+dfr_cosine,"Section 6.2 code, in_domain_dev",violations at threshold 0.5,11.0,11.0,11.0,True,paper_comparison.csv,the article prints no numbers for this use case; target = its published code (evaluation.py),0.0,0.0
+dfr_cosine,"Section 6.2 code, in_domain_dev",mean cosine score,0.6453023798190506,0.6453023714064647,,True,paper_comparison.csv,the article prints no numbers for this use case; target = its published code (evaluation.py),1.3036657267853767e-06,
+dfr_cosine,"Section 6.2 code, out_of_domain_dev",violations at threshold 0.5,7.0,7.0,7.0,True,paper_comparison.csv,the article prints no numbers for this use case; target = its published code (evaluation.py),0.0,0.0
+dfr_cosine,"Section 6.2 code, out_of_domain_dev",mean cosine score,0.6563289561259545,0.656328949239827,,True,paper_comparison.csv,the article prints no numbers for this use case; target = its published code (evaluation.py),1.0491884542096458e-06,
+dfr_wwaggr,"HAR, reference-trained bce members, raw",F1 max (mean of 3 ensembles),0.9862792786870878,0.9862792786870881,0.9862792786870881,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),-3.3770040046964976e-14,0.0
+dfr_wwaggr,"HAR, reference-trained bce members, raw",F1 mean (mean of 3 ensembles),0.9916443079492748,0.9916443079492746,0.9916443079492746,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),2.2391557451100652e-14,0.0
+dfr_wwaggr,"HAR, reference-trained bce members, raw",F1 median (mean of 3 ensembles),0.9930947632778774,0.9930947632778774,0.9930947632778774,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),0.0,0.0
+dfr_wwaggr,"HAR, reference-trained bce members, raw",F1 min (mean of 3 ensembles),0.9887249382651583,0.9887249382651584,0.9887249382651584,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),-1.1228836066107342e-14,0.0
+dfr_wwaggr,"HAR, reference-trained bce members, raw",F1 wwaggr_prev (mean of 3 ensembles),0.9740650095412599,0.9740650095412601,0.9740650095412601,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),-2.279566586932469e-14,0.0
+dfr_wwaggr,"HAR, reference-trained bce members, raw",F1 wwaggr_start (mean of 3 ensembles),0.973015500119263,0.973015500119263,0.973015500119263,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),0.0,0.0
+dfr_wwaggr,"HAR, reference-trained bce members, calibrated",F1 max (mean of 3 ensembles),0.9877456504598583,0.9877456504598583,0.9877456504598583,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),0.0,0.0
+dfr_wwaggr,"HAR, reference-trained bce members, calibrated",F1 mean (mean of 3 ensembles),0.9919350252306423,0.9919350252306423,0.9919350252306423,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),0.0,0.0
+dfr_wwaggr,"HAR, reference-trained bce members, calibrated",F1 median (mean of 3 ensembles),0.9929504053616259,0.9929504053616257,0.9929504053616257,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),2.2362104262817053e-14,0.0
+dfr_wwaggr,"HAR, reference-trained bce members, calibrated",F1 min (mean of 3 ensembles),0.9885788213839342,0.9885788213839343,0.9885788213839343,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),-1.1230495744091803e-14,0.0
+dfr_wwaggr,"HAR, reference-trained bce members, calibrated",F1 wwaggr_prev (mean of 3 ensembles),0.9749658757076206,0.9749658757076206,0.9749658757076206,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),0.0,0.0
+dfr_wwaggr,"HAR, reference-trained bce members, calibrated",F1 wwaggr_start (mean of 3 ensembles),0.9745134891720394,0.9745134891720397,0.9745134891720397,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),-3.417776265678223e-14,0.0
+dfr_wwaggr,"HAR, reference-trained bce_boot members, raw",F1 max (mean of 3 ensembles),0.9845111508986978,0.9845111508986978,0.9845111508986978,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),0.0,0.0
+dfr_wwaggr,"HAR, reference-trained bce_boot members, raw",F1 mean (mean of 3 ensembles),0.9920760278824372,0.9920760278824371,0.9920760278824371,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),1.1190906678744182e-14,0.0
+dfr_wwaggr,"HAR, reference-trained bce_boot members, raw",F1 median (mean of 3 ensembles),0.9928057965094422,0.9928057965094425,0.9928057965094425,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),-2.2365361453942668e-14,0.0
+dfr_wwaggr,"HAR, reference-trained bce_boot members, raw",F1 min (mean of 3 ensembles),0.9875505815391575,0.9875505815391573,0.9875505815391573,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),2.2484377922086922e-14,0.0
+dfr_wwaggr,"HAR, reference-trained bce_boot members, raw",F1 wwaggr_prev (mean of 3 ensembles),0.9739150193542425,0.9739150193542426,0.9739150193542426,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),-1.1399588286063124e-14,0.0
+dfr_wwaggr,"HAR, reference-trained bce_boot members, raw",F1 wwaggr_start (mean of 3 ensembles),0.9730189676375293,0.9730189676375289,0.9730189676375289,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),3.423025844976352e-14,0.0
+dfr_wwaggr,"HAR, reference-trained bce_boot members, calibrated",F1 max (mean of 3 ensembles),0.9858271596521927,0.9858271596521927,0.9858271596521927,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),0.0,0.0
+dfr_wwaggr,"HAR, reference-trained bce_boot members, calibrated",F1 mean (mean of 3 ensembles),0.9919330330108339,0.9919330330108337,0.9919330330108337,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),2.2385039870187103e-14,0.0
+dfr_wwaggr,"HAR, reference-trained bce_boot members, calibrated",F1 median (mean of 3 ensembles),0.992948541673852,0.992948541673852,0.992948541673852,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),0.0,0.0
+dfr_wwaggr,"HAR, reference-trained bce_boot members, calibrated",F1 min (mean of 3 ensembles),0.9884247860014902,0.98842478600149,0.98842478600149,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),2.2464491792367558e-14,0.0
+dfr_wwaggr,"HAR, reference-trained bce_boot members, calibrated",F1 wwaggr_prev (mean of 3 ensembles),0.9746742757468304,0.9746742757468306,0.9746742757468306,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),-2.2781416361367774e-14,0.0
+dfr_wwaggr,"HAR, reference-trained bce_boot members, calibrated",F1 wwaggr_start (mean of 3 ensembles),0.9742160558804117,0.9742160558804119,0.9742160558804119,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),-2.2792131538457008e-14,0.0
+dfr_wwaggr,"HAR, reference-trained indid members, raw",F1 max (mean of 3 ensembles),0.9862198122632551,0.9862198122632551,0.9862198122632551,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),0.0,0.0
+dfr_wwaggr,"HAR, reference-trained indid members, raw",F1 mean (mean of 3 ensembles),0.9878330943815933,0.9878330943815934,0.9878330943815934,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),-1.1238973779474174e-14,0.0
+dfr_wwaggr,"HAR, reference-trained indid members, raw",F1 median (mean of 3 ensembles),0.9898843508694894,0.9898843508694893,0.9898843508694893,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),1.1215684172095102e-14,0.0
+dfr_wwaggr,"HAR, reference-trained indid members, raw",F1 min (mean of 3 ensembles),0.9856271545948626,0.9856271545948627,0.9856271545948627,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),-1.1264127813945105e-14,0.0
+dfr_wwaggr,"HAR, reference-trained indid members, raw",F1 wwaggr_prev (mean of 3 ensembles),0.9756740474418574,0.9756740474418577,0.9756740474418577,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),-3.413710841861816e-14,0.0
+dfr_wwaggr,"HAR, reference-trained indid members, raw",F1 wwaggr_start (mean of 3 ensembles),0.9756740474418574,0.9756740474418577,0.9756740474418577,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),-3.413710841861816e-14,0.0
+dfr_wwaggr,"HAR, reference-trained indid members, calibrated",F1 max (mean of 3 ensembles),0.9801572682275786,0.9801572682275786,0.9801572682275786,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),0.0,0.0
+dfr_wwaggr,"HAR, reference-trained indid members, calibrated",F1 mean (mean of 3 ensembles),0.9876879968235541,0.9876879968235542,0.9876879968235542,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),-1.12406248551737e-14,0.0
+dfr_wwaggr,"HAR, reference-trained indid members, calibrated",F1 median (mean of 3 ensembles),0.9885647065957449,0.9885647065957451,0.9885647065957451,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),-2.246131218761305e-14,0.0
+dfr_wwaggr,"HAR, reference-trained indid members, calibrated",F1 min (mean of 3 ensembles),0.9866595623498674,0.9866595623498674,0.9866595623498674,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),0.0,0.0
+dfr_wwaggr,"HAR, reference-trained indid members, calibrated",F1 wwaggr_prev (mean of 3 ensembles),0.9717213432941322,0.9717213432941323,0.9717213432941323,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),-1.142532303408613e-14,0.0
+dfr_wwaggr,"HAR, reference-trained indid members, calibrated",F1 wwaggr_start (mean of 3 ensembles),0.9748314572113199,0.97483145721132,0.97483145721132,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),-1.138887154709952e-14,0.0
+dfr_wwaggr,"HAR, reference-trained ts2vec members, raw",F1 max (mean of 3 ensembles),0.9335926218611927,0.9335926218611927,0.9335926218611927,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),0.0,0.0
+dfr_wwaggr,"HAR, reference-trained ts2vec members, raw",F1 mean (mean of 3 ensembles),0.9361572842754912,0.9361572842754914,0.9361572842754914,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),-2.371872853575834e-14,0.0
+dfr_wwaggr,"HAR, reference-trained ts2vec members, raw",F1 median (mean of 3 ensembles),0.9352162354767756,0.9352162354767758,0.9352162354767758,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),-2.374259518835581e-14,0.0
+dfr_wwaggr,"HAR, reference-trained ts2vec members, raw",F1 min (mean of 3 ensembles),0.9367689932894802,0.9367689932894799,0.9367689932894799,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),2.370324023485427e-14,0.0
+dfr_wwaggr,"HAR, reference-trained ts2vec members, raw",F1 wwaggr_prev (mean of 3 ensembles),0.9255722298014248,0.925572229801425,0.925572229801425,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),-1.199499065419613e-14,0.0
+dfr_wwaggr,"HAR, reference-trained ts2vec members, raw",F1 wwaggr_start (mean of 3 ensembles),0.9223744292237442,0.922374429223744,0.922374429223744,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),2.4073152712169242e-14,0.0
+dfr_wwaggr,"HAR, reference-trained ts2vec members, calibrated",F1 max (mean of 3 ensembles),0.9350565366810853,0.9350565366810853,0.9350565366810853,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),0.0,0.0
+dfr_wwaggr,"HAR, reference-trained ts2vec members, calibrated",F1 mean (mean of 3 ensembles),0.9361572842754912,0.9361572842754914,0.9361572842754914,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),-2.371872853575834e-14,0.0
+dfr_wwaggr,"HAR, reference-trained ts2vec members, calibrated",F1 median (mean of 3 ensembles),0.9356765077746494,0.9356765077746497,0.9356765077746497,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),-3.559637381296352e-14,0.0
+dfr_wwaggr,"HAR, reference-trained ts2vec members, calibrated",F1 min (mean of 3 ensembles),0.9359540055414856,0.9359540055414857,0.9359540055414857,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),-1.1861939989058004e-14,0.0
+dfr_wwaggr,"HAR, reference-trained ts2vec members, calibrated",F1 wwaggr_prev (mean of 3 ensembles),0.9047178130511465,0.9047178130511463,0.9047178130511463,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),2.4542968174373558e-14,0.0
+dfr_wwaggr,"HAR, reference-trained ts2vec members, calibrated",F1 wwaggr_start (mean of 3 ensembles),0.8982604689075538,0.8982604689075536,0.8982604689075536,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),2.471940073184758e-14,0.0
+dfr_wwaggr,"HAR, reference-trained tscp members, raw",F1 max (mean of 3 ensembles),0.9289472048462858,0.928947204846286,0.928947204846286,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),-2.3902822869441034e-14,0.0
+dfr_wwaggr,"HAR, reference-trained tscp members, raw",F1 mean (mean of 3 ensembles),0.929540100550462,0.929540100550462,0.929540100550462,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),0.0,0.0
+dfr_wwaggr,"HAR, reference-trained tscp members, raw",F1 median (mean of 3 ensembles),0.9285275980631408,0.928527598063141,0.928527598063141,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),-2.3913624687968833e-14,0.0
+dfr_wwaggr,"HAR, reference-trained tscp members, raw",F1 min (mean of 3 ensembles),0.9243978222990696,0.9243978222990696,0.9243978222990696,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),0.0,0.0
+dfr_wwaggr,"HAR, reference-trained tscp members, raw",F1 wwaggr_prev (mean of 3 ensembles),0.9119603157653912,0.9119603157653909,0.9119603157653909,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),2.434805562111258e-14,0.0
+dfr_wwaggr,"HAR, reference-trained tscp members, raw",F1 wwaggr_start (mean of 3 ensembles),0.9102611726345015,0.9102611726345012,0.9102611726345012,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),2.4393505029153788e-14,0.0
+dfr_wwaggr,"HAR, reference-trained tscp members, calibrated",F1 max (mean of 3 ensembles),0.9287629018836457,0.928762901883646,0.928762901883646,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),-2.3907566126370615e-14,0.0
+dfr_wwaggr,"HAR, reference-trained tscp members, calibrated",F1 mean (mean of 3 ensembles),0.9281807841428588,0.928180784142859,0.928180784142859,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),-2.392255999245679e-14,0.0
+dfr_wwaggr,"HAR, reference-trained tscp members, calibrated",F1 median (mean of 3 ensembles),0.9285280500875134,0.9285280500875133,0.9285280500875133,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),1.1956806523190319e-14,0.0
+dfr_wwaggr,"HAR, reference-trained tscp members, calibrated",F1 min (mean of 3 ensembles),0.924912196179926,0.9249121961799264,0.9249121961799264,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),-3.6010651471910565e-14,0.0
+dfr_wwaggr,"HAR, reference-trained tscp members, calibrated",F1 wwaggr_prev (mean of 3 ensembles),0.9023326234616206,0.9023326234616208,0.9023326234616208,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),-2.4607844064553607e-14,0.0
+dfr_wwaggr,"HAR, reference-trained tscp members, calibrated",F1 wwaggr_start (mean of 3 ensembles),0.903264563328416,0.903264563328416,0.903264563328416,True,paper_comparison.csv,no article value reproducible (paper data unavailable); target = the article's published code (heimdall's evaluation of the same members),0.0,0.0
+dfr_indid,"Table 2, synthetic_1D, bce","time_to_fa (mean of 5 seeds), early stopping",94.41533333333334,94.49,94.4866666666667,True,paper_comparison.csv,dalheimdall internals with heimdall's early stopping (indid() has none),-0.07902070765865006,-0.003527710163299693
+dfr_indid,"Table 2, synthetic_1D, bce","delay (mean of 5 seeds), early stopping",0.7593333333333334,0.5,0.539333333333333,True,paper_comparison.csv,dalheimdall internals with heimdall's early stopping (indid() has none),51.86666666666668,7.8666666666666
+dfr_indid,"Table 2, synthetic_1D, bce","auc (mean of 5 seeds), early stopping",636.1799277777778,606.0,625.04478,True,paper_comparison.csv,dalheimdall internals with heimdall's early stopping (indid() has none),4.980186101943537,3.142702970297021
+dfr_indid,"Table 2, synthetic_1D, bce","f1 (mean of 5 seeds), early stopping",0.9865650856066193,0.9904,0.990415335463259,True,paper_comparison.csv,dalheimdall internals with heimdall's early stopping (indid() has none),-0.3872086423041886,0.0015484110721978438
+dfr_indid,"Table 2, synthetic_1D, bce","cover (mean of 5 seeds), early stopping",0.9908146844131822,0.9941,0.99353678003832,True,paper_comparison.csv,dalheimdall internals with heimdall's early stopping (indid() has none),-0.3304813989354966,-0.05665626815008164
+dfr_indid,"Table 2, synthetic_1D, bce","time_to_fa (mean of 5 seeds), indid() 200 epochs",94.41533333333334,94.49,94.4866666666667,False,paper_comparison.csv,dalheimdall indid() as shipped: no early stopping,-0.07902070765865006,-0.003527710163299693
+dfr_indid,"Table 2, synthetic_1D, bce","delay (mean of 5 seeds), indid() 200 epochs",0.7486666666666666,0.5,0.539333333333333,False,paper_comparison.csv,dalheimdall indid() as shipped: no early stopping,49.73333333333332,7.8666666666666
+dfr_indid,"Table 2, synthetic_1D, bce","auc (mean of 5 seeds), indid() 200 epochs",633.7365711111112,606.0,625.04478,False,paper_comparison.csv,dalheimdall indid() as shipped: no early stopping,4.576991932526597,3.142702970297021
+dfr_indid,"Table 2, synthetic_1D, bce","f1 (mean of 5 seeds), indid() 200 epochs",0.9865650856066193,0.9904,0.990415335463259,False,paper_comparison.csv,dalheimdall indid() as shipped: no early stopping,-0.3872086423041886,0.0015484110721978438
+dfr_indid,"Table 2, synthetic_1D, bce","cover (mean of 5 seeds), indid() 200 epochs",0.9909124186336463,0.9941,0.99353678003832,False,paper_comparison.csv,dalheimdall indid() as shipped: no early stopping,-0.3206499714670219,-0.05665626815008164
+dfr_indid,"Table 2, synthetic_1D, indid","time_to_fa (mean of 5 seeds), early stopping",94.736,94.41,94.708,True,paper_comparison.csv,dalheimdall internals with heimdall's early stopping (indid() has none),0.345302404406321,0.31564452918123276
+dfr_indid,"Table 2, synthetic_1D, indid","delay (mean of 5 seeds), early stopping",0.7366666666666667,0.54,0.938,True,paper_comparison.csv,dalheimdall internals with heimdall's early stopping (indid() has none),36.419753086419746,73.70370370370368
+dfr_indid,"Table 2, synthetic_1D, indid","auc (mean of 5 seeds), early stopping",611.2708044444445,598.7,614.380416666667,True,paper_comparison.csv,dalheimdall internals with heimdall's early stopping (indid() has none),2.099683388081582,2.6190774455765706
+dfr_indid,"Table 2, synthetic_1D, indid","f1 (mean of 5 seeds), early stopping",0.9871711634539985,0.9898,0.983947299764976,True,paper_comparison.csv,dalheimdall internals with heimdall's early stopping (indid() has none),-0.2655927001415988,-0.5913012967290406
+dfr_indid,"Table 2, synthetic_1D, indid","cover (mean of 5 seeds), early stopping",0.9929182841061424,0.9938,0.991458011585727,True,paper_comparison.csv,dalheimdall internals with heimdall's early stopping (indid() has none),-0.08872166370071037,-0.23565993301197644
+dfr_indid,"Table 2, synthetic_1D, indid","time_to_fa (mean of 5 seeds), indid() 200 epochs",94.736,94.41,94.708,False,paper_comparison.csv,dalheimdall indid() as shipped: no early stopping,0.345302404406321,0.31564452918123276
+dfr_indid,"Table 2, synthetic_1D, indid","delay (mean of 5 seeds), indid() 200 epochs",0.7366666666666667,0.54,0.938,False,paper_comparison.csv,dalheimdall indid() as shipped: no early stopping,36.419753086419746,73.70370370370368
+dfr_indid,"Table 2, synthetic_1D, indid","auc (mean of 5 seeds), indid() 200 epochs",611.2708044444445,598.7,614.380416666667,False,paper_comparison.csv,dalheimdall indid() as shipped: no early stopping,2.099683388081582,2.6190774455765706
+dfr_indid,"Table 2, synthetic_1D, indid","f1 (mean of 5 seeds), indid() 200 epochs",0.9871711634539985,0.9898,0.983947299764976,False,paper_comparison.csv,dalheimdall indid() as shipped: no early stopping,-0.2655927001415988,-0.5913012967290406
+dfr_indid,"Table 2, synthetic_1D, indid","cover (mean of 5 seeds), indid() 200 epochs",0.9929182841061424,0.9938,0.991458011585727,False,paper_comparison.csv,dalheimdall indid() as shipped: no early stopping,-0.08872166370071037,-0.23565993301197644
+dfr_indid,"Table 2, synthetic_1D, combined","time_to_fa (mean of 5 seeds), early stopping",95.148,94.59,94.4553333333333,True,paper_comparison.csv,dalheimdall internals with heimdall's early stopping (indid() has none),0.5899143672692596,-0.14236881981890617
+dfr_indid,"Table 2, synthetic_1D, combined","delay (mean of 5 seeds), early stopping",1.176,0.61,0.741333333333333,True,paper_comparison.csv,dalheimdall internals with heimdall's early stopping (indid() has none),92.78688524590163,21.530054644808686
+dfr_indid,"Table 2, synthetic_1D, combined","auc (mean of 5 seeds), early stopping",615.7594855555557,605.3,617.356126666667,True,paper_comparison.csv,dalheimdall internals with heimdall's early stopping (indid() has none),1.7279837362556942,1.9917605595022418
+dfr_indid,"Table 2, synthetic_1D, combined","f1 (mean of 5 seeds), early stopping",0.9819435405955558,0.9891,0.985282916293832,True,paper_comparison.csv,dalheimdall internals with heimdall's early stopping (indid() has none),-0.7235324440849463,-0.38591484239894414
+dfr_indid,"Table 2, synthetic_1D, combined","cover (mean of 5 seeds), early stopping",0.9903960941532153,0.9936,0.992404551482145,True,paper_comparison.csv,dalheimdall internals with heimdall's early stopping (indid() has none),-0.32245429214822463,-0.12031486693387927
+dfr_indid,"Table 2, synthetic_1D, combined","time_to_fa (mean of 5 seeds), indid() 200 epochs",95.148,94.59,94.4553333333333,False,paper_comparison.csv,dalheimdall indid() as shipped: no early stopping,0.5899143672692596,-0.14236881981890617
+dfr_indid,"Table 2, synthetic_1D, combined","delay (mean of 5 seeds), indid() 200 epochs",1.176,0.61,0.741333333333333,False,paper_comparison.csv,dalheimdall indid() as shipped: no early stopping,92.78688524590163,21.530054644808686
+dfr_indid,"Table 2, synthetic_1D, combined","auc (mean of 5 seeds), indid() 200 epochs",615.7594855555557,605.3,617.356126666667,False,paper_comparison.csv,dalheimdall indid() as shipped: no early stopping,1.7279837362556942,1.9917605595022418
+dfr_indid,"Table 2, synthetic_1D, combined","f1 (mean of 5 seeds), indid() 200 epochs",0.9819435405955558,0.9891,0.985282916293832,False,paper_comparison.csv,dalheimdall indid() as shipped: no early stopping,-0.7235324440849463,-0.38591484239894414
+dfr_indid,"Table 2, synthetic_1D, combined","cover (mean of 5 seeds), indid() 200 epochs",0.9903960941532153,0.9936,0.992404551482145,False,paper_comparison.csv,dalheimdall indid() as shipped: no early stopping,-0.32245429214822463,-0.12031486693387927
+dfr_indid,"Table 2, synthetic_100D, bce","time_to_fa (mean of 5 seeds), early stopping",94.25800000000001,94.2,94.2786666666667,True,paper_comparison.csv,dalheimdall internals with heimdall's early stopping (indid() has none),0.061571125265400144,0.08351026185423753
+dfr_indid,"Table 2, synthetic_100D, bce","delay (mean of 5 seeds), early stopping",0.19266666666666668,0.03,0.253333333333333,True,paper_comparison.csv,dalheimdall internals with heimdall's early stopping (indid() has none),542.2222222222223,744.4444444444434
+dfr_indid,"Table 2, synthetic_100D, bce","auc (mean of 5 seeds), early stopping",593.4247511111112,573.39,602.936882222222,True,paper_comparison.csv,dalheimdall internals with heimdall's early stopping (indid() has none),3.4940879874276107,5.153016659206134
+dfr_indid,"Table 2, synthetic_100D, bce","f1 (mean of 5 seeds), early stopping",0.9917014305773183,0.9968,0.991058383020289,True,paper_comparison.csv,dalheimdall internals with heimdall's early stopping (indid() has none),-0.5114937221791452,-0.5760049136949221
+dfr_indid,"Table 2, synthetic_100D, bce","cover (mean of 5 seeds), early stopping",0.9970632435383436,0.9996,0.99622605913968,True,paper_comparison.csv,dalheimdall internals with heimdall's early stopping (indid() has none),-0.2537771570284522,-0.33752909767107414
+dfr_indid,"Table 2, synthetic_100D, bce","time_to_fa (mean of 5 seeds), indid() 200 epochs",94.25800000000001,94.2,94.2786666666667,False,paper_comparison.csv,dalheimdall indid() as shipped: no early stopping,0.061571125265400144,0.08351026185423753
+dfr_indid,"Table 2, synthetic_100D, bce","delay (mean of 5 seeds), indid() 200 epochs",0.19266666666666668,0.03,0.253333333333333,False,paper_comparison.csv,dalheimdall indid() as shipped: no early stopping,542.2222222222223,744.4444444444434
+dfr_indid,"Table 2, synthetic_100D, bce","auc (mean of 5 seeds), indid() 200 epochs",593.4247511111112,573.39,602.936882222222,False,paper_comparison.csv,dalheimdall indid() as shipped: no early stopping,3.4940879874276107,5.153016659206134
+dfr_indid,"Table 2, synthetic_100D, bce","f1 (mean of 5 seeds), indid() 200 epochs",0.9917014305773183,0.9968,0.991058383020289,False,paper_comparison.csv,dalheimdall indid() as shipped: no early stopping,-0.5114937221791452,-0.5760049136949221
+dfr_indid,"Table 2, synthetic_100D, bce","cover (mean of 5 seeds), indid() 200 epochs",0.9970632435383436,0.9996,0.99622605913968,False,paper_comparison.csv,dalheimdall indid() as shipped: no early stopping,-0.2537771570284522,-0.33752909767107414
+dfr_indid,"Table 2, synthetic_100D, indid","time_to_fa (mean of 5 seeds), early stopping",94.218,94.2,94.218,True,paper_comparison.csv,dalheimdall internals with heimdall's early stopping (indid() has none),0.019108280254777794,0.019108280254777794
+dfr_indid,"Table 2, synthetic_100D, indid","delay (mean of 5 seeds), early stopping",0.05800000000000001,0.03,0.0706666666666667,True,paper_comparison.csv,dalheimdall internals with heimdall's early stopping (indid() has none),93.33333333333337,135.55555555555569
+dfr_indid,"Table 2, synthetic_100D, indid","auc (mean of 5 seeds), early stopping",582.24297,573.47,583.295333333333,True,paper_comparison.csv,dalheimdall internals with heimdall's early stopping (indid() has none),1.529804523340364,1.7133125243400686
+dfr_indid,"Table 2, synthetic_100D, indid","f1 (mean of 5 seeds), early stopping",0.9955433845529692,0.9968,0.995543384552969,True,paper_comparison.csv,dalheimdall internals with heimdall's early stopping (indid() has none),-0.12606495255124575,-0.12606495255126804
+dfr_indid,"Table 2, synthetic_100D, indid","cover (mean of 5 seeds), early stopping",0.9991479907623569,0.9996,0.998958338975597,True,paper_comparison.csv,dalheimdall internals with heimdall's early stopping (indid() has none),-0.04521901136885783,-0.06419177915196031
+dfr_indid,"Table 2, synthetic_100D, indid","time_to_fa (mean of 5 seeds), indid() 200 epochs",94.218,94.2,94.218,False,paper_comparison.csv,dalheimdall indid() as shipped: no early stopping,0.019108280254777794,0.019108280254777794
+dfr_indid,"Table 2, synthetic_100D, indid","delay (mean of 5 seeds), indid() 200 epochs",0.05800000000000001,0.03,0.0706666666666667,False,paper_comparison.csv,dalheimdall indid() as shipped: no early stopping,93.33333333333337,135.55555555555569
+dfr_indid,"Table 2, synthetic_100D, indid","auc (mean of 5 seeds), indid() 200 epochs",582.24297,573.47,583.295333333333,False,paper_comparison.csv,dalheimdall indid() as shipped: no early stopping,1.529804523340364,1.7133125243400686
+dfr_indid,"Table 2, synthetic_100D, indid","f1 (mean of 5 seeds), indid() 200 epochs",0.9955433845529692,0.9968,0.995543384552969,False,paper_comparison.csv,dalheimdall indid() as shipped: no early stopping,-0.12606495255124575,-0.12606495255126804
+dfr_indid,"Table 2, synthetic_100D, indid","cover (mean of 5 seeds), indid() 200 epochs",0.9991479907623569,0.9996,0.998958338975597,False,paper_comparison.csv,dalheimdall indid() as shipped: no early stopping,-0.04521901136885783,-0.06419177915196031
+dfr_indid,"Table 2, synthetic_100D, combined","time_to_fa (mean of 5 seeds), early stopping",94.27866666666668,94.2,94.29,True,paper_comparison.csv,dalheimdall internals with heimdall's early stopping (indid() has none),0.08351026185422245,0.09554140127388897
+dfr_indid,"Table 2, synthetic_100D, combined","delay (mean of 5 seeds), early stopping",0.122,0.03,0.117333333333333,True,paper_comparison.csv,dalheimdall internals with heimdall's early stopping (indid() has none),306.66666666666663,291.11111111111
+dfr_indid,"Table 2, synthetic_100D, combined","auc (mean of 5 seeds), early stopping",590.7254566666667,573.29,588.662137777778,True,paper_comparison.csv,dalheimdall internals with heimdall's early stopping (indid() has none),3.0412978887939284,2.6813894848642037
+dfr_indid,"Table 2, synthetic_100D, combined","f1 (mean of 5 seeds), early stopping",0.9910583830202885,0.9968,0.990415335463259,True,paper_comparison.csv,dalheimdall internals with heimdall's early stopping (indid() has none),-0.5760049136949779,-0.640516105210777
+dfr_indid,"Table 2, synthetic_100D, combined","cover (mean of 5 seeds), early stopping",0.9982545326160561,0.9996,0.998340724085082,True,paper_comparison.csv,dalheimdall internals with heimdall's early stopping (indid() has none),-0.13460057862584246,-0.1259779826848774
+dfr_indid,"Table 2, synthetic_100D, combined","time_to_fa (mean of 5 seeds), indid() 200 epochs",94.27866666666668,94.2,94.29,False,paper_comparison.csv,dalheimdall indid() as shipped: no early stopping,0.08351026185422245,0.09554140127388897
+dfr_indid,"Table 2, synthetic_100D, combined","delay (mean of 5 seeds), indid() 200 epochs",0.122,0.03,0.117333333333333,False,paper_comparison.csv,dalheimdall indid() as shipped: no early stopping,306.66666666666663,291.11111111111
+dfr_indid,"Table 2, synthetic_100D, combined","auc (mean of 5 seeds), indid() 200 epochs",590.7254566666667,573.29,588.662137777778,False,paper_comparison.csv,dalheimdall indid() as shipped: no early stopping,3.0412978887939284,2.6813894848642037
+dfr_indid,"Table 2, synthetic_100D, combined","f1 (mean of 5 seeds), indid() 200 epochs",0.9910583830202885,0.9968,0.990415335463259,False,paper_comparison.csv,dalheimdall indid() as shipped: no early stopping,-0.5760049136949779,-0.640516105210777
+dfr_indid,"Table 2, synthetic_100D, combined","cover (mean of 5 seeds), indid() 200 epochs",0.9982545326160561,0.9996,0.998340724085082,False,paper_comparison.csv,dalheimdall indid() as shipped: no early stopping,-0.13460057862584246,-0.1259779826848774
+dfr_padd,"Experiment 2 (Fig. 6), gradual drifts, mean of 12 streams",D1,7.544483011577633,7.8181666666666665,7.44930171025082,True,paper_comparison.csv,,-3.500611674804841,-4.71804928370905
+dfr_padd,"Experiment 2 (Fig. 6), gradual drifts, mean of 12 streams",D2,10.242777777777777,11.086333333333334,11.0494444444444,True,paper_comparison.csv,,-7.6089679986369765,-0.33274201469316617
+dfr_padd,"Experiment 2 (Fig. 6), gradual drifts, mean of 12 streams",R,0.25769333940483324,0.21691666666666665,0.238473717831303,True,paper_comparison.csv,,18.798312441721063,9.937941374400165
+dfr_padd,"Experiment 2 (Fig. 6), sudden drifts, mean of 12 streams",D1,2.6587573938860705,2.4519166666666665,2.34247774556598,True,paper_comparison.csv,,8.435879164710762,-4.463402960976909
+dfr_padd,"Experiment 2 (Fig. 6), sudden drifts, mean of 12 streams",D2,6.707777777777778,5.27525,6.05055555555556,True,paper_comparison.csv,,27.155637700161673,14.697039108204544
+dfr_padd,"Experiment 2 (Fig. 6), sudden drifts, mean of 12 streams",R,0.18290675283322344,0.14225,0.177872384287825,True,paper_comparison.csv,,28.581197070807352,25.042097917627434
+dfr_padd,"Experiment 2 (Fig. 6), G 3D 30F",D1,11.838095238095239,14.65,10.6909523809524,False,paper_comparison.csv,"per stream, mean of 10 replications",-19.193889159759465,-27.024215829676454
+dfr_padd,"Experiment 2 (Fig. 6), G 3D 30F",D2,10.5,19.333,9.53333333333333,False,paper_comparison.csv,"per stream, mean of 10 replications",-45.68871877101329,-50.68880497939622
+dfr_padd,"Experiment 2 (Fig. 6), G 3D 30F",R,0.3113095238095238,0.355,0.212142857142857,False,paper_comparison.csv,"per stream, mean of 10 replications",-12.307176391683429,-40.24144869215296
+dfr_padd,"Experiment 2 (Fig. 6), G 3D 60F",D1,12.879285714285714,14.748,13.5833333333333,False,paper_comparison.csv,"per stream, mean of 10 replications",-12.670967491960164,-7.897115993129232
+dfr_padd,"Experiment 2 (Fig. 6), G 3D 60F",D2,18.1,12.233,18.4666666666667,False,paper_comparison.csv,"per stream, mean of 10 replications",47.960434889234044,50.95779176544347
+dfr_padd,"Experiment 2 (Fig. 6), G 3D 60F",R,0.47714285714285715,0.14,0.27,False,paper_comparison.csv,"per stream, mean of 10 replications",240.81632653061223,92.85714285714285
+dfr_padd,"Experiment 2 (Fig. 6), G 3D 90F",D1,16.741428571428575,16.322,16.6109523809524,False,paper_comparison.csv,"per stream, mean of 10 replications",2.569713095383994,1.770324598409522
+dfr_padd,"Experiment 2 (Fig. 6), G 3D 90F",D2,18.2,22.6,24.0,False,paper_comparison.csv,"per stream, mean of 10 replications",-19.469026548672574,6.194690265486719
+dfr_padd,"Experiment 2 (Fig. 6), G 3D 90F",R,0.3221428571428572,0.24,0.527142857142857,False,paper_comparison.csv,"per stream, mean of 10 replications",34.226190476190496,119.64285714285711
+dfr_padd,"Experiment 2 (Fig. 6), G 5D 30F",D1,7.882023809523811,7.564,8.10333333333333,False,paper_comparison.csv,"per stream, mean of 10 replications",4.2044395759361555,7.1302661731006065
+dfr_padd,"Experiment 2 (Fig. 6), G 5D 30F",D2,9.559999999999999,11.26,8.38,False,paper_comparison.csv,"per stream, mean of 10 replications",-15.097690941385446,-25.577264653641198
+dfr_padd,"Experiment 2 (Fig. 6), G 5D 30F",R,0.22380952380952382,0.215,0.15,False,paper_comparison.csv,"per stream, mean of 10 replications",4.097452934662243,-30.232558139534884
+dfr_padd,"Experiment 2 (Fig. 6), G 5D 60F",D1,9.2375,7.86,8.08666666666667,False,paper_comparison.csv,"per stream, mean of 10 replications",17.52544529262087,2.8837998303647483
+dfr_padd,"Experiment 2 (Fig. 6), G 5D 60F",D2,15.0,9.86,12.2,False,paper_comparison.csv,"per stream, mean of 10 replications",52.12981744421907,23.732251521298174
+dfr_padd,"Experiment 2 (Fig. 6), G 5D 60F",R,0.29940476190476184,0.067,0.136904761904762,False,paper_comparison.csv,"per stream, mean of 10 replications",346.8727789623311,104.33546552949551
+dfr_padd,"Experiment 2 (Fig. 6), G 5D 90F",D1,9.698809523809524,8.39,7.9,False,paper_comparison.csv,"per stream, mean of 10 replications",15.599636755775014,-5.840286054827177
+dfr_padd,"Experiment 2 (Fig. 6), G 5D 90F",D2,13.16,14.78,19.26,False,paper_comparison.csv,"per stream, mean of 10 replications",-10.960757780784839,30.31123139377539
+dfr_padd,"Experiment 2 (Fig. 6), G 5D 90F",R,0.3119047619047618,0.237,0.25,False,paper_comparison.csv,"per stream, mean of 10 replications",31.605384769941693,5.4852320675105535
+dfr_padd,"Experiment 2 (Fig. 6), G 10D 30F",D1,4.137831196581197,4.242,4.34919319242849,False,paper_comparison.csv,"per stream, mean of 10 replications",-2.455653074464948,2.5269493736089035
+dfr_padd,"Experiment 2 (Fig. 6), G 10D 30F",D2,4.7299999999999995,5.69,4.97,False,paper_comparison.csv,"per stream, mean of 10 replications",-16.871704745166973,-12.65377855887523
+dfr_padd,"Experiment 2 (Fig. 6), G 10D 30F",R,0.16137057387057388,0.185,0.132374161785926,False,paper_comparison.csv,"per stream, mean of 10 replications",-12.772662772662766,-28.44639903463459
+dfr_padd,"Experiment 2 (Fig. 6), G 10D 60F",D1,3.9201251526251526,4.64,4.6027442002442,False,paper_comparison.csv,"per stream, mean of 10 replications",-15.514544124457911,-0.8029267188749871
+dfr_padd,"Experiment 2 (Fig. 6), G 10D 60F",D2,6.16,6.57,7.07,False,paper_comparison.csv,"per stream, mean of 10 replications",-6.240487062404872,7.610350076103501
+dfr_padd,"Experiment 2 (Fig. 6), G 10D 60F",R,0.16950549450549451,0.094,0.174267399267399,False,paper_comparison.csv,"per stream, mean of 10 replications",80.3249941547814,85.39085028446702
+dfr_padd,"Experiment 2 (Fig. 6), G 10D 90F",D1,4.8369227994227995,5.888,5.50284215784216,False,paper_comparison.csv,"per stream, mean of 10 replications",-17.851175281542126,-6.541403569256792
+dfr_padd,"Experiment 2 (Fig. 6), G 10D 90F",D2,9.25,12.25,10.34,False,paper_comparison.csv,"per stream, mean of 10 replications",-24.489795918367346,-15.591836734693878
+dfr_padd,"Experiment 2 (Fig. 6), G 10D 90F",R,0.23805916305916308,0.383,0.24526307026307,False,paper_comparison.csv,"per stream, mean of 10 replications",-37.84356055896525,-35.9626448399295
+dfr_padd,"Experiment 2 (Fig. 6), G 15D 30F",D1,2.7279793233082708,2.854,3.06858785822021,False,paper_comparison.csv,"per stream, mean of 10 replications",-4.415580823115954,7.518845768052202
+dfr_padd,"Experiment 2 (Fig. 6), G 15D 30F",D2,5.006666666666667,5.88,5.0,False,paper_comparison.csv,"per stream, mean of 10 replications",-14.852607709750563,-14.96598639455782
+dfr_padd,"Experiment 2 (Fig. 6), G 15D 30F",R,0.07283834586466165,0.165,0.14388197586727,False,paper_comparison.csv,"per stream, mean of 10 replications",-55.85554796081113,-12.798802504684852
+dfr_padd,"Experiment 2 (Fig. 6), G 15D 60F",D1,3.206381879644263,2.955,3.32304582156749,False,paper_comparison.csv,"per stream, mean of 10 replications",8.507001003189952,12.455019342385448
+dfr_padd,"Experiment 2 (Fig. 6), G 15D 60F",D2,6.4,4.913,5.45333333333333,False,paper_comparison.csv,"per stream, mean of 10 replications",30.266639527783433,10.998032430965385
+dfr_padd,"Experiment 2 (Fig. 6), G 15D 60F",R,0.27414892254288536,0.109,0.210404333798297,False,paper_comparison.csv,"per stream, mean of 10 replications",151.5127729751242,93.0314988975202
+dfr_padd,"Experiment 2 (Fig. 6), G 15D 90F",D1,3.4274129302070477,3.705,3.5699691974692,False,paper_comparison.csv,"per stream, mean of 10 replications",-7.492228604398173,-3.6445560737058034
+dfr_padd,"Experiment 2 (Fig. 6), G 15D 90F",D2,6.846666666666666,7.667,7.92,False,paper_comparison.csv,"per stream, mean of 10 replications",-10.699534802834668,3.299856527977046
+dfr_padd,"Experiment 2 (Fig. 6), G 15D 90F",R,0.23068328730093435,0.413,0.409303196803197,False,paper_comparison.csv,"per stream, mean of 10 replications",-44.144482493720496,-0.8951097328820797
+dfr_padd,"Experiment 2 (Fig. 6), S 3D 30F",D1,3.5100000000000002,2.333,2.025,False,paper_comparison.csv,"per stream, mean of 10 replications",50.45006429489927,-13.20188598371197
+dfr_padd,"Experiment 2 (Fig. 6), S 3D 30F",D2,5.799999999999999,7.6,3.93333333333333,False,paper_comparison.csv,"per stream, mean of 10 replications",-23.6842105263158,-48.24561403508776
+dfr_padd,"Experiment 2 (Fig. 6), S 3D 30F",R,0.15499999999999997,0.1,0.1,False,paper_comparison.csv,"per stream, mean of 10 replications",54.999999999999964,0.0
+dfr_padd,"Experiment 2 (Fig. 6), S 3D 60F",D1,3.358333333333333,2.958,3.22,False,paper_comparison.csv,"per stream, mean of 10 replications",13.533919314852357,8.857336037863421
+dfr_padd,"Experiment 2 (Fig. 6), S 3D 60F",D2,10.7,2.0,4.83333333333333,False,paper_comparison.csv,"per stream, mean of 10 replications",434.99999999999994,141.66666666666652
+dfr_padd,"Experiment 2 (Fig. 6), S 3D 60F",R,0.15,0.025,0.13,False,paper_comparison.csv,"per stream, mean of 10 replications",500.0,420.00000000000006
+dfr_padd,"Experiment 2 (Fig. 6), S 3D 90F",D1,6.333333333333334,5.467,5.15833333333333,False,paper_comparison.csv,"per stream, mean of 10 replications",15.846594719834174,-5.645997195293031
+dfr_padd,"Experiment 2 (Fig. 6), S 3D 90F",D2,13.766666666666666,8.2,12.5333333333333,False,paper_comparison.csv,"per stream, mean of 10 replications",67.88617886178862,52.84552845528415
+dfr_padd,"Experiment 2 (Fig. 6), S 3D 90F",R,0.25,0.05,0.175,False,paper_comparison.csv,"per stream, mean of 10 replications",400.0,249.99999999999994
+dfr_padd,"Experiment 2 (Fig. 6), S 5D 30F",D1,1.2857142857142858,2.842,2.14666666666667,False,paper_comparison.csv,"per stream, mean of 10 replications",-54.760229214838645,-24.466338259441592
+dfr_padd,"Experiment 2 (Fig. 6), S 5D 30F",D2,4.5600000000000005,5.9,4.14,False,paper_comparison.csv,"per stream, mean of 10 replications",-22.71186440677966,-29.83050847457628
+dfr_padd,"Experiment 2 (Fig. 6), S 5D 30F",R,0.12023809523809523,0.19,0.116666666666667,False,paper_comparison.csv,"per stream, mean of 10 replications",-36.71679197994988,-38.59649122807
+dfr_padd,"Experiment 2 (Fig. 6), S 5D 60F",D1,3.748571428571428,2.034,3.03666666666667,False,paper_comparison.csv,"per stream, mean of 10 replications",84.29554712740554,49.29531301212736
+dfr_padd,"Experiment 2 (Fig. 6), S 5D 60F",D2,6.26,2.56,6.26,False,paper_comparison.csv,"per stream, mean of 10 replications",144.53125,144.53125
+dfr_padd,"Experiment 2 (Fig. 6), S 5D 60F",R,0.11190476190476191,0.062,0.133333333333333,False,paper_comparison.csv,"per stream, mean of 10 replications",80.4915514592934,115.05376344085968
+dfr_padd,"Experiment 2 (Fig. 6), S 5D 90F",D1,3.213095238095238,3.045,1.65833333333333,False,paper_comparison.csv,"per stream, mean of 10 replications",5.520369067167089,-45.53913519430771
+dfr_padd,"Experiment 2 (Fig. 6), S 5D 90F",D2,7.08,8.46,9.36,False,paper_comparison.csv,"per stream, mean of 10 replications",-16.312056737588662,10.638297872340408
+dfr_padd,"Experiment 2 (Fig. 6), S 5D 90F",R,0.17023809523809522,0.158,0.258333333333333,False,paper_comparison.csv,"per stream, mean of 10 replications",7.745629897528617,63.50210970464116
+dfr_padd,"Experiment 2 (Fig. 6), S 10D 30F",D1,1.790182595182595,1.687,1.82375901875902,False,paper_comparison.csv,"per stream, mean of 10 replications",6.11633640679282,8.10664011612448
+dfr_padd,"Experiment 2 (Fig. 6), S 10D 30F",D2,3.14,3.88,4.26,False,paper_comparison.csv,"per stream, mean of 10 replications",-19.0721649484536,9.793814432989688
+dfr_padd,"Experiment 2 (Fig. 6), S 10D 30F",R,0.08646076146076147,0.116,0.17972582972583,False,paper_comparison.csv,"per stream, mean of 10 replications",-25.464860809688396,54.93606010847414
+dfr_padd,"Experiment 2 (Fig. 6), S 10D 60F",D1,1.8990079365079364,2.01,1.94133838383838,False,paper_comparison.csv,"per stream, mean of 10 replications",-5.521993208560367,-3.4160008040606873
+dfr_padd,"Experiment 2 (Fig. 6), S 10D 60F",D2,4.9399999999999995,4.19,6.45,False,paper_comparison.csv,"per stream, mean of 10 replications",17.899761336515493,53.9379474940334
+dfr_padd,"Experiment 2 (Fig. 6), S 10D 60F",R,0.12619047619047621,0.104,0.181313131313131,False,paper_comparison.csv,"per stream, mean of 10 replications",21.336996336996364,74.33954933954907
+dfr_padd,"Experiment 2 (Fig. 6), S 10D 90F",D1,2.78,2.375,2.93295093795094,False,paper_comparison.csv,"per stream, mean of 10 replications",17.05263157894736,23.492671071618524
+dfr_padd,"Experiment 2 (Fig. 6), S 10D 90F",D2,12.16,7.04,6.39,False,paper_comparison.csv,"per stream, mean of 10 replications",72.72727272727273,-9.23295454545455
+dfr_padd,"Experiment 2 (Fig. 6), S 10D 90F",R,0.453968253968254,0.285,0.121392496392496,False,paper_comparison.csv,"per stream, mean of 10 replications",59.287106655527744,-57.406141616668066
+dfr_padd,"Experiment 2 (Fig. 6), S 15D 30F",D1,1.2753800366300365,1.146,0.979735117823353,False,paper_comparison.csv,"per stream, mean of 10 replications",11.2897065122196,-14.508279422045982
+dfr_padd,"Experiment 2 (Fig. 6), S 15D 30F",D2,2.6333333333333337,2.9,2.99333333333333,False,paper_comparison.csv,"per stream, mean of 10 replications",-9.195402298850556,3.218390804597592
+dfr_padd,"Experiment 2 (Fig. 6), S 15D 30F",R,0.07094780219780217,0.084,0.117290430158077,False,paper_comparison.csv,"per stream, mean of 10 replications",-15.538330716902188,39.631464473901175
+dfr_padd,"Experiment 2 (Fig. 6), S 15D 60F",D1,1.213440236234354,1.464,1.18428826075885,False,paper_comparison.csv,"per stream, mean of 10 replications",-17.114737962134292,-19.105993117564882
+dfr_padd,"Experiment 2 (Fig. 6), S 15D 60F",D2,4.753333333333333,3.8,6.15333333333333,False,paper_comparison.csv,"per stream, mean of 10 replications",25.08771929824561,61.92982456140342
+dfr_padd,"Experiment 2 (Fig. 6), S 15D 60F",R,0.25272999059763757,0.13,0.324968169085816,False,paper_comparison.csv,"per stream, mean of 10 replications",94.4076850751058,149.97551468139693
+dfr_padd,"Experiment 2 (Fig. 6), S 15D 90F",D1,1.4980303030303033,2.062,2.00266122766123,False,paper_comparison.csv,"per stream, mean of 10 replications",-27.35061575992709,-2.8777290173991137
+dfr_padd,"Experiment 2 (Fig. 6), S 15D 90F",D2,4.699999999999999,6.773,5.3,False,paper_comparison.csv,"per stream, mean of 10 replications",-30.606821201830805,-21.74811752546877
+dfr_padd,"Experiment 2 (Fig. 6), S 15D 90F",R,0.24720279720279717,0.403,0.296445221445221,False,paper_comparison.csv,"per stream, mean of 10 replications",-38.659355532804675,-26.44039170093772
+dfr_studd,"Table 2, AbruptInsects",kappa (mean of 10 seeds),0.7523690631780419,0.73,0.733999648143294,True,paper_comparison.csv,,3.064255229868751,0.5478970059306864
+dfr_studd,"Table 4, AbruptInsects",share of labels used,0.24413145539906106,0.28,0.262910798122066,True,paper_comparison.csv,,-12.810194500335346,-6.103286384976428
+dfr_studd,"Table 2, Insects",kappa (mean of 10 seeds),0.8081138312589363,0.81,0.8108956760408,True,paper_comparison.csv,,-0.23286033840292983,0.11057728898765264
+dfr_studd,"Table 4, Insects",share of labels used,0.09389671361502347,0.09,0.0938967136150235,True,paper_comparison.csv,,4.329681794470526,4.329681794470556
+dfr_studd,"Table 2, Keystroke",kappa (mean of 10 seeds),0.8643636363636364,0.84,0.866424242424242,True,paper_comparison.csv,,2.900432900432914,3.1457431457430975
+dfr_studd,"Table 4, Keystroke",share of labels used,0.3125,0.31,0.3125,True,paper_comparison.csv,,0.8064516129032265,0.8064516129032265
+dfr_studd,"Table 2, Bike",kappa (mean of 10 seeds),0.0626904539617015,0.32,0.0621410650060184,True,paper_comparison.csv,Bike: neither heimdall nor the reference code reach the paper (preprocessing not published),-80.40923313696827,-80.58091718561924
+dfr_studd,"Table 4, Bike",share of labels used,0.07480292306807065,0.06,0.0748029230680707,True,paper_comparison.csv,,24.671538446784425,24.671538446784496
+dfr_studd,"Table 2, Posture",kappa (mean of 3 seeds),0.46958753307421713,0.5,0.449850804708179,True,paper_comparison.csv,,-6.082493385156573,-10.029839058364198
+dfr_studd,"Table 4, Posture",share of labels used,0.044444444444444446,0.02,0.0422222222222222,True,paper_comparison.csv,,122.22222222222223,111.111111111111
+dfr_greedyks,"Table 6, call center",drift index,1638.0,1638.0,1638.0,True,paper_comparison.csv,,0.0,0.0
+dfr_greedyks,"Table 6, call center",D at the drift,0.03980416873420545,0.039804,0.0398041687342054,True,paper_comparison.csv,,0.00042391268578087054,0.00042391268565884196
+dfr_greedyks,"Tables 2-5, sample_size=3162, normal",mean delay,1190.7282608695652,1051.4,1139.8,True,paper_comparison.csv,,13.251689259041768,8.407837169488287
+dfr_greedyks,"Tables 2-5, sample_size=3162, normal",premature alarms (of 100),6.0,3.0,4.0,False,paper_comparison.csv,,100.0,33.333333333333336
+dfr_greedyks,"Tables 2-5, sample_size=3162, normal",missed drifts (of 100),2.0,0.0,1.0,False,paper_comparison.csv,,,
+dfr_greedyks,"Tables 2-5, sample_size=1e+04, normal",mean delay,1569.7261904761904,1604.2,1649.1,True,paper_comparison.csv,,-2.148972043623593,2.7989028799401483
+dfr_greedyks,"Tables 2-5, sample_size=1e+04, normal",premature alarms (of 100),16.0,10.0,13.0,False,paper_comparison.csv,,60.0,30.0
+dfr_greedyks,"Tables 2-5, sample_size=1e+04, normal",missed drifts (of 100),0.0,0.0,0.0,False,paper_comparison.csv,,,
+dfr_greedyks,"Tables 2-5, sample_size=3.162e+04, normal",mean delay,2117.3614457831327,2421.9,2207.4,True,paper_comparison.csv,,-12.574365341957447,-8.856682769726248
+dfr_greedyks,"Tables 2-5, sample_size=3.162e+04, normal",premature alarms (of 100),17.0,8.0,15.0,False,paper_comparison.csv,,112.5,87.5
+dfr_greedyks,"Tables 2-5, sample_size=3.162e+04, normal",missed drifts (of 100),0.0,0.0,0.0,False,paper_comparison.csv,,,
+dfr_greedyks,"Tables 2-5, sample_size=3162, uniform",mean delay,1380.9120879120878,1282.9,1293.5,True,paper_comparison.csv,,7.639885253105287,0.8262530205004216
+dfr_greedyks,"Tables 2-5, sample_size=3162, uniform",premature alarms (of 100),5.0,5.0,7.0,False,paper_comparison.csv,,0.0,40.0
+dfr_greedyks,"Tables 2-5, sample_size=3162, uniform",missed drifts (of 100),4.0,7.0,4.0,False,paper_comparison.csv,,-42.857142857142854,-42.857142857142854
+dfr_greedyks,"Tables 2-5, sample_size=1e+04, uniform",mean delay,1984.9887640449438,1951.6,1938.7,True,paper_comparison.csv,,1.71084054339741,-0.66099610575937
+dfr_greedyks,"Tables 2-5, sample_size=1e+04, uniform",premature alarms (of 100),11.0,6.0,8.0,False,paper_comparison.csv,,83.33333333333333,33.333333333333336
+dfr_greedyks,"Tables 2-5, sample_size=1e+04, uniform",missed drifts (of 100),0.0,0.0,0.0,False,paper_comparison.csv,,,
+dfr_greedyks,"Tables 2-5, sample_size=3.162e+04, uniform",mean delay,2696.3809523809523,2590.3,2722.3,True,paper_comparison.csv,,4.09531530637193,5.095934833803034
+dfr_greedyks,"Tables 2-5, sample_size=3.162e+04, uniform",premature alarms (of 100),16.0,14.0,6.0,False,paper_comparison.csv,,14.285714285714286,-57.142857142857146
+dfr_greedyks,"Tables 2-5, sample_size=3.162e+04, uniform",missed drifts (of 100),0.0,0.0,0.0,False,paper_comparison.csv,,,
+dfr_greedyks,"Tables 2-5, sample_size=3162, exp",mean delay,370.0,372.1,393.7,True,paper_comparison.csv,,-0.5643644181671654,5.804891158290772
+dfr_greedyks,"Tables 2-5, sample_size=3162, exp",premature alarms (of 100),3.0,2.0,2.0,False,paper_comparison.csv,,50.0,0.0
+dfr_greedyks,"Tables 2-5, sample_size=3162, exp",missed drifts (of 100),0.0,0.0,0.0,False,paper_comparison.csv,,,
+dfr_greedyks,"Tables 2-5, sample_size=1e+04, exp",mean delay,542.2826086956521,572.3,557.2,True,paper_comparison.csv,,-5.2450447849638,-2.6384763236064845
+dfr_greedyks,"Tables 2-5, sample_size=1e+04, exp",premature alarms (of 100),8.0,4.0,6.0,False,paper_comparison.csv,,100.0,50.0
+dfr_greedyks,"Tables 2-5, sample_size=1e+04, exp",missed drifts (of 100),0.0,0.0,0.0,False,paper_comparison.csv,,,
+dfr_greedyks,"Tables 2-5, sample_size=3.162e+04, exp",mean delay,988.2022471910112,952.8,934.9,True,paper_comparison.csv,,3.71560109057633,-1.8786733837111649
+dfr_greedyks,"Tables 2-5, sample_size=3.162e+04, exp",premature alarms (of 100),11.0,9.0,11.0,False,paper_comparison.csv,,22.22222222222222,22.22222222222222
+dfr_greedyks,"Tables 2-5, sample_size=3.162e+04, exp",missed drifts (of 100),0.0,0.0,0.0,False,paper_comparison.csv,,,
+dfr_greedyks,"Tables 2-5, memo_units=10, normal",mean delay,1909.3793103448277,1778.3,1759.0,True,paper_comparison.csv,,7.371045962145179,-1.0853061913063013
+dfr_greedyks,"Tables 2-5, memo_units=10, normal",premature alarms (of 100),13.0,12.0,14.0,False,paper_comparison.csv,,8.333333333333334,16.666666666666668
+dfr_greedyks,"Tables 2-5, memo_units=10, normal",missed drifts (of 100),0.0,0.0,0.0,False,paper_comparison.csv,,,
+dfr_greedyks,"Tables 2-5, memo_units=31, normal",mean delay,1653.4938271604938,1665.7,1722.2,True,paper_comparison.csv,,-0.7327953916975614,3.3919673410578133
+dfr_greedyks,"Tables 2-5, memo_units=31, normal",premature alarms (of 100),19.0,10.0,16.0,False,paper_comparison.csv,,90.0,60.0
+dfr_greedyks,"Tables 2-5, memo_units=31, normal",missed drifts (of 100),0.0,0.0,0.0,False,paper_comparison.csv,,,
+dfr_greedyks,"Tables 2-5, memo_units=100, normal",mean delay,1587.5108695652175,1625.0,1478.5,True,paper_comparison.csv,,-2.3070234113712313,-9.015384615384615
+dfr_greedyks,"Tables 2-5, memo_units=100, normal",premature alarms (of 100),8.0,10.0,5.0,False,paper_comparison.csv,,-20.0,-50.0
+dfr_greedyks,"Tables 2-5, memo_units=100, normal",missed drifts (of 100),0.0,0.0,0.0,False,paper_comparison.csv,,,
+dfr_greedyks,"Tables 2-5, memo_units=10, uniform",mean delay,2363.840909090909,2231.6,2240.6,True,paper_comparison.csv,,5.925833890074794,0.40329808209356516
+dfr_greedyks,"Tables 2-5, memo_units=10, uniform",premature alarms (of 100),12.0,10.0,9.0,False,paper_comparison.csv,,20.0,-10.0
+dfr_greedyks,"Tables 2-5, memo_units=10, uniform",missed drifts (of 100),0.0,0.0,0.0,False,paper_comparison.csv,,,
+dfr_greedyks,"Tables 2-5, memo_units=31, uniform",mean delay,2112.088888888889,2212.1,2035.1,True,paper_comparison.csv,,-4.521093581262644,-8.00144658921387
+dfr_greedyks,"Tables 2-5, memo_units=31, uniform",premature alarms (of 100),10.0,12.0,10.0,False,paper_comparison.csv,,-16.666666666666668,-16.666666666666668
+dfr_greedyks,"Tables 2-5, memo_units=31, uniform",missed drifts (of 100),0.0,0.0,0.0,False,paper_comparison.csv,,,
+dfr_greedyks,"Tables 2-5, memo_units=100, uniform",mean delay,1789.1170212765958,1837.1,1926.7,True,paper_comparison.csv,,-2.611887144053352,4.877252190953141
+dfr_greedyks,"Tables 2-5, memo_units=100, uniform",premature alarms (of 100),6.0,6.0,8.0,False,paper_comparison.csv,,0.0,33.333333333333336
+dfr_greedyks,"Tables 2-5, memo_units=100, uniform",missed drifts (of 100),0.0,0.0,0.0,False,paper_comparison.csv,,,
+dfr_greedyks,"Tables 2-5, memo_units=10, exp",mean delay,625.2588235294118,646.5,650.4,True,paper_comparison.csv,,-3.2855648059687925,0.6032482598607853
+dfr_greedyks,"Tables 2-5, memo_units=10, exp",premature alarms (of 100),15.0,6.0,8.0,False,paper_comparison.csv,,150.0,33.333333333333336
+dfr_greedyks,"Tables 2-5, memo_units=10, exp",missed drifts (of 100),0.0,0.0,0.0,False,paper_comparison.csv,,,
+dfr_greedyks,"Tables 2-5, memo_units=31, exp",mean delay,568.0326086956521,583.8,577.0,True,paper_comparison.csv,,-2.700820709891714,-1.1647824597464809
+dfr_greedyks,"Tables 2-5, memo_units=31, exp",premature alarms (of 100),8.0,6.0,6.0,False,paper_comparison.csv,,33.333333333333336,0.0
+dfr_greedyks,"Tables 2-5, memo_units=31, exp",missed drifts (of 100),0.0,0.0,0.0,False,paper_comparison.csv,,,
+dfr_greedyks,"Tables 2-5, memo_units=100, exp",mean delay,573.695652173913,571.5,553.6,True,paper_comparison.csv,,0.3841911065464574,-3.1321084864391913
+dfr_greedyks,"Tables 2-5, memo_units=100, exp",premature alarms (of 100),8.0,6.0,16.0,False,paper_comparison.csv,,33.333333333333336,166.66666666666666
+dfr_greedyks,"Tables 2-5, memo_units=100, exp",missed drifts (of 100),0.0,0.0,0.0,False,paper_comparison.csv,,,
+dfr_greedyks,"Tables 2-5, mean_diff=0.01, normal",mean delay,2878.125,2801.6,3818.4,True,paper_comparison.csv,,2.731474871502002,36.29354654483153
+dfr_greedyks,"Tables 2-5, mean_diff=0.01, normal",premature alarms (of 100),14.0,7.0,12.0,False,paper_comparison.csv,,100.0,71.42857142857143
+dfr_greedyks,"Tables 2-5, mean_diff=0.01, normal",missed drifts (of 100),78.0,83.0,83.0,False,paper_comparison.csv,,-6.024096385542169,0.0
+dfr_greedyks,"Tables 2-5, mean_diff=0.03162, normal",mean delay,4307.704545454545,3865.4,4827.1,True,paper_comparison.csv,,11.442659115603687,24.879701971335443
+dfr_greedyks,"Tables 2-5, mean_diff=0.03162, normal",premature alarms (of 100),16.0,7.0,13.0,False,paper_comparison.csv,,128.57142857142858,85.71428571428571
+dfr_greedyks,"Tables 2-5, mean_diff=0.03162, normal",missed drifts (of 100),40.0,56.0,34.0,False,paper_comparison.csv,,-28.571428571428573,-39.285714285714285
+dfr_greedyks,"Tables 2-5, mean_diff=0.1, normal",mean delay,1587.5108695652175,1537.1,1478.5,True,paper_comparison.csv,,3.279608975682622,-3.812373950946582
+dfr_greedyks,"Tables 2-5, mean_diff=0.1, normal",premature alarms (of 100),8.0,10.0,5.0,False,paper_comparison.csv,,-20.0,-50.0
+dfr_greedyks,"Tables 2-5, mean_diff=0.1, normal",missed drifts (of 100),0.0,0.0,0.0,False,paper_comparison.csv,,,
+dfr_greedyks,"Tables 2-5, mean_diff=0.01, uniform",mean delay,2980.5555555555557,2646.0,3408.6,True,paper_comparison.csv,,12.64382296128328,28.82086167800453
+dfr_greedyks,"Tables 2-5, mean_diff=0.01, uniform",premature alarms (of 100),10.0,6.0,11.0,False,paper_comparison.csv,,66.66666666666667,83.33333333333333
+dfr_greedyks,"Tables 2-5, mean_diff=0.01, uniform",missed drifts (of 100),81.0,83.0,82.0,False,paper_comparison.csv,,-2.4096385542168677,-1.2048192771084338
+dfr_greedyks,"Tables 2-5, mean_diff=0.03162, uniform",mean delay,4934.823529411765,5277.6,4784.2,True,paper_comparison.csv,,-6.494930850921546,-9.348946490829174
+dfr_greedyks,"Tables 2-5, mean_diff=0.03162, uniform",premature alarms (of 100),11.0,11.0,8.0,False,paper_comparison.csv,,0.0,-27.272727272727273
+dfr_greedyks,"Tables 2-5, mean_diff=0.03162, uniform",missed drifts (of 100),55.0,49.0,59.0,False,paper_comparison.csv,,12.244897959183673,20.408163265306122
+dfr_greedyks,"Tables 2-5, mean_diff=0.1, uniform",mean delay,1789.1170212765958,1872.4,1926.7,True,paper_comparison.csv,,-4.447926656879102,2.9000213629566307
+dfr_greedyks,"Tables 2-5, mean_diff=0.1, uniform",premature alarms (of 100),6.0,6.0,8.0,False,paper_comparison.csv,,0.0,33.333333333333336
+dfr_greedyks,"Tables 2-5, mean_diff=0.1, uniform",missed drifts (of 100),0.0,0.0,0.0,False,paper_comparison.csv,,,
+dfr_greedyks,"Tables 2-5, mean_diff=0.01, exp",mean delay,4575.875,4318.7,5924.2,True,paper_comparison.csv,,5.954916988908704,37.175538935327765
+dfr_greedyks,"Tables 2-5, mean_diff=0.01, exp",premature alarms (of 100),13.0,9.0,11.0,False,paper_comparison.csv,,44.44444444444444,22.22222222222222
+dfr_greedyks,"Tables 2-5, mean_diff=0.01, exp",missed drifts (of 100),71.0,76.0,73.0,False,paper_comparison.csv,,-6.578947368421052,-3.9473684210526314
+dfr_greedyks,"Tables 2-5, mean_diff=0.03162, exp",mean delay,2376.0108695652175,2547.4,2563.0,True,paper_comparison.csv,,-6.728002293898979,0.6123891026144268
+dfr_greedyks,"Tables 2-5, mean_diff=0.03162, exp",premature alarms (of 100),8.0,13.0,6.0,False,paper_comparison.csv,,-38.46153846153846,-53.84615384615385
+dfr_greedyks,"Tables 2-5, mean_diff=0.03162, exp",missed drifts (of 100),0.0,0.0,0.0,False,paper_comparison.csv,,,
+dfr_greedyks,"Tables 2-5, mean_diff=0.1, exp",mean delay,573.695652173913,574.7,553.6,True,paper_comparison.csv,,-0.1747603664672075,-3.6714807725770005
+dfr_greedyks,"Tables 2-5, mean_diff=0.1, exp",premature alarms (of 100),8.0,13.0,16.0,False,paper_comparison.csv,,-38.46153846153846,23.076923076923077
+dfr_greedyks,"Tables 2-5, mean_diff=0.1, exp",missed drifts (of 100),0.0,0.0,0.0,False,paper_comparison.csv,,,
+dfr_greedyks,"Tables 2-5, std_diff=0.01, normal",mean delay,3647.8571428571427,2556.2,2328.0,True,paper_comparison.csv,,42.70624923156024,-8.927313981691567
+dfr_greedyks,"Tables 2-5, std_diff=0.01, normal",premature alarms (of 100),14.0,10.0,12.0,False,paper_comparison.csv,,40.0,20.0
+dfr_greedyks,"Tables 2-5, std_diff=0.01, normal",missed drifts (of 100),79.0,82.0,85.0,False,paper_comparison.csv,,-3.658536585365854,3.658536585365854
+dfr_greedyks,"Tables 2-5, std_diff=0.03162, normal",mean delay,3808.214285714286,5049.4,3755.1,True,paper_comparison.csv,,-24.580855434026102,-25.63274844535984
+dfr_greedyks,"Tables 2-5, std_diff=0.03162, normal",premature alarms (of 100),16.0,11.0,13.0,False,paper_comparison.csv,,45.45454545454545,18.181818181818183
+dfr_greedyks,"Tables 2-5, std_diff=0.03162, normal",missed drifts (of 100),70.0,75.0,70.0,False,paper_comparison.csv,,-6.666666666666667,-6.666666666666667
+dfr_greedyks,"Tables 2-5, std_diff=0.1, normal",mean delay,3070.358695652174,2734.6,3280.8,True,paper_comparison.csv,,12.27816483771572,19.973670737950716
+dfr_greedyks,"Tables 2-5, std_diff=0.1, normal",premature alarms (of 100),8.0,6.0,5.0,False,paper_comparison.csv,,33.333333333333336,-16.666666666666668
+dfr_greedyks,"Tables 2-5, std_diff=0.1, normal",missed drifts (of 100),0.0,0.0,0.0,False,paper_comparison.csv,,,
+dfr_greedyks,"Tables 2-5, std_diff=0.01, uniform",mean delay,3001.7272727272725,3923.8,4126.7,True,paper_comparison.csv,,-23.499483339434416,5.171007696620613
+dfr_greedyks,"Tables 2-5, std_diff=0.01, uniform",premature alarms (of 100),10.0,7.0,11.0,False,paper_comparison.csv,,42.857142857142854,57.142857142857146
+dfr_greedyks,"Tables 2-5, std_diff=0.01, uniform",missed drifts (of 100),79.0,85.0,80.0,False,paper_comparison.csv,,-7.0588235294117645,-5.882352941176471
+dfr_greedyks,"Tables 2-5, std_diff=0.03162, uniform",mean delay,5815.883720930233,6083.8,5930.3,True,paper_comparison.csv,,-4.403765394486462,-2.5230941188073244
+dfr_greedyks,"Tables 2-5, std_diff=0.03162, uniform",premature alarms (of 100),11.0,9.0,8.0,False,paper_comparison.csv,,22.22222222222222,-11.11111111111111
+dfr_greedyks,"Tables 2-5, std_diff=0.03162, uniform",missed drifts (of 100),46.0,50.0,46.0,False,paper_comparison.csv,,-8.0,-8.0
+dfr_greedyks,"Tables 2-5, std_diff=0.1, uniform",mean delay,1513.276595744681,1494.4,1458.5,True,paper_comparison.csv,,1.2631554968335652,-2.4023019271948667
+dfr_greedyks,"Tables 2-5, std_diff=0.1, uniform",premature alarms (of 100),6.0,6.0,8.0,False,paper_comparison.csv,,0.0,33.333333333333336
+dfr_greedyks,"Tables 2-5, std_diff=0.1, uniform",missed drifts (of 100),0.0,0.0,0.0,False,paper_comparison.csv,,,
+dfr_greedyks,"Tables 2-5, std_diff=0.01, exp",mean delay,3924.5714285714284,3124.1,3901.1,True,paper_comparison.csv,,25.622464984201166,24.871162894913734
+dfr_greedyks,"Tables 2-5, std_diff=0.01, exp",premature alarms (of 100),13.0,4.0,11.0,False,paper_comparison.csv,,225.0,175.0
+dfr_greedyks,"Tables 2-5, std_diff=0.01, exp",missed drifts (of 100),80.0,82.0,79.0,False,paper_comparison.csv,,-2.4390243902439024,-3.658536585365854
+dfr_greedyks,"Tables 2-5, std_diff=0.03162, exp",mean delay,2799.858695652174,3031.1,3023.6,True,paper_comparison.csv,,-7.628956627885122,-0.2474349246148263
+dfr_greedyks,"Tables 2-5, std_diff=0.03162, exp",premature alarms (of 100),8.0,12.0,6.0,False,paper_comparison.csv,,-33.333333333333336,-50.0
+dfr_greedyks,"Tables 2-5, std_diff=0.03162, exp",missed drifts (of 100),0.0,0.0,0.0,False,paper_comparison.csv,,,
+dfr_greedyks,"Tables 2-5, std_diff=0.1, exp",mean delay,697.9021739130435,668.2,712.3,True,paper_comparison.csv,,4.445102351547957,6.599820413049971
+dfr_greedyks,"Tables 2-5, std_diff=0.1, exp",premature alarms (of 100),8.0,8.0,16.0,False,paper_comparison.csv,,0.0,100.0
+dfr_greedyks,"Tables 2-5, std_diff=0.1, exp",missed drifts (of 100),0.0,0.0,0.0,False,paper_comparison.csv,,,
+dfr_greedyks,"Figures 2/3/5, sample_size=1000, normal",mean absolute error of D,0.0011960110347606096,0.0013,0.0010369790458764,False,paper_comparison.csv,paper value read off a log-scale plot,-7.999151172260794,-20.23238108643076
+dfr_greedyks,"Figures 2/3/5, sample_size=10000, normal",mean absolute error of D,0.00043057593436429843,0.00045,0.000498755174487221,False,paper_comparison.csv,paper value read off a log-scale plot,-4.316459030155901,10.834483219382456
+dfr_greedyks,"Figures 2/3/5, sample_size=100000, normal",mean absolute error of D,0.00017762822149493984,0.00018,0.000176953961405134,False,paper_comparison.csv,paper value read off a log-scale plot,-1.317654725033431,-1.6922436638144456
+dfr_greedyks,"Figures 2/3/5, sample_size=1000, uniform",mean absolute error of D,0.0010995566700857265,0.001,0.00120736732525445,False,paper_comparison.csv,paper value read off a log-scale plot,9.955667008572647,20.736732525445007
+dfr_greedyks,"Figures 2/3/5, sample_size=10000, uniform",mean absolute error of D,0.0004306707469795896,0.00045,0.000510267939154059,False,paper_comparison.csv,paper value read off a log-scale plot,-4.2953895600912,13.392875367568669
+dfr_greedyks,"Figures 2/3/5, sample_size=100000, uniform",mean absolute error of D,0.00017006078946334207,0.0002,0.000178854014319924,False,paper_comparison.csv,paper value read off a log-scale plot,-14.969605268328973,-10.572992840038
+dfr_greedyks,"Figures 2/3/5, sample_size=1000, exp",mean absolute error of D,0.0006788098946829909,0.0008,0.000741796828464013,False,paper_comparison.csv,paper value read off a log-scale plot,-15.148763164626137,-7.275396441998383
+dfr_greedyks,"Figures 2/3/5, sample_size=10000, exp",mean absolute error of D,0.00025777652821596926,0.0002,0.000240244208100621,False,paper_comparison.csv,paper value read off a log-scale plot,28.888264107984625,20.12210405031049
+dfr_greedyks,"Figures 2/3/5, sample_size=100000, exp",mean absolute error of D,3.3294741086004057e-05,4.5e-05,3.49154730342703e-05,False,paper_comparison.csv,paper value read off a log-scale plot,-26.011686475546547,-22.41005992384377
+dfr_greedyks,"Figures 2/3/5, memo_units=10, normal",mean absolute error of D,0.0016832502804163434,0.002,0.00182439747132517,False,paper_comparison.csv,paper value read off a log-scale plot,-15.83748597918283,-8.7801264337415
+dfr_greedyks,"Figures 2/3/5, memo_units=100, normal",mean absolute error of D,0.00043057593436429843,0.0005,0.000498755174487221,False,paper_comparison.csv,paper value read off a log-scale plot,-13.884813127140315,-0.24896510255579488
+dfr_greedyks,"Figures 2/3/5, memo_units=1000, normal",mean absolute error of D,0.0001305390059947431,0.00015,0.000141241328264396,False,paper_comparison.csv,paper value read off a log-scale plot,-12.97399600350459,-5.839114490402651
+dfr_greedyks,"Figures 2/3/5, memo_units=10, uniform",mean absolute error of D,0.0017211783898714791,0.002,0.00164725875131042,False,paper_comparison.csv,paper value read off a log-scale plot,-13.941080506426045,-17.637062434478995
+dfr_greedyks,"Figures 2/3/5, memo_units=100, uniform",mean absolute error of D,0.0004306707469795896,0.0005,0.000510267939154059,False,paper_comparison.csv,paper value read off a log-scale plot,-13.865850604082086,2.0535878308117987
+dfr_greedyks,"Figures 2/3/5, memo_units=1000, uniform",mean absolute error of D,0.00011991664807548475,0.00015,0.000163362252119933,False,paper_comparison.csv,paper value read off a log-scale plot,-20.055567949676824,8.908168079955335
+dfr_greedyks,"Figures 2/3/5, memo_units=10, exp",mean absolute error of D,0.0003128765166829295,0.00025,0.000277512687017531,False,paper_comparison.csv,paper value read off a log-scale plot,25.150606673171787,11.005074807012406
+dfr_greedyks,"Figures 2/3/5, memo_units=100, exp",mean absolute error of D,0.00025777652821596926,0.0002,0.000240244208100621,False,paper_comparison.csv,paper value read off a log-scale plot,28.888264107984625,20.12210405031049
+dfr_greedyks,"Figures 2/3/5, memo_units=1000, exp",mean absolute error of D,7.167828049166033e-05,8e-05,6.82987912718598e-05,False,paper_comparison.csv,paper value read off a log-scale plot,-10.402149385424588,-14.626510910175252
+dfr_greedyks,"Figures 2/3/5, mean_diff=0.001, normal",mean absolute error of D,0.0004528921879331481,0.00045,0.000502422608834973,False,paper_comparison.csv,paper value read off a log-scale plot,0.6427084295884667,11.649468629993999
+dfr_greedyks,"Figures 2/3/5, mean_diff=0.01, normal",mean absolute error of D,0.000497331313269708,0.00045,0.000500318676346357,False,paper_comparison.csv,paper value read off a log-scale plot,10.518069615490663,11.181928076968223
+dfr_greedyks,"Figures 2/3/5, mean_diff=0.1, normal",mean absolute error of D,0.0004753685313631101,0.00045,0.000470286496907557,False,paper_comparison.csv,paper value read off a log-scale plot,5.637451414024465,4.508110423901553
+dfr_greedyks,"Figures 2/3/5, mean_diff=0.001, uniform",mean absolute error of D,0.000521655161263386,0.00045,0.00042151882792129,False,paper_comparison.csv,paper value read off a log-scale plot,15.923369169641335,-6.329149350824436
+dfr_greedyks,"Figures 2/3/5, mean_diff=0.01, uniform",mean absolute error of D,0.0004632521515981184,0.00045,0.000535350457701225,False,paper_comparison.csv,paper value read off a log-scale plot,2.944922577359643,18.966768378050002
+dfr_greedyks,"Figures 2/3/5, mean_diff=0.1, uniform",mean absolute error of D,0.0004662646749068785,0.0005,0.000513699646599592,False,paper_comparison.csv,paper value read off a log-scale plot,-6.747065018624298,2.7399293199183896
+dfr_greedyks,"Figures 2/3/5, mean_diff=0.001, exp",mean absolute error of D,0.0004729978936270156,0.00045,0.00047629908104855,False,paper_comparison.csv,paper value read off a log-scale plot,5.1106430282256925,5.844240233011113
+dfr_greedyks,"Figures 2/3/5, mean_diff=0.01, exp",mean absolute error of D,0.00047253955729782666,0.00045,0.000547089336775069,False,paper_comparison.csv,paper value read off a log-scale plot,5.008790510628149,21.57540817223757
+dfr_greedyks,"Figures 2/3/5, mean_diff=0.1, exp",mean absolute error of D,0.00023671735667007518,0.00025,0.000176963342955052,False,paper_comparison.csv,paper value read off a log-scale plot,-5.31305733196993,-29.2146628179792
+dfr_greedyks,"Figures 2/3/5, std_diff=0.001, normal",mean absolute error of D,0.00047066302764719363,0.0005,0.000490073194155232,False,paper_comparison.csv,paper value read off a log-scale plot,-5.867394470561275,-1.985361168953606
+dfr_greedyks,"Figures 2/3/5, std_diff=0.01, normal",mean absolute error of D,0.0004940122949913955,0.0005,0.000544084599037163,False,paper_comparison.csv,paper value read off a log-scale plot,-1.1975410017208994,8.816919807432596
+dfr_greedyks,"Figures 2/3/5, std_diff=0.1, normal",mean absolute error of D,0.00045372698937003897,0.0005,0.000410356591790442,False,paper_comparison.csv,paper value read off a log-scale plot,-9.254602125992209,-17.9286816419116
+dfr_greedyks,"Figures 2/3/5, std_diff=0.001, uniform",mean absolute error of D,0.0005130692074580582,0.00045,0.000442150795476511,False,paper_comparison.csv,paper value read off a log-scale plot,14.015379435124053,-1.7442676718864456
+dfr_greedyks,"Figures 2/3/5, std_diff=0.01, uniform",mean absolute error of D,0.00043316265977471724,0.0005,0.00046441067610123,False,paper_comparison.csv,paper value read off a log-scale plot,-13.367468045056555,-7.117864779753997
+dfr_greedyks,"Figures 2/3/5, std_diff=0.1, uniform",mean absolute error of D,0.0006439390849281723,0.0007,0.000671022146439212,False,paper_comparison.csv,paper value read off a log-scale plot,-8.008702153118243,-4.139693365826862
+dfr_greedyks,"Figures 2/3/5, std_diff=0.001, exp",mean absolute error of D,0.000458996777486562,0.00045,0.000516857201870486,False,paper_comparison.csv,paper value read off a log-scale plot,1.9992838859026656,14.857155971219104
+dfr_greedyks,"Figures 2/3/5, std_diff=0.01, exp",mean absolute error of D,0.0004964206494831595,0.0004,0.000455743465261837,False,paper_comparison.csv,paper value read off a log-scale plot,24.10516237078988,13.935866315459249
+dfr_greedyks,"Figures 2/3/5, std_diff=0.1, exp",mean absolute error of D,0.0002131739655979538,0.0002,0.000189279482671764,False,paper_comparison.csv,paper value read off a log-scale plot,6.5869827989768925,-5.360258664118
+dfr_iks,"Tables 2-3, Arabic, NN",accuracy BL1 (%),65.49397590361446,61.77,65.49,False,paper_comparison.csv,errata of the repository (fixed Arabic data),6.028777567774731,6.0223409422049405
+dfr_iks,"Tables 2-3, Arabic, NN",labels BL1 (%),5.681818181818182,5.68,5.68,False,paper_comparison.csv,errata of the repository (fixed Arabic data),0.032010243277851076,0.0
+dfr_iks,"Tables 2-3, Arabic, NN",accuracy BL2 (%),77.20024096385544,29.59,77.21,False,paper_comparison.csv,paper used the broken Arabic data,160.89976669096123,160.9327475498479
+dfr_iks,"Tables 2-3, Arabic, NN",labels BL2 (%),113.63636363636364,25.4,113.64,False,paper_comparison.csv,paper used the broken Arabic data,347.38725841088046,347.40157480314963
+dfr_iks,"Tables 2-3, Arabic, NN",accuracy MR (%),82.24096385542168,78.11,82.24,True,paper_comparison.csv,errata of the repository (fixed Arabic data),5.288649155577626,5.287415183715267
+dfr_iks,"Tables 2-3, Arabic, NN",labels MR (%),113.63636363636364,45.45,113.64,True,paper_comparison.csv,errata of the repository (fixed Arabic data),150.02500250025003,150.03300330033002
+dfr_iks,"Tables 2-3, Arabic, NN",accuracy AB (%),70.09638554216868,72.88,70.1,True,paper_comparison.csv,errata of the repository (fixed Arabic data),-3.819449036541328,-3.814489571899014
+dfr_iks,"Tables 2-3, Arabic, NN",labels AB (%),11.363636363636363,11.36,11.36,True,paper_comparison.csv,errata of the repository (fixed Arabic data),0.032010243277851076,0.0
+dfr_iks,"Tables 2-3, Arabic, NB",accuracy BL1 (%),68.40963855421687,17.28,68.41,False,paper_comparison.csv,paper used the broken Arabic data,295.88911200356983,295.8912037037037
+dfr_iks,"Tables 2-3, Arabic, NB",labels BL1 (%),5.681818181818182,5.68,5.68,False,paper_comparison.csv,paper used the broken Arabic data,0.032010243277851076,0.0
+dfr_iks,"Tables 2-3, Arabic, NB",accuracy BL2 (%),77.77349397590362,17.98,77.69,False,paper_comparison.csv,paper used the broken Arabic data,332.5555838481847,332.0912124582869
+dfr_iks,"Tables 2-3, Arabic, NB",labels BL2 (%),113.63636363636364,25.67,113.64,False,paper_comparison.csv,paper used the broken Arabic data,342.6815879873924,342.695753798208
+dfr_iks,"Tables 2-3, Arabic, NB",accuracy MR (%),82.25301204819277,20.11,82.28,False,paper_comparison.csv,paper used the broken Arabic data,309.0154751277612,309.14967677772256
+dfr_iks,"Tables 2-3, Arabic, NB",labels MR (%),113.63636363636364,28.41,113.64,False,paper_comparison.csv,paper used the broken Arabic data,299.9872004095869,300.0
+dfr_iks,"Tables 2-3, Arabic, NB",accuracy MRP (%),81.16867469879519,17.28,81.18,False,paper_comparison.csv,paper used the broken Arabic data,369.7261267291388,369.7916666666667
+dfr_iks,"Tables 2-3, Arabic, NB",labels MRP (%),62.5,5.67,62.5,False,paper_comparison.csv,paper used the broken Arabic data,1002.2927689594356,1002.2927689594356
+dfr_iks,"Tables 2-3, Arabic, NB",accuracy CD (%),76.56626506024097,18.15,76.57,False,paper_comparison.csv,paper used the broken Arabic data,321.8527000564241,321.8732782369146
+dfr_iks,"Tables 2-3, Arabic, NB",labels CD (%),28.40909090909091,11.36,28.41,False,paper_comparison.csv,paper used the broken Arabic data,150.08002560819463,150.08802816901408
+dfr_iks,"Tables 2-3, Arabic, DT",accuracy BL1 (%),52.18072289156627,19.95,54.3,False,paper_comparison.csv,paper used the broken Arabic data,161.55750822840238,172.18045112781954
+dfr_iks,"Tables 2-3, Arabic, DT",labels BL1 (%),5.681818181818182,5.68,5.68,False,paper_comparison.csv,paper used the broken Arabic data,0.032010243277851076,0.0
+dfr_iks,"Tables 2-3, Arabic, DT",accuracy BL2 (%),62.19674698795181,18.98,62.33,False,paper_comparison.csv,paper used the broken Arabic data,227.69624335064177,228.39831401475232
+dfr_iks,"Tables 2-3, Arabic, DT",labels BL2 (%),113.63636363636364,25.51,107.95,False,paper_comparison.csv,paper used the broken Arabic data,345.4581091194184,323.16738533908267
+dfr_iks,"Tables 2-3, Arabic, DT",accuracy MR (%),66.90361445783132,22.83,67.49,False,paper_comparison.csv,paper used the broken Arabic data,193.05131168563878,195.6197985107315
+dfr_iks,"Tables 2-3, Arabic, DT",labels MR (%),113.63636363636364,28.41,107.95,False,paper_comparison.csv,paper used the broken Arabic data,299.9872004095869,279.9718409010912
+dfr_iks,"Tables 2-3, Posture, NN",accuracy BL1 (%),40.96495497688002,40.84,40.96,False,paper_comparison.csv,,0.30596223525959676,0.293829578844264
+dfr_iks,"Tables 2-3, Posture, NN",labels BL1 (%),0.30328763799587527,0.3,0.3,False,paper_comparison.csv,,1.095879331958427,0.0
+dfr_iks,"Tables 2-3, Posture, NN",accuracy BL2 (%),51.26810051107325,50.25,51.17,False,paper_comparison.csv,,2.0260706688024874,1.830845771144282
+dfr_iks,"Tables 2-3, Posture, NN",labels BL2 (%),6.065752759917506,5.91,6.07,False,paper_comparison.csv,,2.635410489297893,2.7072758037225064
+dfr_iks,"Tables 2-3, Posture, NN",accuracy MR (%),53.56960330980773,53.95,53.57,True,paper_comparison.csv,,-0.705091177372142,-0.7043558850787813
+dfr_iks,"Tables 2-3, Posture, NN",labels MR (%),6.065752759917506,6.07,6.07,True,paper_comparison.csv,,-0.06997100630139477,0.0
+dfr_iks,"Tables 2-3, Posture, NN",accuracy AB (%),44.790094913604285,47.52,44.79,True,paper_comparison.csv,,-5.7447497609337494,-5.744949494949503
+dfr_iks,"Tables 2-3, Posture, NN",labels AB (%),0.9098629139876259,0.91,0.91,True,paper_comparison.csv,,-0.015064396964194036,0.0
+dfr_iks,"Tables 2-3, Posture, NB",accuracy BL1 (%),41.90983207593088,41.78,41.91,False,paper_comparison.csv,,0.31075173750808516,0.31115366203924233
+dfr_iks,"Tables 2-3, Posture, NB",labels BL1 (%),0.30328763799587527,0.3,0.3,False,paper_comparison.csv,,1.095879331958427,0.0
+dfr_iks,"Tables 2-3, Posture, NB",accuracy BL2 (%),45.273217327816994,44.96,45.21,False,paper_comparison.csv,,0.6966577576000733,0.556049822064057
+dfr_iks,"Tables 2-3, Posture, NB",labels BL2 (%),6.065752759917506,5.9,6.07,False,paper_comparison.csv,,2.809368812161106,2.8813559322033884
+dfr_iks,"Tables 2-3, Posture, NB",accuracy MR (%),46.32453151618399,46.17,46.32,True,paper_comparison.csv,,0.3347011396664211,0.32488628979856743
+dfr_iks,"Tables 2-3, Posture, NB",labels MR (%),6.065752759917506,6.07,6.07,True,paper_comparison.csv,,-0.06997100630139477,0.0
+dfr_iks,"Tables 2-3, Posture, NB",accuracy MRP (%),45.99355074227306,45.62,45.99,True,paper_comparison.csv,,0.8188310878409922,0.8110477860587562
+dfr_iks,"Tables 2-3, Posture, NB",labels MRP (%),10.31177969185976,2.73,10.31,True,paper_comparison.csv,,277.7208678336908,277.65567765567766
+dfr_iks,"Tables 2-3, Posture, NB",accuracy CD (%),45.552445850571914,43.06,45.72,True,paper_comparison.csv,,5.7883089887875325,6.177426846261023
+dfr_iks,"Tables 2-3, Posture, NB",labels CD (%),10.91835496785151,0.61,10.31,True,paper_comparison.csv,,1689.8942570248378,1590.1639344262296
+dfr_iks,"Tables 2-3, Posture, DT",accuracy BL1 (%),38.97420296909224,38.73,38.89,False,paper_comparison.csv,,0.6305266436670346,0.41311644719856366
+dfr_iks,"Tables 2-3, Posture, DT",labels BL1 (%),0.30328763799587527,0.3,0.3,False,paper_comparison.csv,,1.095879331958427,0.0
+dfr_iks,"Tables 2-3, Posture, DT",accuracy BL2 (%),46.25104039912387,45.6,46.28,False,paper_comparison.csv,,1.4277201735172627,1.491228070175438
+dfr_iks,"Tables 2-3, Posture, DT",labels BL2 (%),6.065752759917506,5.9,6.07,False,paper_comparison.csv,,2.809368812161106,2.8813559322033884
+dfr_iks,"Tables 2-3, Posture, DT",accuracy MR (%),47.477488440009736,47.61,47.59,True,paper_comparison.csv,,-0.278327158139599,-0.042007981516479775
+dfr_iks,"Tables 2-3, Posture, DT",labels MR (%),6.065752759917506,6.07,6.07,True,paper_comparison.csv,,-0.06997100630139477,0.0
+dfr_iks,"Tables 2-3, Bike, NN",accuracy BL1 (%),49.66143874066786,49.36,49.66,False,paper_comparison.csv,,0.6106943692622817,0.6077795786061531
+dfr_iks,"Tables 2-3, Bike, NN",labels BL1 (%),0.5754071005236204,0.58,0.58,False,paper_comparison.csv,,-0.7918792200654363,0.0
+dfr_iks,"Tables 2-3, Bike, NN",accuracy BL2 (%),67.64888014352682,67.04,67.57,False,paper_comparison.csv,,0.9082341043061128,0.7905727923627489
+dfr_iks,"Tables 2-3, Bike, NN",labels BL2 (%),206.57114908797973,62.25,200.82,False,paper_comparison.csv,,231.84120335418433,222.6024096385542
+dfr_iks,"Tables 2-3, Bike, NN",accuracy MR (%),67.56756756756756,75.4,67.74,True,paper_comparison.csv,,-10.38784142232419,-10.159151193633967
+dfr_iks,"Tables 2-3, Bike, NN",labels MR (%),206.57114908797973,98.39,200.82,True,paper_comparison.csv,,109.9513660818983,104.10610834434394
+dfr_iks,"Tables 2-3, Bike, NN",accuracy AB (%),67.9090225128769,75.87,67.09,True,paper_comparison.csv,,-10.492918791515885,-11.572426519045736
+dfr_iks,"Tables 2-3, Bike, NN",labels AB (%),44.30634674031877,32.22,41.43,True,paper_comparison.csv,,37.51193898298813,28.58472998137803
+dfr_iks,"Tables 2-3, Bike, NB",accuracy BL1 (%),48.61392441692228,48.33,48.61,False,paper_comparison.csv,,0.5874703433111573,0.5793503000206934
+dfr_iks,"Tables 2-3, Bike, NB",labels BL1 (%),0.5754071005236204,0.58,0.58,False,paper_comparison.csv,,-0.7918792200654363,0.0
+dfr_iks,"Tables 2-3, Bike, NB",accuracy BL2 (%),71.76347010822387,70.71,71.66,False,paper_comparison.csv,,1.489846002296531,1.3435157686324466
+dfr_iks,"Tables 2-3, Bike, NB",labels BL2 (%),206.57114908797973,62.54,200.82,False,paper_comparison.csv,,230.30244497598295,221.10649184521907
+dfr_iks,"Tables 2-3, Bike, NB",accuracy MR (%),72.59679379593726,70.6,72.61,True,paper_comparison.csv,,2.8283198242737466,2.8470254957507155
+dfr_iks,"Tables 2-3, Bike, NB",labels MR (%),206.57114908797973,98.39,200.82,True,paper_comparison.csv,,109.9513660818983,104.10610834434394
+dfr_iks,"Tables 2-3, Bike, NB",accuracy MRP (%),71.78656172232189,70.93,72.41,True,paper_comparison.csv,,1.2076155679146836,2.086564218243324
+dfr_iks,"Tables 2-3, Bike, NB",labels MRP (%),87.4618792795903,74.8,90.91,True,paper_comparison.csv,,16.92764609570897,21.537433155080215
+dfr_iks,"Tables 2-3, Bike, NB",accuracy CD (%),69.91145320909776,69.75,69.9,True,paper_comparison.csv,,0.23147413490717939,0.21505376344086838
+dfr_iks,"Tables 2-3, Bike, NB",labels CD (%),43.73093963979515,44.31,43.73,True,paper_comparison.csv,,-1.3068389984311648,-1.3089596027984776
+dfr_iks,"Tables 2-3, Bike, DT",accuracy BL1 (%),53.79940968806065,58.21,54.3,False,paper_comparison.csv,,-7.57703197378346,-6.7170589245834105
+dfr_iks,"Tables 2-3, Bike, DT",labels BL1 (%),0.5754071005236204,0.58,0.58,False,paper_comparison.csv,,-0.7918792200654363,0.0
+dfr_iks,"Tables 2-3, Bike, DT",accuracy BL2 (%),65.312691706696,64.83,65.47,False,paper_comparison.csv,,0.7445499100663306,0.9871972852074666
+dfr_iks,"Tables 2-3, Bike, DT",labels BL2 (%),204.26952068588525,62.22,200.82,False,paper_comparison.csv,,228.30202617467899,222.7579556412729
+dfr_iks,"Tables 2-3, Bike, DT",accuracy MR (%),66.63001331095549,65.42,66.34,True,paper_comparison.csv,,1.8496076290973538,1.4062977682665878
+dfr_iks,"Tables 2-3, Bike, DT",labels MR (%),204.26952068588525,98.39,200.82,True,paper_comparison.csv,,107.61207509491337,104.10610834434394
+dfr_iks,"Tables 2-3, Keystroke, NN",accuracy BL1 (%),63.733333333333334,59.75,63.73,False,paper_comparison.csv,,6.666666666666668,6.661087866108781
+dfr_iks,"Tables 2-3, Keystroke, NN",labels BL1 (%),6.25,6.25,6.25,False,paper_comparison.csv,,0.0,0.0
+dfr_iks,"Tables 2-3, Keystroke, NN",accuracy BL2 (%),86.82666666666665,77.11,86.87,False,paper_comparison.csv,,12.601046124583911,12.657242899753605
+dfr_iks,"Tables 2-3, Keystroke, NN",labels BL2 (%),43.75,12.15,43.75,False,paper_comparison.csv,,260.08230452674894,260.08230452674894
+dfr_iks,"Tables 2-3, Keystroke, NN",accuracy MR (%),88.53333333333333,84.56,88.53,True,paper_comparison.csv,,4.698833175654363,4.694891201513717
+dfr_iks,"Tables 2-3, Keystroke, NN",labels MR (%),43.75,43.75,43.75,True,paper_comparison.csv,,0.0,0.0
+dfr_iks,"Tables 2-3, Keystroke, NN",accuracy AB (%),86.6,84.13,86.6,True,paper_comparison.csv,,2.9359324854392,2.9359324854392
+dfr_iks,"Tables 2-3, Keystroke, NN",labels AB (%),25.0,43.75,25.0,True,paper_comparison.csv,,-42.857142857142854,-42.857142857142854
+dfr_iks,"Tables 2-3, Keystroke, NB",accuracy BL1 (%),51.53333333333333,48.31,51.53,False,paper_comparison.csv,,6.672186572828253,6.6652866901262655
+dfr_iks,"Tables 2-3, Keystroke, NB",labels BL1 (%),6.25,6.25,6.25,False,paper_comparison.csv,,0.0,0.0
+dfr_iks,"Tables 2-3, Keystroke, NB",accuracy BL2 (%),79.06666666666665,71.22,79.35,False,paper_comparison.csv,,11.017504446316554,11.415332771693338
+dfr_iks,"Tables 2-3, Keystroke, NB",labels BL2 (%),43.75,12.05,43.75,False,paper_comparison.csv,,263.07053941908714,263.07053941908714
+dfr_iks,"Tables 2-3, Keystroke, NB",accuracy MR (%),79.73333333333333,74.31,79.73,True,paper_comparison.csv,,7.298255057641411,7.293769344637333
+dfr_iks,"Tables 2-3, Keystroke, NB",labels MR (%),43.75,43.75,43.75,True,paper_comparison.csv,,0.0,0.0
+dfr_iks,"Tables 2-3, Keystroke, NB",accuracy MRP (%),78.0,71.81,78.0,True,paper_comparison.csv,,8.619969363598381,8.619969363598381
+dfr_iks,"Tables 2-3, Keystroke, NB",labels MRP (%),18.75,25.0,18.75,True,paper_comparison.csv,,-25.0,-25.0
+dfr_iks,"Tables 2-3, Keystroke, NB",accuracy CD (%),74.93333333333332,48.31,74.93,True,paper_comparison.csv,,55.10936314082658,55.102463258124615
+dfr_iks,"Tables 2-3, Keystroke, NB",labels CD (%),25.0,6.25,25.0,True,paper_comparison.csv,,300.0,300.0
+dfr_iks,"Tables 2-3, Keystroke, DT",accuracy BL1 (%),40.13333333333333,39.75,42.93,False,paper_comparison.csv,,0.9643605870020953,8.0
+dfr_iks,"Tables 2-3, Keystroke, DT",labels BL1 (%),6.25,6.25,6.25,False,paper_comparison.csv,,0.0,0.0
+dfr_iks,"Tables 2-3, Keystroke, DT",accuracy BL2 (%),78.44800000000001,70.79,77.05,False,paper_comparison.csv,,10.817912134482274,8.843056928944753
+dfr_iks,"Tables 2-3, Keystroke, DT",labels BL2 (%),43.75,12.36,31.25,False,paper_comparison.csv,,253.9644012944984,152.83171521035598
+dfr_iks,"Tables 2-3, Keystroke, DT",accuracy MR (%),80.93333333333334,74.56,83.73,True,paper_comparison.csv,,8.547925608011447,12.298819742489274
+dfr_iks,"Tables 2-3, Keystroke, DT",labels MR (%),43.75,37.5,31.25,True,paper_comparison.csv,,16.666666666666668,-16.666666666666668
+dfr_iks,"Tables 2-3, Insects, NN",accuracy BL1 (%),59.25358851674641,58.14,59.25,False,paper_comparison.csv,,1.9153569259484193,1.9091847265221868
+dfr_iks,"Tables 2-3, Insects, NN",labels BL1 (%),1.8779342723004695,1.88,1.88,False,paper_comparison.csv,,-0.10987913295374444,0.0
+dfr_iks,"Tables 2-3, Insects, NN",accuracy BL2 (%),77.24382775119616,71.67,76.91,False,paper_comparison.csv,,7.777072347141291,7.311287847076874
+dfr_iks,"Tables 2-3, Insects, NN",labels BL2 (%),127.69953051643192,57.56,120.19,False,paper_comparison.csv,,121.85463953514926,108.8082001389854
+dfr_iks,"Tables 2-3, Insects, NN",accuracy MR (%),83.13875598086125,87.81,82.68,True,paper_comparison.csv,,-5.319717593826163,-5.842159207379564
+dfr_iks,"Tables 2-3, Insects, NN",labels MR (%),127.69953051643192,84.51,120.19,True,paper_comparison.csv,,51.10582240732684,42.21985563838598
+dfr_iks,"Tables 2-3, Insects, NN",accuracy AB (%),68.17224880382776,82.01,68.19,True,paper_comparison.csv,,-16.87324862354865,-16.851603462992326
+dfr_iks,"Tables 2-3, Insects, NN",labels AB (%),28.169014084507044,9.39,28.17,True,paper_comparison.csv,,199.98950036748715,200.0
+dfr_iks,"Tables 2-3, Insects, NB",accuracy BL1 (%),55.04306220095694,54.01,55.04,False,paper_comparison.csv,,1.912723941782894,1.9070542492131108
+dfr_iks,"Tables 2-3, Insects, NB",labels BL1 (%),1.8779342723004695,1.88,1.88,False,paper_comparison.csv,,-0.10987913295374444,0.0
+dfr_iks,"Tables 2-3, Insects, NB",accuracy BL2 (%),76.23425837320575,70.43,76.01,False,paper_comparison.csv,,8.241173325579641,7.922760187420129
+dfr_iks,"Tables 2-3, Insects, NB",labels BL2 (%),127.69953051643192,57.4,120.19,False,paper_comparison.csv,,122.473049680195,109.39024390243902
+dfr_iks,"Tables 2-3, Insects, NB",accuracy MR (%),82.60287081339713,77.99,82.74,True,paper_comparison.csv,,5.914695234513576,6.090524426208488
+dfr_iks,"Tables 2-3, Insects, NB",labels MR (%),127.69953051643192,84.51,120.19,True,paper_comparison.csv,,51.10582240732684,42.21985563838598
+dfr_iks,"Tables 2-3, Insects, NB",accuracy MRP (%),78.6602870813397,76.53,78.53,True,paper_comparison.csv,,2.783597388396318,2.6133542401672547
+dfr_iks,"Tables 2-3, Insects, NB",labels MRP (%),84.50704225352112,39.44,82.63,True,paper_comparison.csv,,114.2673485129846,109.5081135902637
+dfr_iks,"Tables 2-3, Insects, NB",accuracy CD (%),72.09569377990431,68.38,68.92,True,paper_comparison.csv,,5.433889704452053,0.78970459198597
+dfr_iks,"Tables 2-3, Insects, NB",labels CD (%),43.1924882629108,30.05,39.44,True,paper_comparison.csv,,43.73540187324725,31.247920133111467
+dfr_iks,"Tables 2-3, Insects, DT",accuracy BL1 (%),56.66985645933015,49.93,53.44,False,paper_comparison.csv,,13.498610974023931,7.029841778489882
+dfr_iks,"Tables 2-3, Insects, DT",labels BL1 (%),1.8779342723004695,1.88,1.88,False,paper_comparison.csv,,-0.10987913295374444,0.0
+dfr_iks,"Tables 2-3, Insects, DT",accuracy BL2 (%),66.89377990430621,65.29,68.02,False,paper_comparison.csv,,2.4563944008365874,4.181344769489952
+dfr_iks,"Tables 2-3, Insects, DT",labels BL2 (%),88.26291079812206,57.64,90.14,False,paper_comparison.csv,,53.12788132915001,56.38445523941707
+dfr_iks,"Tables 2-3, Insects, DT",accuracy MR (%),71.90430622009569,71.06,73.32,True,paper_comparison.csv,,1.1881596117304936,3.180410920348988
+dfr_iks,"Tables 2-3, Insects, DT",labels MR (%),88.26291079812206,69.48,90.14,True,paper_comparison.csv,,27.033550371505555,29.73517559009786
+dfr_iks,"Tables 2-3, AbruptInsects, NN",accuracy BL1 (%),58.96650717703349,57.86,58.97,False,paper_comparison.csv,,1.9123871016824965,1.9184237815416514
+dfr_iks,"Tables 2-3, AbruptInsects, NN",labels BL1 (%),1.8779342723004695,1.88,1.88,False,paper_comparison.csv,,-0.10987913295374444,0.0
+dfr_iks,"Tables 2-3, AbruptInsects, NN",accuracy BL2 (%),75.37952153110047,69.75,75.31,False,paper_comparison.csv,,8.070998610896725,7.971326164874555
+dfr_iks,"Tables 2-3, AbruptInsects, NN",labels BL2 (%),37.55868544600939,21.84,37.56,False,paper_comparison.csv,,71.97200295791846,71.97802197802199
+dfr_iks,"Tables 2-3, AbruptInsects, NN",accuracy MR (%),80.76555023923446,79.87,80.77,True,paper_comparison.csv,,1.1212598462932926,1.1268311005383642
+dfr_iks,"Tables 2-3, AbruptInsects, NN",labels MR (%),37.55868544600939,24.41,37.56,True,paper_comparison.csv,,53.86597888574106,53.87136419500206
+dfr_iks,"Tables 2-3, AbruptInsects, NN",accuracy AB (%),79.38755980861244,79.17,79.39,True,paper_comparison.csv,,0.2748008192654229,0.2778830365037247
+dfr_iks,"Tables 2-3, AbruptInsects, NN",labels AB (%),16.901408450704224,9.39,16.9,True,paper_comparison.csv,,79.99370022049226,79.97870074547387
+dfr_iks,"Tables 2-3, AbruptInsects, NB",accuracy BL1 (%),60.36363636363637,58.97,60.36,False,paper_comparison.csv,,2.3632972081335732,2.3571307444463296
+dfr_iks,"Tables 2-3, AbruptInsects, NB",labels BL1 (%),1.8779342723004695,1.88,1.88,False,paper_comparison.csv,,-0.10987913295374444,0.0
+dfr_iks,"Tables 2-3, AbruptInsects, NB",accuracy BL2 (%),74.82698564593301,69.23,74.65,False,paper_comparison.csv,,8.084624651066015,7.828975877509753
+dfr_iks,"Tables 2-3, AbruptInsects, NB",labels BL2 (%),37.55868544600939,21.93,37.56,False,paper_comparison.csv,,71.2662355039188,71.27222982216144
+dfr_iks,"Tables 2-3, AbruptInsects, NB",accuracy MR (%),79.33014354066987,76.54,79.33,True,paper_comparison.csv,,3.6453403980531216,3.6451528612490094
+dfr_iks,"Tables 2-3, AbruptInsects, NB",labels MR (%),37.55868544600939,24.41,37.56,True,paper_comparison.csv,,53.86597888574106,53.87136419500206
+dfr_iks,"Tables 2-3, AbruptInsects, NB",accuracy MRP (%),78.14354066985646,77.22,78.14,True,paper_comparison.csv,,1.195986363450485,1.1914011914011937
+dfr_iks,"Tables 2-3, AbruptInsects, NB",labels MRP (%),7.511737089201878,9.39,7.51,True,paper_comparison.csv,,-20.002799902003435,-20.0212992545261
+dfr_iks,"Tables 2-3, AbruptInsects, NB",accuracy CD (%),60.55502392344497,66.63,60.56,True,paper_comparison.csv,,-9.117478728133012,-9.110010505778169
+dfr_iks,"Tables 2-3, AbruptInsects, NB",labels CD (%),5.633802816901408,5.63,5.63,True,paper_comparison.csv,,0.06754559327545571,0.0
+dfr_iks,"Tables 2-3, AbruptInsects, DT",accuracy BL1 (%),50.526315789473685,52.17,49.67,False,paper_comparison.csv,,-3.15063103416967,-4.792026068621813
+dfr_iks,"Tables 2-3, AbruptInsects, DT",labels BL1 (%),1.8779342723004695,1.88,1.88,False,paper_comparison.csv,,-0.10987913295374444,0.0
+dfr_iks,"Tables 2-3, AbruptInsects, DT",accuracy BL2 (%),59.34354066985646,59.61,58.86,False,paper_comparison.csv,,-0.4470044122522065,-1.2581781580271767
+dfr_iks,"Tables 2-3, AbruptInsects, DT",labels BL2 (%),22.535211267605632,22.11,20.66,False,paper_comparison.csv,,1.9231626757378235,-6.558118498417003
+dfr_iks,"Tables 2-3, AbruptInsects, DT",accuracy MR (%),65.26315789473685,65.31,67.37,True,paper_comparison.csv,,-0.07172271514799064,3.1541877201041224
+dfr_iks,"Tables 2-3, AbruptInsects, DT",labels MR (%),22.535211267605632,13.15,20.66,True,paper_comparison.csv,,71.37042789053713,57.11026615969582
