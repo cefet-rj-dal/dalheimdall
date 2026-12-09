@@ -1,6 +1,6 @@
 """Retrain-on-drift adaptive model workflow (``AdpRetrain``).
 
-Mirrors ``ac_stealthy.R`` from the R ``heimdall`` package.
+Mirrors ``adp_retrain.R`` from the R ``heimdall`` package.
 """
 from __future__ import annotations
 
@@ -112,7 +112,7 @@ class AdpRetrain(DriftWorkflow):
         46(4), 1-37. doi:10.1145/2523813.
 
     Porting:
-        Mirrors ``ac_stealthy.R`` (``adp_retrain``). Fidelity: exact.
+        Mirrors ``adp_retrain.R`` (``adp_retrain``). Fidelity: exact.
     """
 
     def __init__(

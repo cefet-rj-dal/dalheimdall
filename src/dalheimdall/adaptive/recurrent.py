@@ -1,6 +1,6 @@
 """Recurrent-concept adaptive classifier (``AdpRecurrent``) and reference derivations.
 
-Mirrors ``ac_remind.R`` and ``ac_reference.R`` from the R ``heimdall`` package.
+Mirrors ``adp_recurrent.R`` and ``ac_reference.R`` from the R ``heimdall`` package.
 """
 from __future__ import annotations
 
@@ -105,7 +105,7 @@ class AdpRecurrent(DriftWorkflow):
         46(4), 1-37. doi:10.1145/2523813.
 
     Porting:
-        Mirrors ``ac_remind.R`` (``adp_recurrent``). Fidelity: exact.
+        Mirrors ``adp_recurrent.R`` (``adp_recurrent``). Fidelity: exact.
     """
 
     def __init__(

@@ -1,9 +1,8 @@
 # R ↔ Python parity — `heimdall` → `dalheimdall`
 
 Reproducible artifacts that verify, family by family, that `dalheimdall` reproduces the R
-package `heimdall` (concept-drift detection over streams). Methodology and the verdict matrix:
-`../parity.md`. Canonical cross-port parity authority:
-`../../../pydaltoolbox/develop/parity.md` (§11).
+package `heimdall` (concept-drift detection over streams). Normative 3-layer standard:
+`../parity.md`. Package-specific execution results and verdict matrix: `../parity_result.md`.
 
 **Profile:** R — *reimplementation* (R and Python are independent implementations; most
 detectors are deterministic given the stream, so the per-step statistic is compared ≤1e-9 and

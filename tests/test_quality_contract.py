@@ -9,6 +9,7 @@ in ``test_quality_<family>.py``.
 from __future__ import annotations
 
 import inspect
+import re
 from pathlib import Path
 
 import numpy as np
@@ -23,6 +24,8 @@ FORBIDDEN_DOCSTRING_PHRASES = (
     "not a wrapper",
     "no external dependency",
     "zero external dependency",
+    "canonical implementation",
+    "backport",
 )
 
 
@@ -94,6 +97,53 @@ def test_rendered_examples_1to1_exist_and_have_citations():
     for md in det_files + adp_files + cm_files:
         text = md.read_text(encoding="utf-8")
         assert "**Reference:**" in text, f"Missing citation in {md.name}"
+
+
+def test_sibling_r_roxygen_and_porting_files_aligned():
+    repo_root = Path(__file__).resolve().parent.parent
+    r_dir = repo_root.parent / "heimdall" / "R"
+    try:
+        if not r_dir.is_dir():
+            pytest.skip("Sibling R checkout ../heimdall/R not present")
+        r_files = sorted(r_dir.glob("*.R"))
+        # Verify read access (may be blocked in restricted sandboxes)
+        if not r_files:
+            pytest.skip("Sibling R checkout ../heimdall/R is empty")
+        _ = r_files[0].read_text(encoding="utf-8")
+    except OSError:
+        pytest.skip("Sibling R checkout ../heimdall/R is not readable in this environment")
+
+    r_names = {p.name for p in r_files}
+
+    # 1. Every <file>.R cited in Python Porting: lines must exist in heimdall/R/
+    porting_re = re.compile(r"Porting:\s*(.+)")
+    r_file_re = re.compile(r"([a-zA-Z0-9_]+\.R)")
+    for py_path in sorted((repo_root / "src" / "dalheimdall").rglob("*.py")):
+        text = py_path.read_text(encoding="utf-8")
+        for match in porting_re.finditer(text):
+            for cited in r_file_re.findall(match.group(1)):
+                assert cited in r_names, f"{py_path.name} cites missing R file {cited}"
+
+    # 2. Exported algorithm/benchmark/CPD files in heimdall/R/ must have @references
+    #    and zero forbidden phrases (parity.md §4.3 item 5).
+    for r_path in r_files:
+        text = r_path.read_text(encoding="utf-8")
+        low = text.lower()
+        for phrase in FORBIDDEN_DOCSTRING_PHRASES:
+            assert phrase not in low, f"Forbidden phrase {phrase!r} found in {r_path.name}"
+        is_algo_file = (
+            r_path.name.startswith("dfr_")
+            or r_path.name
+            in {
+                "dsg_benchmark.R",
+                "cpd_members.R",
+                "ks_distribution.R",
+                "adp_retrain.R",
+                "adp_recurrent.R",
+            }
+        )
+        if is_algo_file and "@export" in text:
+            assert "@references" in text, f"Missing @references in exported R file {r_path.name}"
 
 
 @pytest.mark.parametrize(

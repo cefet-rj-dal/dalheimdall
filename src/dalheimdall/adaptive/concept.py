@@ -1,6 +1,6 @@
 """Concept representation, trainers, and concept pool for recurrent drift adaptation.
 
-Mirrors ``ac_remind.R`` (``new_concept``/``project``), ``ac_trainer.R``, and
+Mirrors ``adp_recurrent.R`` (``new_concept``/``project``), ``ac_trainer.R``, and
 ``ac_manager.R`` from the R ``heimdall`` package.
 """
 from __future__ import annotations
@@ -33,7 +33,7 @@ class Concept:
     ``cache``, ``uid``, pool ``slot`` (``-1`` = not in pool), and ``version``.
 
     Porting:
-        Mirrors ``ac_remind.R`` (``new_concept`` / ``project.concept``). Fidelity: exact.
+        Mirrors ``adp_recurrent.R`` (``new_concept`` / ``project.concept``). Fidelity: exact.
     """
 
     def __init__(self, memory: MemoryManager | None = None) -> None:

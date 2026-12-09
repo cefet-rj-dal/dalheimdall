@@ -138,7 +138,7 @@ from .norm import NrmBase, NrmMemory
 from .simulation import StreamDetection, StreamPrediction
 from .transforms import OneHot, TransPipeline
 
-__version__ = "1.5.737"
+__version__ = "1.5.747"
 
 __all__ = [
     "IKS",
